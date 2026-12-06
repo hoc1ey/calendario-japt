@@ -52,6 +52,8 @@ type BirthdayStore = {
   completeDecisionWheel: () => void
   completeFortuneCookie: (message: string) => void
   completeWhatsappAnalysis: () => void
+  completeSuperheroTest: () => void
+  completeConfidentialFile: () => void
   addCoupon: (coupon: CouponItem) => void
   redeemCoupon: (couponId: string) => void
   unlockAndAddMusicItem: (item: MusicItem) => void
@@ -207,6 +209,26 @@ export const useBirthdayStore = create<BirthdayStore>()(
             ...state.gamesProgress,
             whatsappAnalysis: { isCompleted: true },
           },
+        })),
+      completeSuperheroTest: () =>
+        set((state) => ({
+          openedBoxes: state.openedBoxes.includes(15)
+            ? state.openedBoxes
+            : [...state.openedBoxes, 15].sort((a, b) => a - b),
+          unlockedUpTo: Math.min(
+            TOTAL_BOXES,
+            Math.max(state.unlockedUpTo, 16),
+          ),
+        })),
+      completeConfidentialFile: () =>
+        set((state) => ({
+          openedBoxes: state.openedBoxes.includes(17)
+            ? state.openedBoxes
+            : [...state.openedBoxes, 17].sort((a, b) => a - b),
+          unlockedUpTo: Math.min(
+            TOTAL_BOXES,
+            Math.max(state.unlockedUpTo, 18),
+          ),
         })),
       addCoupon: (coupon) =>
         set((state) => ({

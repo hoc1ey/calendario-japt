@@ -1,14 +1,20 @@
 import { Gift } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { GiftEightPage } from './GiftEightPage'
+import { GiftEighteenPage } from './GiftEighteenPage'
 import { GiftElevenPage } from './GiftElevenPage'
+import { GiftFifteenPage } from './GiftFifteenPage'
 import { GiftFivePage } from './GiftFivePage'
 import { GiftFourPage } from './GiftFourPage'
+import { GiftFourteenPage } from './GiftFourteenPage'
 import { GiftNinePage } from './GiftNinePage'
 import { GiftOnePage } from './GiftOnePage'
 import { GiftSevenPage } from './GiftSevenPage'
+import { GiftSeventeenPage } from './GiftSeventeenPage'
 import { GiftSixPage } from './GiftSixPage'
+import { GiftSixteenPage } from './GiftSixteenPage'
 import { GiftTenPage } from './GiftTenPage'
+import { GiftThirteenPage } from './GiftThirteenPage'
 import { GiftThreePage } from './GiftThreePage'
 import { GiftTwelvePage } from './GiftTwelvePage'
 import { GiftTwoPage } from './GiftTwoPage'
@@ -62,6 +68,30 @@ export function RegaloPage() {
 
   if (id === '12') {
     return <GiftTwelvePage />
+  }
+
+  if (id === '13') {
+    return <GiftThirteenPage />
+  }
+
+  if (id === '14') {
+    return <GiftFourteenPage />
+  }
+
+  if (id === '15') {
+    return <GiftFifteenPage />
+  }
+
+  if (id === '16') {
+    return <GiftSixteenPage />
+  }
+
+  if (id === '17') {
+    return <GiftSeventeenPage />
+  }
+
+  if (id === '18') {
+    return <GiftEighteenPage />
   }
 
   return (

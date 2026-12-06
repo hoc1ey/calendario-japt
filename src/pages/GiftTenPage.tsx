@@ -16,7 +16,7 @@ import { useBirthdayStore } from '../store/useBirthdayStore'
 
 // Coloca el retrato vertical definitivo en public/assets/regalo-10.png.
 // Mientras no exista, PolaroidFrame conserva el espacio reservado.
-const GIFT_TEN_IMAGE_URL = '../../public/assets/gift_ten.jpg'
+const GIFT_TEN_IMAGE_URL = '../assets/gift_ten.jpg'
 
 const PORTRAIT_CELEBRATION_OPTIONS = {
   particleCount: 110,

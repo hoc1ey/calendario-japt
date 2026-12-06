@@ -1,9 +1,14 @@
 import type { CouponItem } from '../store/useBirthdayStore'
 
 export const ICE_CREAM_IMAGE_URL: string | undefined =
-  '../../public/assets/gift_four.jpg'
+  '../assets/gift_four.jpg'
 
 export const ICE_CREAM_COUPON_ID = 'helado-crepes'
+
+export const CINEMA_IMAGE_URL: string | undefined =
+  '../assets/gift_fourteen.jpg'
+
+export const CINEMA_COUPON_ID = 'cine-especial'
 
 export function createIceCreamCoupon(): CouponItem {
   return {
@@ -17,6 +22,21 @@ export function createIceCreamCoupon(): CouponItem {
     imageUrl: ICE_CREAM_IMAGE_URL ?? '',
     unlockedAt: new Date().toISOString(),
     code: 'CW-04',
+  }
+}
+
+export function createCinemaCoupon(): CouponItem {
+  return {
+    id: CINEMA_COUPON_ID,
+    boxNumber: 14,
+    title: 'Noche de Cine y Combo',
+    subtitle: 'Película a tu elección + palomitas',
+    place: 'Tu cine favorito',
+    description:
+      'Válido por dos entradas al cine para la película que tú elijas, con combo de palomitas y snacks incluidos para disfrutar sin prisa.',
+    imageUrl: CINEMA_IMAGE_URL ?? '',
+    unlockedAt: new Date().toISOString(),
+    code: 'CN-14',
   }
 }
 
