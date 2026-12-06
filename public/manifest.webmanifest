@@ -1,0 +1,35 @@
+{
+  "name": "Calendario de Cumpleaños de Anahí",
+  "short_name": "Anahí 24",
+  "description": "Un calendario de cumpleaños con 24 casillas, juegos, recuerdos y sorpresas hechas para Anahí.",
+  "lang": "es",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/inicio",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF5F6",
+  "theme_color": "#FAF5F6",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
