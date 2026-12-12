@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import {
-  ArrowLeft,
   Check,
   ChevronRight,
   HeartPulse,

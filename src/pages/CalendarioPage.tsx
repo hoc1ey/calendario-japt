@@ -52,67 +52,13 @@ export function CalendarioPage() {
   const isTenthUnlocked = unlockedUpTo >= 10
   const isEleventhUnlocked = unlockedUpTo >= 11
   const isTwelfthUnlocked = unlockedUpTo >= 12
-  const isThirteenthUnlocked = unlockedUpTo >= 13
-  const isFourteenthUnlocked = unlockedUpTo >= 14
-  const isFifteenthUnlocked = unlockedUpTo >= 15
   const isSixteenthUnlocked = unlockedUpTo >= 16
-  const isSeventeenthUnlocked = unlockedUpTo >= 17
   const isEighteenthUnlocked = unlockedUpTo >= 18
-  const isNineteenthUnlocked = unlockedUpTo >= 19
-  const isTwentiethUnlocked = unlockedUpTo >= 20
-  const isTwentyFirstUnlocked = unlockedUpTo >= 21
   const isTwentySecondUnlocked = unlockedUpTo >= 22
   const isTwentyThirdUnlocked = unlockedUpTo >= 23
   const hasUnlockedTwentyFourthByProgress = unlockedUpTo >= 24
   const isTwentyFourthUnlocked =
     hasUnlockedTwentyFourthByProgress && isGift24DateReached
-  const nextBox = !isFirstOpened
-    ? 1
-    : !isSecondOpened
-      ? 2
-      : !isThirdOpened
-        ? 3
-        : !isFourthOpened
-          ? 4
-          : !isFifthOpened
-            ? 5
-            : !isSixthOpened
-              ? 6
-              : !isSeventhOpened
-                ? 7
-                : !isEighthOpened
-                  ? 8
-                  : !isNinthOpened
-                    ? 9
-                    : isTenthUnlocked && !isTenthOpened
-                      ? 10
-                      : isEleventhUnlocked && !isEleventhOpened
-                        ? 11
-                        : isTwelfthUnlocked && !isTwelfthOpened
-                          ? 12
-                          : isThirteenthUnlocked && !isThirteenthOpened
-                            ? 13
-                            : isFourteenthUnlocked && !isFourteenthOpened
-                              ? 14
-                              : isFifteenthUnlocked && !isFifteenthOpened
-                                ? 15
-                                : isSixteenthUnlocked && !isSixteenthOpened
-                                  ? 16
-                                  : isSeventeenthUnlocked && !isSeventeenthOpened
-                                    ? 17
-                                    : isEighteenthUnlocked && !isEighteenthOpened
-                                      ? 18
-                                      : isNineteenthUnlocked && !isNineteenthOpened
-                                        ? 19
-                                        : isTwentiethUnlocked && !isTwentiethOpened
-                                          ? 20
-                                          : isTwentyFirstUnlocked && !isTwentyFirstOpened
-                                            ? 21
-                                            : isTwentySecondUnlocked && !isTwentySecondOpened
-                                              ? 22
-                                              : isTwentyThirdUnlocked && !isTwentyThirdOpened
-                                                ? 23
-                                                : null
 
   return (
     <div className="px-5 pt-2 pb-12">

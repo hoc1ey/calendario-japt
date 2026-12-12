@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
-  BookOpen,
   Feather,
   ImageOff,
   Pause,
@@ -74,7 +72,7 @@ export function GiftNineteenPage() {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
-  const [audioError, setAudioError] = useState(false)
+  const [, setAudioError] = useState(false)
   const [gifFailed, setGifFailed] = useState(false)
 
   useEffect(() => {

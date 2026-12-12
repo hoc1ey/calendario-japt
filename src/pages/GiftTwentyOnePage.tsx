@@ -1,28 +1,18 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
-  CalendarHeart,
   CheckCircle2,
-  MessageCircle,
-  ShieldAlert,
-  Sparkles,
-  ThumbsUp,
   TicketCheck,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CelebrationTrigger } from '../components/CelebrationTrigger'
-import { CraftCard } from '../components/CraftCard'
 import { GiftPageHeader } from '../components/GiftPageHeader'
 import { VoucherTicket } from '../components/VoucherTicket'
 import {
-  buildNoNegationWhatsAppUrl,
   createNoNegationCoupon,
-  NO_NEGATION_CONDITIONS,
   NO_NEGATION_COUPON_ID,
   NO_NEGATION_COUPON_TITLE,
-  NO_NEGATION_RULE,
-  NO_NEGATION_VOUCHER_TITLE,
 } from '../data/noNegation'
 import { useBirthdayStore } from '../store/useBirthdayStore'
 
@@ -33,26 +23,18 @@ const GIFT_21_CELEBRATION_OPTIONS = {
   origin: { x: 0.5, y: 0.32 },
 }
 
-const CONDITION_ICONS = [CalendarHeart, ThumbsUp, ShieldAlert]
-
 export function GiftTwentyOnePage() {
   const [coupon] = useState(createNoNegationCoupon)
-  const [plan, setPlan] = useState('')
   const [isCelebrating, setIsCelebrating] = useState(false)
   const markGiftOpened = useBirthdayStore((state) => state.markGiftOpened)
   const addCoupon = useBirthdayStore((state) => state.addCoupon)
-  const redeemCoupon = useBirthdayStore((state) => state.redeemCoupon)
   const unlockedCoupons = useBirthdayStore((state) => state.unlockedCoupons)
-  const redeemedCoupons = useBirthdayStore((state) => state.redeemedCoupons)
   const reduceMotion = useReducedMotion()
 
   const isSaved = unlockedCoupons.some(
     (stored) =>
       stored.id === NO_NEGATION_COUPON_ID || stored.boxNumber === 21,
   )
-  const isRedeemed = redeemedCoupons.includes(NO_NEGATION_COUPON_ID)
-  const whatsappUrl = buildNoNegationWhatsAppUrl(plan)
-
   useEffect(() => {
     markGiftOpened(21)
   }, [markGiftOpened])
@@ -64,11 +46,6 @@ export function GiftTwentyOnePage() {
 
     addCoupon({ ...coupon, unlockedAt: new Date().toISOString() })
     setIsCelebrating(true)
-  }
-
-  const handleWhatsAppClick = () => {
-    saveCoupon()
-    redeemCoupon(NO_NEGATION_COUPON_ID)
   }
 
   return (

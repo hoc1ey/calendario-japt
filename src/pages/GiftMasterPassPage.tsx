@@ -1,18 +1,13 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CelebrationTrigger } from '../components/CelebrationTrigger'
-import { CraftCard } from '../components/CraftCard'
 import { GiftPageHeader } from '../components/GiftPageHeader'
 import { MasterPassCard } from '../components/MasterPassCard'
 import {
-  buildMasterPassWhatsAppUrl,
   createMasterPass,
-  DEFAULT_MASTER_PASS_CLAUSE,
-  MASTER_PASS_CLAUSES,
   MASTER_PASS_ID,
-  type MasterPassClauseId,
 } from '../data/masterPass'
 import { useBirthdayStore } from '../store/useBirthdayStore'
 import { useMenuSpotlight } from '../store/useMenuSpotlight'
@@ -32,8 +27,6 @@ export function GiftMasterPassPage() {
     (state) => state.openPassSpotlight,
   )
   const reduceMotion = useReducedMotion()
-  const [selectedClauseId, setSelectedClauseId] =
-    useState<MasterPassClauseId>(DEFAULT_MASTER_PASS_CLAUSE)
   const [isCelebrating, setIsCelebrating] = useState(false)
   const isSaved = passes.some((pass) => pass.id === MASTER_PASS_ID)
 
@@ -50,8 +43,6 @@ export function GiftMasterPassPage() {
     setIsCelebrating(true)
     openPassSpotlight()
   }
-
-  const whatsappUrl = buildMasterPassWhatsAppUrl(selectedClauseId)
 
   return (
     <div className="px-5 pt-3 pb-12">

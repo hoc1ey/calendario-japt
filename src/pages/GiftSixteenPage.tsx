@@ -4,7 +4,6 @@ import {
   Eye,
   EyeOff,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { JigsawPuzzle } from 'react-jigsaw-puzzle'

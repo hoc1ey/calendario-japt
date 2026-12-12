@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import {
   ArrowDown,
-  ArrowLeft,
+  Lock,
   ArrowRight,
   Check,
   Grid3x3,
-  Lock,
   PartyPopper,
   Puzzle,
-  Sparkles,
   Unlock,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -167,7 +165,7 @@ export function GiftSevenPage() {
   } | null>(null)
   const [direction, setDirection] = useState<CrosswordDirection>('across')
   const [checkedCells, setCheckedCells] = useState<CheckedCells>({})
-  const [checkMessage, setCheckMessage] = useState('')
+  const [, setCheckMessage] = useState('')
   const inputRefs = useRef<Record<string, HTMLInputElement | null>>({})
   const hasCelebratedRef = useRef(isSolved)
   const markGiftOpened = useBirthdayStore((state) => state.markGiftOpened)

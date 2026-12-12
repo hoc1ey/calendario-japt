@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import {
-  ArrowLeft,
   Disc3,
   Library,
   ListMusic,

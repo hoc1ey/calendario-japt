@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Download,
   TicketCheck,
-  TicketPlus,
 } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import { motion, useReducedMotion } from 'motion/react'
@@ -117,6 +115,21 @@ export function GiftFourPage() {
             {isSaved
               ? 'Cupón guardado en la Cuponera'
               : 'Guardar cupón en la Cuponera'}
+          </motion.button>
+
+          <motion.button
+            type="button"
+            onClick={handleDownload}
+            disabled={isSaving}
+            whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/80 px-6 py-3.5 text-sm font-bold text-berry transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry disabled:opacity-70"
+          >
+            <Download size={18} strokeWidth={1.8} aria-hidden="true" />
+            {isSaving
+              ? 'Preparando descarga...'
+              : isDownloaded
+                ? 'Descargar cupón de nuevo'
+                : 'Descargar cupón'}
           </motion.button>
 
         </div>

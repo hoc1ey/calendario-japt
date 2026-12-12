@@ -3,11 +3,8 @@ import {
   ArrowRight,
   Cookie,
   Heart,
-  Lock,
-  PartyPopper,
   RotateCcw,
   Sparkles,
-  Unlock,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
@@ -65,7 +62,6 @@ export function GiftNinePage() {
   const completeFortuneCookie = useBirthdayStore(
     (state) => state.completeFortuneCookie,
   )
-  const unlockedUpTo = useBirthdayStore((state) => state.unlockedUpTo)
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {

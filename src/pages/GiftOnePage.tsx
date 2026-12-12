@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Download } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import { Link } from 'react-router-dom'
 import { MembershipCard } from '../components/MembershipCard'

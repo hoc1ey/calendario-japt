@@ -4,11 +4,8 @@ import {
   Check,
   Disc3,
   Loader2,
-  Lock,
-  PartyPopper,
   RotateCcw,
   Sparkles,
-  Unlock,
   X,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -142,7 +139,6 @@ export function GiftEightPage() {
   const completeDecisionWheel = useBirthdayStore(
     (state) => state.completeDecisionWheel,
   )
-  const unlockedUpTo = useBirthdayStore((state) => state.unlockedUpTo)
   const reduceMotion = useReducedMotion()
 
   const resolvedCount = slots.filter(
@@ -163,8 +159,6 @@ export function GiftEightPage() {
   const allEmpty = slots.every(
     (slot) => !slot.question.trim() && !slot.verdict,
   )
-  const remaining = DECISION_SLOT_COUNT - resolvedCount
-
   useEffect(() => {
     markGiftOpened(8)
   }, [markGiftOpened])

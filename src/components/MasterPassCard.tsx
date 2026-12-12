@@ -1,7 +1,5 @@
 import {
-  CheckCircle2,
   Infinity as InfinityIcon,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react'
 import {
@@ -14,20 +12,6 @@ import {
 
 type MasterPassCardProps = {
   className?: string
-}
-
-function SinceritySeal() {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative grid h-16 w-16 shrink-0 -rotate-6 place-items-center rounded-full border-2 border-dashed border-berry/70 bg-canvas/90 text-berry shadow-inner"
-    >
-      <ShieldCheck size={25} strokeWidth={1.6} />
-      <span className="absolute -bottom-1.5 rounded-full bg-berry px-2 py-0.5 text-[7px] font-bold tracking-[0.14em] text-canvas uppercase">
-        Sello
-      </span>
-    </div>
-  )
 }
 
 function TicketBarcode() {

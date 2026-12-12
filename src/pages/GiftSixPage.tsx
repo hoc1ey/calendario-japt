@@ -1,10 +1,8 @@
 import { useEffect } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
   Heart,
-  Library,
   Music,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'

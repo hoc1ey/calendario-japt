@@ -7,7 +7,6 @@ import {
   Pause,
   PhoneMissed,
   Play,
-  Sparkles,
   Voicemail,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
