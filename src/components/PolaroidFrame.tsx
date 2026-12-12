@@ -6,6 +6,7 @@ type PolaroidFrameProps = {
   imageUrl?: string
   alt?: string
   caption?: string
+  giftNumber?: number
   className?: string
 }
 
@@ -15,6 +16,7 @@ export function PolaroidFrame({
   imageUrl,
   alt = 'Retrato ilustrado de Joss',
   caption = 'Así te veo: en casa, con tus gatos y Sherlock de guardia.',
+  giftNumber = 10,
   className = '',
 }: PolaroidFrameProps) {
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
@@ -32,6 +34,8 @@ export function PolaroidFrame({
         ? 'loaded'
         : 'loading'
   const isLoaded = imageStatus === 'loaded'
+
+  console.log(imageStatus);
 
   useEffect(() => {
     if (!isLightboxOpen) {
@@ -78,9 +82,8 @@ export function PolaroidFrame({
           <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-canvas">
             <div
               aria-hidden={isLoaded}
-              className={`flex h-full w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-petal bg-[linear-gradient(160deg,#FAF5F6_0%,#F7E8EA_58%,#EED6D8_100%)] px-6 text-center transition-opacity duration-500 ${
-                isLoaded ? 'pointer-events-none opacity-0' : 'opacity-100'
-              }`}
+              className={`flex h-full w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-petal bg-[linear-gradient(160deg,#FAF5F6_0%,#F7E8EA_58%,#EED6D8_100%)] px-6 text-center transition-opacity duration-500 ${isLoaded ? 'pointer-events-none opacity-0' : 'opacity-100'
+                }`}
             >
               <span className="relative grid h-14 w-14 place-items-center rounded-full bg-canvas text-berry shadow-sm">
                 <ImagePlus size={24} strokeWidth={1.7} aria-hidden="true" />
@@ -93,8 +96,8 @@ export function PolaroidFrame({
                   Espacio reservado
                 </p>
                 <p className="mt-1.5 text-[12px] leading-relaxed font-semibold text-plum/65">
-                  Aquí irá la fotografía vertical del Regalo 10: tus gatos, tus
-                  plantas y el detective Sherlock.
+                  Aquí irá la fotografía vertical del Regalo {giftNumber}: tus
+                  gatos, tus plantas y el detective Sherlock.
                 </p>
               </div>
               <span className="rounded-full border border-dashed border-berry/40 bg-canvas/75 px-3 py-1 text-[9px] font-bold tracking-[0.14em] text-berry uppercase">
@@ -108,9 +111,8 @@ export function PolaroidFrame({
                 alt={alt}
                 onLoad={() => setLoadedSrc(imageUrl)}
                 onError={() => setFailedSrc(imageUrl)}
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-                  isLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
               />
             )}
 
@@ -135,7 +137,7 @@ export function PolaroidFrame({
               {caption}
             </p>
             <p className="mt-0.5 text-[8px] font-bold tracking-[0.18em] text-plum/40 uppercase">
-              Retrato 10 · Edición 24 años
+              Retrato {giftNumber} · Edición 24 años
             </p>
           </figcaption>
         </div>

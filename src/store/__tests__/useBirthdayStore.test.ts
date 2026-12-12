@@ -1,4 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import {
+  createMasterPass,
+  MASTER_PASS_ID,
+} from '../../data/masterPass'
 import { useBirthdayStore } from '../useBirthdayStore'
 
 const STORAGE_KEY = 'anahi-birthday-progress-v1'
@@ -179,6 +183,214 @@ describe('useBirthdayStore', () => {
 
     expect(persisted.state?.openedBoxes).toContain(12)
     expect(persisted.state?.unlockedUpTo).toBe(13)
+  })
+
+  it('agrega el pase a su lista sin mezclarlo con cupones ni alterar el progreso', () => {
+    useBirthdayStore.setState({
+      openedBoxes: Array.from({ length: 9 }, (_, index) => index + 1),
+      unlockedUpTo: 10,
+      couponsUnlocked: false,
+      unlockedCoupons: [],
+      passes: [],
+      redeemedCoupons: [],
+    })
+
+    const store = useBirthdayStore.getState()
+    store.addPass(createMasterPass())
+
+    const state = useBirthdayStore.getState()
+    expect(state.openedBoxes).not.toContain(10)
+    expect(state.unlockedUpTo).toBe(10)
+    expect(state.couponsUnlocked).toBe(false)
+    expect(state.unlockedCoupons).toHaveLength(0)
+
+    const pass = state.passes.find(
+      (storedPass) => storedPass.id === MASTER_PASS_ID,
+    )
+    expect(pass).toMatchObject({
+      boxNumber: 10,
+      isPermanent: true,
+      unlimited: true,
+    })
+
+    state.addPass(createMasterPass())
+    expect(useBirthdayStore.getState().passes).toHaveLength(1)
+    useBirthdayStore.getState().redeemCoupon(MASTER_PASS_ID)
+    expect(useBirthdayStore.getState().redeemedCoupons).not.toContain(
+      MASTER_PASS_ID,
+    )
+
+    const persisted = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) ?? '{}',
+    ) as {
+      state?: {
+        unlockedUpTo?: number
+        couponsUnlocked?: boolean
+        passes?: Array<{
+          id?: string
+          boxNumber?: number
+          isPermanent?: boolean
+          unlimited?: boolean
+        }>
+      }
+    }
+
+    expect(persisted.state?.unlockedUpTo).toBe(10)
+    expect(persisted.state?.couponsUnlocked).toBe(false)
+    expect(persisted.state?.passes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: MASTER_PASS_ID,
+          boxNumber: 10,
+          isPermanent: true,
+          unlimited: true,
+        }),
+      ]),
+    )
+  })
+
+  it('migra al nuevo orden las casillas 10 y 20 del progreso persistido', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        state: {
+          unlockedUpTo: 11,
+          openedBoxes: [10],
+          unlockedCoupons: [],
+        },
+        version: 1,
+      }),
+    )
+
+    await useBirthdayStore.persist.rehydrate()
+
+    expect(useBirthdayStore.getState().openedBoxes).toEqual([])
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        state: {
+          unlockedUpTo: 20,
+          openedBoxes: [10],
+          unlockedCoupons: [],
+        },
+        version: 1,
+      }),
+    )
+
+    await useBirthdayStore.persist.rehydrate()
+
+    expect(useBirthdayStore.getState().openedBoxes).toEqual([20])
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        state: {
+          unlockedUpTo: 21,
+          openedBoxes: [20],
+          couponsUnlocked: true,
+          unlockedCoupons: [
+            {
+              ...createMasterPass(),
+              boxNumber: 20,
+              code: 'SIN-20',
+            },
+          ],
+        },
+        version: 1,
+      }),
+    )
+
+    await useBirthdayStore.persist.rehydrate()
+
+    const migratedState = useBirthdayStore.getState()
+    expect(migratedState.openedBoxes).toEqual([10])
+    expect(migratedState.unlockedUpTo).toBe(21)
+    expect(migratedState.couponsUnlocked).toBe(false)
+    expect(migratedState.unlockedCoupons).not.toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: MASTER_PASS_ID,
+        }),
+      ]),
+    )
+    expect(migratedState.passes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: MASTER_PASS_ID,
+          boxNumber: 10,
+          code: 'SIN-10',
+          isPermanent: true,
+          unlimited: true,
+        }),
+      ]),
+    )
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        state: {
+          unlockedUpTo: 21,
+          openedBoxes: [10, 20],
+          couponsUnlocked: true,
+          unlockedCoupons: [
+            {
+              ...createMasterPass(),
+              boxNumber: 10,
+              code: 'SIN-10',
+            },
+          ],
+        },
+        version: 2,
+      }),
+    )
+
+    await useBirthdayStore.persist.rehydrate()
+
+    const versionTwoState = useBirthdayStore.getState()
+    expect(versionTwoState.openedBoxes).toEqual([10, 20])
+    expect(versionTwoState.couponsUnlocked).toBe(false)
+    expect(versionTwoState.passes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: MASTER_PASS_ID,
+          boxNumber: 10,
+        }),
+      ]),
+    )
+    expect(versionTwoState.unlockedCoupons).not.toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: MASTER_PASS_ID }),
+      ]),
+    )
+  })
+
+  it('sopla la torta, marca la casilla 23 y desbloquea la 24', () => {
+    useBirthdayStore.setState({
+      openedBoxes: Array.from({ length: 22 }, (_, index) => index + 1),
+      unlockedUpTo: 23,
+    })
+
+    useBirthdayStore.getState().completeBirthdayCake()
+
+    const state = useBirthdayStore.getState()
+    expect(state.openedBoxes).toContain(23)
+    expect(state.unlockedUpTo).toBe(24)
+    expect(state.gamesProgress.birthdayCake.isBlown).toBe(true)
+
+    const persisted = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) ?? '{}',
+    ) as {
+      state?: {
+        openedBoxes?: number[]
+        unlockedUpTo?: number
+        gamesProgress?: { birthdayCake?: { isBlown?: boolean } }
+      }
+    }
+
+    expect(persisted.state?.openedBoxes).toContain(23)
+    expect(persisted.state?.unlockedUpTo).toBe(24)
+    expect(persisted.state?.gamesProgress?.birthdayCake?.isBlown).toBe(true)
   })
 
   it('persiste y reinicia el rompecabezas', () => {

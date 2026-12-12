@@ -1,30 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
-  Clock3,
   Flame,
   Heart,
   Image as ImageIcon,
   Laugh,
   Loader2,
-  Lock,
   MessageCircle,
-  MessagesSquare,
-  PartyPopper,
-  RotateCcw,
   ScanLine,
-  Sparkles,
   Swords,
   Trophy,
-  Unlock,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CelebrationTrigger } from '../components/CelebrationTrigger'
 import { CraftCard } from '../components/CraftCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import {
   WHATSAPP_ANALYSIS_DURATION_MS,
   WHATSAPP_ANALYSIS_TICK_MS,
@@ -34,6 +27,7 @@ import {
   type WhatsappStatId,
 } from '../data/whatsappAnalysis'
 import { useBirthdayStore } from '../store/useBirthdayStore'
+import { scrollPageToTop } from '../utils/scrollToTop'
 
 type AnalysisStage = 'intro' | 'loading' | 'results'
 
@@ -70,9 +64,8 @@ function ComparisonBar({
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
           <p
-            className={`flex items-center gap-1 text-xs font-bold ${
-              isWinner ? 'text-berry' : 'text-plum/65'
-            }`}
+            className={`flex items-center gap-1 text-xs font-bold ${isWinner ? 'text-berry' : 'text-plum/65'
+              }`}
           >
             {name}
             {isWinner && (
@@ -88,9 +81,8 @@ function ComparisonBar({
           </p>
         </div>
         <span
-          className={`shrink-0 font-serif text-xl leading-none ${
-            isWinner ? 'text-berry' : 'text-plum/60'
-          }`}
+          className={`shrink-0 font-serif text-xl leading-none ${isWinner ? 'text-berry' : 'text-plum/60'
+            }`}
         >
           {percent}%
         </span>
@@ -104,9 +96,8 @@ function ComparisonBar({
           initial={{ width: 0 }}
           animate={{ width: `${percent}%` }}
           transition={{ duration: 0.75, ease: 'easeOut' }}
-          className={`h-full rounded-full ${
-            isWinner ? 'bg-berry' : 'bg-petal/60'
-          }`}
+          className={`h-full rounded-full ${isWinner ? 'bg-berry' : 'bg-petal/60'
+            }`}
         />
       </div>
     </div>
@@ -125,6 +116,7 @@ export function GiftElevenPage() {
   const [progress, setProgress] = useState(0)
   const [messageIndex, setMessageIndex] = useState(0)
   const [showCelebration, setShowCelebration] = useState(false)
+  const previousStageRef = useRef<AnalysisStage>(stage)
   const markGiftOpened = useBirthdayStore((state) => state.markGiftOpened)
   const completeWhatsappAnalysis = useBirthdayStore(
     (state) => state.completeWhatsappAnalysis,
@@ -134,6 +126,17 @@ export function GiftElevenPage() {
   useEffect(() => {
     markGiftOpened(11)
   }, [markGiftOpened])
+
+  useEffect(() => {
+    const previousStage = previousStageRef.current
+    previousStageRef.current = stage
+
+    // Al terminar el análisis, vuelve arriba para que las estadísticas se
+    // lean desde el veredicto y no desde la mitad de la página.
+    if (previousStage === 'loading' && stage === 'results') {
+      scrollPageToTop()
+    }
+  }, [stage])
 
   useEffect(() => {
     if (stage !== 'loading') {
@@ -179,67 +182,11 @@ export function GiftElevenPage() {
         options={ANALYSIS_CELEBRATION_OPTIONS}
       />
 
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
-
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-7 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <div className="relative flex items-start justify-between gap-3">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <Sparkles size={13} strokeWidth={1.9} aria-hidden="true" />
-            Casilla 11 • Laboratorio de Chats
-          </p>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-canvas text-berry shadow-sm">
-            <MessagesSquare size={22} strokeWidth={1.6} aria-hidden="true" />
-          </span>
-        </div>
-
-        <h1 className="relative mt-3 font-serif text-[2.35rem] leading-[1.02] text-plum sm:text-5xl">
-          ¿Quién Ganó el Chat?
-        </h1>
-
-        <p className="relative mt-1 font-hand text-2xl leading-tight text-berry">
-          Analizador de Personalidad Joss vs. José
-        </p>
-
-        <p className="relative mt-3 text-[15px] leading-relaxed text-plum/75">
-          Cinco estadísticas, dos versiones de la historia y un chat lleno de
-          evidencia. La ciencia por fin se dignó a revisar sus conversaciones.
-        </p>
-
-        <div className="relative mt-4 grid grid-cols-3 gap-2">
-          <span className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-petal/70 bg-canvas/70 px-2 py-2 text-[10px] font-bold text-plum/70">
-            <Clock3 size={13} strokeWidth={1.9} aria-hidden="true" />
-            7 segundos
-          </span>
-          <span className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-petal/70 bg-canvas/70 px-2 py-2 text-[10px] font-bold text-plum/70">
-            <MessageCircle size={13} strokeWidth={1.9} aria-hidden="true" />
-            2 versiones
-          </span>
-          <span className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-petal/70 bg-canvas/70 px-2 py-2 text-[10px] font-bold text-plum/70">
-            <Sparkles size={13} strokeWidth={1.9} aria-hidden="true" />5
-            veredictos
-          </span>
-        </div>
-      </motion.header>
+      <GiftPageHeader
+        eyebrow="Regalo #11 • Laboratorio de Chats"
+        title="¿Quién Ganó el Chat?"
+        description="Cinco estadísticas, dos versiones de la historia y un chat lleno de evidencia. La ciencia por fin se dignó a revisar sus conversaciones."
+      />
 
       {stage === 'intro' && (
         <motion.section
@@ -317,22 +264,12 @@ export function GiftElevenPage() {
             <button
               type="button"
               onClick={startAnalysis}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-berry px-5 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+              className="mt-4 mb-4 flex w-full items-center justify-center gap-2 rounded-full bg-berry px-5 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
             >
               <ScanLine size={17} strokeWidth={2} aria-hidden="true" />
               Analizar personalidad basada en conversaciones
             </button>
 
-            <div className="mt-3 flex items-center justify-center gap-4 text-[10px] font-bold text-plum/45">
-              <span className="inline-flex items-center gap-1">
-                <Clock3 size={12} strokeWidth={2} aria-hidden="true" />
-                Análisis simulado
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <Lock size={12} strokeWidth={2} aria-hidden="true" />
-                Privado y local
-              </span>
-            </div>
           </CraftCard>
         </motion.section>
       )}
@@ -415,9 +352,8 @@ export function GiftElevenPage() {
                 {WHATSAPP_LOADING_MESSAGES.map((_, index) => (
                   <span
                     key={index}
-                    className={`h-1.5 flex-1 rounded-full transition-colors ${
-                      index <= messageIndex ? 'bg-berry/70' : 'bg-petal/25'
-                    }`}
+                    className={`h-1.5 flex-1 rounded-full transition-colors ${index <= messageIndex ? 'bg-berry/70' : 'bg-petal/25'
+                      }`}
                   />
                 ))}
               </div>
@@ -605,59 +541,23 @@ export function GiftElevenPage() {
             </p>
           </div>
 
-          <div className="relative mt-5 overflow-hidden rounded-3xl border-2 border-berry/30 bg-[#FCE7EB] p-5 text-center shadow-craft">
-            <span
-              aria-hidden="true"
-              className="absolute -top-1.5 left-7 h-4 w-14 -rotate-6 rounded-[2px] border border-berry/20 bg-canvas/85"
-            />
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-canvas text-berry">
-              <PartyPopper size={26} strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <p className="mt-3 font-hand text-2xl leading-none text-berry">
-              Regalo 12 desbloqueado
-            </p>
-            <h2 className="mt-1 font-serif text-3xl leading-tight text-plum">
-              La Casilla 12 ya está lista
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-plum/70">
-              El análisis quedó guardado y la siguiente sorpresa ya se puede
-              abrir. Puedes volver a correr el experimento cuando quieras, aunque
-              el resultado probablemente no cambie.
-            </p>
 
-            <Link
-              to="/calendario"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-berry px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-            >
-              <Unlock size={17} strokeWidth={2} aria-hidden="true" />
-              Continuar al Regalo 12
-              <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
-            </Link>
-
-            <button
-              type="button"
-              onClick={startAnalysis}
-              className="mx-auto mt-2.5 inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-[11px] font-bold text-plum/55 transition-colors hover:bg-canvas/70 hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-            >
-              <RotateCcw size={13} strokeWidth={2} aria-hidden="true" />
-              Volver a analizar
-            </button>
-          </div>
         </motion.section>
       )}
+
+      <Link
+        to="/calendario"
+        className=" mt-8 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+      >
+        Continuar al calendario
+        <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+      </Link>
 
       <p className="mt-6 text-center font-hand text-xl leading-snug text-plum/55">
         {stage === 'results'
           ? 'Ningún chat salió herido en este análisis. Solo un poco de dignidad.'
           : 'Aviso: este análisis no tiene validez científica, pero sí mucho cariño.'}
       </p>
-
-      <Link
-        to="/calendario"
-        className="mt-6 flex w-full items-center justify-center rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        Volver al calendario
-      </Link>
     </div>
   )
 }

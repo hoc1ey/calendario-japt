@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
   AlertCircle,
-  ArrowLeft,
   ArrowRight,
   Check,
   Heart,
@@ -15,6 +14,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CelebrationTrigger } from '../components/CelebrationTrigger'
 import { CraftCard } from '../components/CraftCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import {
   formatVoicemailDuration,
   VOICEMAIL_CONTACTS,
@@ -107,16 +107,15 @@ function VoiceWaveform({
             transition={
               shouldAnimate
                 ? {
-                    duration: 0.72 + (index % 5) * 0.08,
-                    delay: (index % 8) * 0.035,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }
+                  duration: 0.72 + (index % 5) * 0.08,
+                  delay: (index % 8) * 0.035,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }
                 : { duration: 0.2, ease: 'easeOut' }
             }
-            className={`w-full flex-1 origin-center rounded-full ${
-              isFilled ? 'bg-berry' : 'bg-petal/35'
-            }`}
+            className={`w-full flex-1 origin-center rounded-full ${isFilled ? 'bg-berry' : 'bg-petal/35'
+              }`}
           />
         )
       })}
@@ -168,76 +167,11 @@ export function GiftTwelvePage() {
         aria-hidden="true"
       />
 
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
-
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-7 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <div className="relative flex items-start justify-between gap-3">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <Voicemail size={13} strokeWidth={1.9} aria-hidden="true" />
-            Casilla 12 • Buzón Especial
-          </p>
-          <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-canvas text-berry shadow-sm">
-            <PhoneMissed size={21} strokeWidth={1.7} aria-hidden="true" />
-            {unheardCount > 0 && (
-              <span
-                aria-hidden="true"
-                className="absolute -top-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full border-2 border-canvas bg-berry text-[8px] font-bold text-canvas"
-              >
-                {unheardCount}
-              </span>
-            )}
-          </span>
-        </div>
-
-        <h1 className="relative mt-3 font-serif text-[2.35rem] leading-[1.02] text-plum sm:text-5xl">
-          Mensajes en tu Buzón
-        </h1>
-
-        <p className="relative mt-1 font-hand text-2xl leading-tight text-berry">
-          Cinco llamadas, cinco voces, cero prisa.
-        </p>
-
-        <p className="relative mt-3 text-[15px] leading-relaxed text-plum/75">
-          El teléfono sonó, nadie contestó y aun así te dejaron lo mejor de la
-          conversación. Ponte cómoda, sube un poquito el volumen y escucha lo
-          que guardaron para ti.
-        </p>
-
-        <div className="relative mt-4 grid grid-cols-3 gap-2">
-          <span className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-petal/70 bg-canvas/70 px-2 py-2 text-[10px] font-bold text-plum/70">
-            <Voicemail size={13} strokeWidth={1.9} aria-hidden="true" />5
-            mensajes
-          </span>
-          <span className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-petal/70 bg-canvas/70 px-2 py-2 text-[10px] font-bold text-plum/70">
-            <PhoneMissed size={13} strokeWidth={1.9} aria-hidden="true" />5
-            perdidas
-          </span>
-          <span className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-dashed border-petal/70 bg-canvas/70 px-2 py-2 text-[10px] font-bold text-plum/70">
-            <Heart size={13} strokeWidth={1.9} aria-hidden="true" />
-            Con cariño
-          </span>
-        </div>
-      </motion.header>
+      <GiftPageHeader
+        eyebrow="Regalo #12 • Buzón Especial"
+        title="Mensajes en tu Buzón"
+        description="El teléfono sonó, nadie contestó y aun así te dejaron lo mejor de la conversación. Ponte cómoda, sube un poquito el volumen y escucha lo que guardaron para ti."
+      />
 
       <motion.section
         aria-labelledby="voicemail-summary-title"
@@ -333,7 +267,7 @@ export function GiftTwelvePage() {
             </div>
           </div>
 
-          <div className="relative mt-3 flex items-center justify-between gap-3">
+          <div className="relative mt-3 flex items-center justify-between gap-3 px-3">
             <p className="text-[10px] font-semibold text-plum/50">
               Escuchados {heardCount} de {VOICEMAIL_CONTACTS.length}
             </p>
@@ -341,18 +275,13 @@ export function GiftTwelvePage() {
               {VOICEMAIL_CONTACTS.map((contact) => (
                 <span
                   key={contact.id}
-                  className={`h-1.5 w-4 rounded-full transition-colors ${
-                    heardSet.has(contact.id) ? 'bg-berry' : 'bg-petal/25'
-                  }`}
+                  className={`h-1.5 w-4 rounded-full transition-colors ${heardSet.has(contact.id) ? 'bg-berry' : 'bg-petal/25'
+                    }`}
                 />
               ))}
             </div>
           </div>
 
-          <p className="relative mt-3 rounded-2xl bg-canvas/65 px-3 py-2 text-[11px] leading-relaxed font-semibold text-plum/60">
-            Ninguna era urgente. Todas eran para decirte algo bonito.
-            (Probablemente.)
-          </p>
         </div>
       </motion.section>
 
@@ -375,17 +304,9 @@ export function GiftTwelvePage() {
               Historial del buzón
             </h2>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-dashed border-petal/70 bg-canvas/70 px-2.5 py-1 text-[9px] font-bold tracking-[0.12em] text-plum/50 uppercase">
-            <Sparkles size={11} strokeWidth={2} aria-hidden="true" />
-            {VOICEMAIL_CONTACTS.length} audios
-          </span>
         </div>
 
         <CraftCard ornament="rose">
-          <p className="pr-8 text-[11px] font-semibold text-plum/55">
-            Toca el botón de cada mensaje. Solo suena uno a la vez, para que no
-            se encimen las voces.
-          </p>
 
           <ol className="mt-3 space-y-3">
             {VOICEMAIL_CONTACTS.map((contact, index) => {
@@ -412,11 +333,10 @@ export function GiftTwelvePage() {
                 >
                   <article
                     aria-label={`Mensaje de voz de ${contact.name}`}
-                    className={`relative overflow-hidden rounded-2xl border p-3 transition-colors ${
-                      isActive
+                    className={`relative overflow-hidden rounded-2xl border p-3 transition-colors ${isActive
                         ? 'border-berry/50 bg-canvas shadow-[0_12px_24px_-20px_rgba(74,37,44,0.55)]'
                         : 'border-dashed border-petal/60 bg-canvas/65'
-                    }`}
+                      }`}
                   >
                     {isActive && (
                       <span
@@ -458,11 +378,10 @@ export function GiftTwelvePage() {
 
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8px] font-bold tracking-[0.1em] uppercase ${
-                              isHeard
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8px] font-bold tracking-[0.1em] uppercase ${isHeard
                                 ? 'bg-berry/10 text-berry'
                                 : 'bg-blush/80 text-plum/60'
-                            }`}
+                              }`}
                           >
                             {isHeard ? (
                               <Check
@@ -488,14 +407,12 @@ export function GiftTwelvePage() {
                       <button
                         type="button"
                         onClick={() => toggle(contact)}
-                        aria-label={`${
-                          isContactPlaying ? 'Pausar' : 'Reproducir'
-                        } mensaje de voz de ${contact.name}`}
-                        className={`ml-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-full transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${
-                          isContactPlaying
+                        aria-label={`${isContactPlaying ? 'Pausar' : 'Reproducir'
+                          } mensaje de voz de ${contact.name}`}
+                        className={`ml-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-full transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${isContactPlaying
                             ? 'bg-berry text-canvas shadow-[0_10px_20px_-12px_rgba(200,109,124,0.9)]'
                             : 'border border-dashed border-petal/70 bg-canvas text-berry hover:bg-blush'
-                        }`}
+                          }`}
                       >
                         {isContactPlaying ? (
                           <Pause
@@ -534,8 +451,8 @@ export function GiftTwelvePage() {
                       aria-valuetext={
                         isActive
                           ? `${formatVoicemailDuration(
-                              contactElapsed,
-                            )} de ${formatVoicemailDuration(contactDuration)}`
+                            contactElapsed,
+                          )} de ${formatVoicemailDuration(contactDuration)}`
                           : 'Sin reproducir'
                       }
                       className="mt-1.5 h-1 overflow-hidden rounded-full bg-petal/20"
@@ -552,8 +469,8 @@ export function GiftTwelvePage() {
                       <span>
                         {isActive
                           ? `${formatVoicemailDuration(
-                              contactElapsed,
-                            )} de ${formatVoicemailDuration(contactDuration)}`
+                            contactElapsed,
+                          )} de ${formatVoicemailDuration(contactDuration)}`
                           : isHeard
                             ? 'Mensaje escuchado'
                             : 'Toca play para escuchar'}
@@ -615,22 +532,16 @@ export function GiftTwelvePage() {
           Vuelve cuando quieras, repite el que te sacó una sonrisa y recuerda
           que siempre hay alguien dejándote un recado.
         </p>
-        <p className="mt-2 text-[9px] font-bold tracking-[0.14em] text-plum/35 uppercase">
-          P. D. Si alguno suena a melodía, es el buzón afinando la garganta.
-        </p>
+
       </motion.div>
+
 
       <Link
         to="/calendario"
-        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+        className=" mt-8 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
       >
-        <ArrowRight
-          size={16}
-          strokeWidth={2}
-          className="rotate-180"
-          aria-hidden="true"
-        />
-        Volver al calendario
+        Continuar al calendario
+        <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
       </Link>
     </div>
   )

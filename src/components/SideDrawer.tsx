@@ -5,6 +5,7 @@ import {
   Crown,
   Home,
   Library,
+  ShieldCheck,
   Ticket,
   X,
   type LucideIcon,
@@ -58,6 +59,7 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
   const openedBoxes = useBirthdayStore((state) => state.openedBoxes)
   const couponsUnlocked = useBirthdayStore((state) => state.couponsUnlocked)
   const unlockedCoupons = useBirthdayStore((state) => state.unlockedCoupons)
+  const passes = useBirthdayStore((state) => state.passes)
   const isMusicLibraryUnlocked = useBirthdayStore(
     (state) => state.isMusicLibraryUnlocked,
   )
@@ -67,6 +69,7 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
 
   const hasVipCard = openedBoxes.includes(1)
   const hasCouponera = couponsUnlocked || unlockedCoupons.length > 0
+  const hasPassList = passes.length > 0
   const openedCouponBoxes = openedBoxes.filter((box) =>
     COUPON_BOXES.includes(box),
   ).length
@@ -191,6 +194,17 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
                       Icon={Ticket}
                       label="Mis Cupones"
                       badge={String(couponCount)}
+                      onClose={onClose}
+                    />
+                  </li>
+                )}
+                {hasPassList && (
+                  <li>
+                    <DrawerLink
+                      to="/pases"
+                      Icon={ShieldCheck}
+                      label="Mis Pases"
+                      badge={String(passes.length)}
                       onClose={onClose}
                     />
                   </li>

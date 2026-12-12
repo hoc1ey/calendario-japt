@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Download,
+  TicketCheck,
   TicketPlus,
 } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import { VoucherTicket } from '../components/VoucherTicket'
 import { useBirthdayStore } from '../store/useBirthdayStore'
 import { useMenuSpotlight } from '../store/useMenuSpotlight'
@@ -74,24 +75,13 @@ export function GiftFourteenPage() {
 
   return (
     <div className="px-5 pt-3 pb-12">
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
 
-      <p className="mt-4 font-hand text-2xl text-berry">
-        Regalo #14 • Plan oficial
-      </p>
-      <h1 className="mt-1 font-serif text-[2.35rem] leading-[1.05] text-plum sm:text-5xl">
-        Una noche de cine y combo
-      </h1>
-      <p className="mt-3 text-[15px] leading-relaxed text-plum/75">
-        Tú eliges la película, el horario y los sabores de las palomitas. Yo me
-        encargo de las entradas, los snacks y de no hacer spoilers.
-      </p>
+
+      <GiftPageHeader
+        eyebrow="Regalo #14 • Plan oficial"
+        title="Una noche de cine y combo"
+        description="Tú eliges la película, el horario y los sabores de las palomitas. Yo me encargo de las entradas, los snacks y de no hacer spoilers."
+      />
 
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
@@ -103,46 +93,34 @@ export function GiftFourteenPage() {
       </motion.div>
 
       <div className="mt-6 space-y-3">
-        <button
-          type="button"
-          onClick={handleAddToCouponera}
-          aria-pressed={isSaved}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-berry px-6 py-3.5 text-sm font-bold text-canvas shadow-md shadow-berry/25 transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-        >
-          {isSaved ? (
-            <CheckCircle2 size={18} strokeWidth={1.9} aria-hidden="true" />
-          ) : (
-            <TicketPlus size={18} strokeWidth={1.75} aria-hidden="true" />
-          )}
-          {isSaved
-            ? 'Guardado en tu cuponera'
-            : 'Agregar a mi cuponera virtual'}
-        </button>
 
-        {isSaved && (
-          <p className="text-center text-xs leading-relaxed text-plum/60">
-            Toca de nuevo el botón si quieres volver a ver dónde vive tu
-            cuponera.
-          </p>
-        )}
+        <div className="space-y-3">
+          <motion.button
+            type="button"
+            onClick={handleAddToCouponera}
+            aria-pressed={isSaved}
+            disabled={isSaved}
+            whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-berry px-6 py-3.5 text-sm font-bold text-canvas shadow-md shadow-berry/25 transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry disabled:cursor-default disabled:bg-berry/80"
+          >
+            {isSaved ? (
+              <CheckCircle2 size={18} strokeWidth={1.9} aria-hidden="true" />
+            ) : (
+              <TicketCheck size={18} strokeWidth={1.75} aria-hidden="true" />
+            )}
+            {isSaved
+              ? 'Cupón guardado en la Cuponera'
+              : 'Guardar cupón en la Cuponera'}
+          </motion.button>
 
-        <button
-          type="button"
-          onClick={handleDownload}
-          disabled={isSaving}
-          className="flex w-full items-center justify-center gap-2 rounded-full border border-berry bg-canvas/70 px-6 py-3.5 text-sm font-semibold text-berry transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry disabled:opacity-70"
-        >
-          <Download size={18} strokeWidth={1.75} aria-hidden="true" />
-          {isSaving ? 'Generando imagen...' : 'Descargar imagen del cupón'}
-        </button>
+        </div>
 
         {isSaved && (
           <Link
             to="/cupones"
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-dashed border-petal bg-blush/60 px-6 py-3 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+            className="flex items-center justify-center gap-2 rounded-full border border-dashed border-petal bg-blush/60 px-6 py-3 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
           >
             Ir a mi cuponera virtual
-            <ArrowRight size={17} strokeWidth={1.75} aria-hidden="true" />
           </Link>
         )}
 
@@ -164,9 +142,10 @@ export function GiftFourteenPage() {
 
       <Link
         to="/calendario"
-        className="mt-5 flex w-full items-center justify-center rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+        className=" mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
       >
-        Continuar al calendario (Casilla 15 desbloqueada)
+        Continuar al calendario
+        <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
       </Link>
     </div>
   )

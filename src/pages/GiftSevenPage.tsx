@@ -14,6 +14,7 @@ import {
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CraftCard } from '../components/CraftCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import {
   CROSSWORD_CELLS,
   CROSSWORD_GRID,
@@ -100,23 +101,21 @@ function ClueList({
                 onClick={() => onSelectWord(word)}
                 aria-label={`Pista ${word.number} ${directionLabel}: ${word.clue}`}
                 aria-current={isActive ? 'true' : undefined}
-                className={`flex w-full items-start gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${
-                  isActive
-                    ? 'border-berry bg-[#FCE7EB]'
-                    : isComplete
-                      ? 'border-[#B9D8C3] bg-[#F0F8F2]'
-                      : 'border-petal/50 bg-canvas/70 hover:border-petal hover:bg-canvas'
-                }`}
+                className={`flex w-full items-start gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${isActive
+                  ? 'border-berry bg-[#FCE7EB]'
+                  : isComplete
+                    ? 'border-[#B9D8C3] bg-[#F0F8F2]'
+                    : 'border-petal/50 bg-canvas/70 hover:border-petal hover:bg-canvas'
+                  }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-bold ${
-                    isComplete
-                      ? 'bg-[#D5EBDD] text-[#336B4A]'
-                      : isActive
-                        ? 'bg-berry text-canvas'
-                        : 'bg-petal/25 text-berry'
-                  }`}
+                  className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-bold ${isComplete
+                    ? 'bg-[#D5EBDD] text-[#336B4A]'
+                    : isActive
+                      ? 'bg-berry text-canvas'
+                      : 'bg-petal/25 text-berry'
+                    }`}
                 >
                   {isComplete ? (
                     <Check size={13} strokeWidth={3} />
@@ -126,11 +125,10 @@ function ClueList({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span
-                    className={`block text-[12.5px] leading-snug ${
-                      isComplete
-                        ? 'text-plum/55 line-through decoration-berry/35'
-                        : 'text-plum/85'
-                    }`}
+                    className={`block text-[12.5px] leading-snug ${isComplete
+                      ? 'text-plum/55 line-through decoration-berry/35'
+                      : 'text-plum/85'
+                      }`}
                   >
                     {word.clue}
                   </span>
@@ -234,7 +232,7 @@ export function GiftSevenPage() {
       : null
   const activeWordKeys = new Set(
     activeWord?.cells.map((cell) => getCrosswordCellKey(cell.row, cell.col)) ??
-      [],
+    [],
   )
   const activeCellKey = activeCell
     ? getCrosswordCellKey(activeCell.row, activeCell.col)
@@ -431,16 +429,14 @@ export function GiftSevenPage() {
 
     if (incorrectCount === 0) {
       setCheckMessage(
-        `Todo lo escrito está impecable: ${correctCount} ${
-          correctCount === 1 ? 'letra correcta' : 'letras correctas'
+        `Todo lo escrito está impecable: ${correctCount} ${correctCount === 1 ? 'letra correcta' : 'letras correctas'
         }.`,
       )
       return
     }
 
     setCheckMessage(
-      `${correctCount} ${
-        correctCount === 1 ? 'letra correcta' : 'letras correctas'
+      `${correctCount} ${correctCount === 1 ? 'letra correcta' : 'letras correctas'
       } y ${incorrectCount} por corregir. Las marcas desaparecen al volver a escribir.`,
     )
   }
@@ -458,54 +454,22 @@ export function GiftSevenPage() {
 
   return (
     <div className="px-5 pt-3 pb-12">
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
+      <GiftPageHeader
+        eyebrow="Regalo #07 • Reto de Memoria"
+        title="Crucigrama de Nuestros Chats"
+        description="Un recorrido por nuestras conversaciones. Completa las 10 palabras para desbloquear el Regalo 8."
+      />
 
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-7 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <p className="relative inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-          <Puzzle size={13} strokeWidth={1.9} aria-hidden="true" />
-          Reto de Memoria • Regalo 7
+      <div className="mt-4 rounded-2xl border border-dashed border-petal/70 bg-canvas/75 p-3.5">
+        <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
+          Antes de escribir
         </p>
-
-        <h1 className="relative mt-3 font-serif text-[2.35rem] leading-[1.02] text-plum sm:text-5xl">
-          Crucigrama de Nuestros Chats
-        </h1>
-
-        <p className="relative mt-3 text-[15px] leading-relaxed text-plum/75 italic">
-          Un recorrido por nuestras conversaciones. Completa las 10 palabras
-          para desbloquear el Regalo 8.
+        <p className="mt-1 text-[12px] leading-relaxed text-plum/75">
+          Usa MAYÚSCULAS, sin tildes y sin espacios: cada casilla guarda una
+          sola letra. Toca una casilla para activar su palabra; en un cruce,
+          tócala otra vez para cambiar entre horizontal y vertical.
         </p>
-
-        <div className="relative mt-4 rounded-2xl border border-dashed border-petal/70 bg-canvas/75 p-3.5">
-          <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            Antes de escribir
-          </p>
-          <p className="mt-1 text-[12px] leading-relaxed text-plum/75">
-            Usa MAYÚSCULAS, sin tildes y sin espacios: cada casilla guarda una
-            sola letra. Toca una casilla para activar su palabra; en un cruce,
-            tócala otra vez para cambiar entre horizontal y vertical.
-          </p>
-        </div>
-      </motion.header>
+      </div>
 
       <CraftCard className="mt-5" ornament="rose">
         <div className="flex items-start justify-between gap-3 pr-8">
@@ -559,11 +523,10 @@ export function GiftSevenPage() {
                 return (
                   <div
                     key={cell.key}
-                    className={`relative aspect-square rounded-[4px] border-2 ${background} ${
-                      isFocused
-                        ? 'z-10 border-berry shadow-[0_0_0_2px_rgba(200,109,124,0.18)]'
-                        : 'border-petal/45'
-                    }`}
+                    className={`relative aspect-square rounded-[4px] border-2 ${background} ${isFocused
+                      ? 'z-10 border-berry shadow-[0_0_0_2px_rgba(200,109,124,0.18)]'
+                      : 'border-petal/45'
+                      }`}
                   >
                     {cell.numbers.length > 0 && (
                       <span
@@ -590,9 +553,8 @@ export function GiftSevenPage() {
                       onClick={() => handleCellClick(cell)}
                       onKeyDown={(event) => handleCellKeyDown(event, cell)}
                       disabled={isSolved}
-                      aria-label={`Fila ${cell.row + 1}, columna ${
-                        cell.col + 1
-                      }`}
+                      aria-label={`Fila ${cell.row + 1}, columna ${cell.col + 1
+                        }`}
                       aria-invalid={checked === 'incorrect'}
                       className="h-full w-full rounded-[3px] bg-transparent pt-1.5 text-center text-[13px] leading-none font-bold text-plum uppercase caret-berry focus:outline-none disabled:cursor-default disabled:opacity-100 sm:text-[15px]"
                     />
@@ -603,26 +565,7 @@ export function GiftSevenPage() {
           </div>
         </div>
 
-        <p
-          aria-live="polite"
-          className="mt-3 min-h-12 rounded-2xl bg-canvas/70 px-3 py-2 text-[11.5px] leading-relaxed text-plum/75"
-        >
-          {activeWord ? (
-            <>
-              <span className="font-bold text-berry">
-                Pista {activeWord.number}{' '}
-                {activeWord.direction === 'across'
-                  ? 'horizontal'
-                  : 'vertical'}:
-              </span>{' '}
-              {activeWord.clue}
-            </>
-          ) : (
-            'Toca una casilla o una pista para empezar. El crucigrama sabrá si una palabra quedó completa.'
-          )}
-        </p>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex flex-wrap align-middle justify-center items-center gap-2">
           <button
             type="button"
             onClick={handleCheck}
@@ -632,17 +575,10 @@ export function GiftSevenPage() {
             <Check size={14} strokeWidth={2.5} aria-hidden="true" />
             Comprobar
           </button>
-          <p
-            aria-live="polite"
-            className="min-w-0 flex-1 text-[11px] leading-snug text-plum/60"
-          >
-            {checkMessage ||
-              'Comprobar pinta en verde las letras correctas y en rojo las que hay que revisar.'}
-          </p>
         </div>
       </CraftCard>
 
-      <CraftCard className="mt-5" ornament="cat">
+      <CraftCard className="mt-8" ornament="cat">
         <div className="flex items-center gap-3 pr-10">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-canvas text-berry">
             <Puzzle size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -747,9 +683,8 @@ export function GiftSevenPage() {
               <motion.div
                 initial={false}
                 animate={{
-                  width: `${
-                    (completedCount / CROSSWORD_WORDS.length) * 100
-                  }%`,
+                  width: `${(completedCount / CROSSWORD_WORDS.length) * 100
+                    }%`,
                 }}
                 transition={{ type: 'spring', stiffness: 140, damping: 20 }}
                 className="h-full rounded-full bg-berry"
@@ -770,18 +705,6 @@ export function GiftSevenPage() {
               Completa las 10 palabras para desbloquear el Regalo 8
             </button>
 
-            <p className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-plum/50">
-              <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" />
-              {completedCount === 0
-                ? 'El Regalo 8 sigue guardado en el taller.'
-                : `Faltan ${
-                    CROSSWORD_WORDS.length - completedCount
-                  } ${
-                    CROSSWORD_WORDS.length - completedCount === 1
-                      ? 'palabra'
-                      : 'palabras'
-                  } para abrirlo.`}
-            </p>
           </div>
         )}
       </section>
@@ -794,9 +717,10 @@ export function GiftSevenPage() {
 
       <Link
         to="/calendario"
-        className="mt-6 flex w-full items-center justify-center rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+        className=" mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
       >
-        Volver al calendario
+        Continuar al calendario
+        <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
       </Link>
     </div>
   )

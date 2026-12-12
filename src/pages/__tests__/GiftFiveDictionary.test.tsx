@@ -30,7 +30,7 @@ describe('Regalo 5 — Diccionario Oficial de Josselyn', () => {
       }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/edición especial • guía de traducción/i),
+      screen.getByText(/regalo #05 • guía de traducción/i),
     ).toBeInTheDocument()
     expect(
       screen.getByText(

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { MASTER_PASS_ID } from '../data/masterPass'
 
 export const TOTAL_BOXES = 24
 export const COUPON_BOXES: readonly number[] = [4, 14, 21]
@@ -11,6 +12,12 @@ export type GameProgress = {
   fortuneCookie: { isCracked: boolean; message: string }
   outfitTrivia: { isCompleted: boolean; score: number }
   whatsappAnalysis: { isCompleted: boolean }
+  birthdayCake: { isBlown: boolean }
+}
+
+export type CouponCondition = {
+  title: string
+  description: string
 }
 
 export type CouponItem = {
@@ -23,6 +30,15 @@ export type CouponItem = {
   imageUrl: string
   unlockedAt: string
   code: string
+  /** Condiciones que se muestran al abrir el cupón en la Cuponera Virtual. */
+  conditions?: CouponCondition[]
+  /** Nota manuscrita opcional que acompaña al cupón. */
+  handwrittenNote?: string
+}
+
+export type PassItem = CouponItem & {
+  isPermanent: true
+  unlimited: true
 }
 
 export type MusicItem = {
@@ -39,6 +55,7 @@ type BirthdayStore = {
   openedBoxes: number[]
   couponsUnlocked: boolean
   unlockedCoupons: CouponItem[]
+  passes: PassItem[]
   redeemedCoupons: string[]
   isMusicLibraryUnlocked: boolean
   hasSeenMusicLibrarySpotlight: boolean
@@ -52,9 +69,11 @@ type BirthdayStore = {
   completeDecisionWheel: () => void
   completeFortuneCookie: (message: string) => void
   completeWhatsappAnalysis: () => void
+  completeBirthdayCake: () => void
   completeSuperheroTest: () => void
   completeConfidentialFile: () => void
   addCoupon: (coupon: CouponItem) => void
+  addPass: (pass: PassItem) => void
   redeemCoupon: (couponId: string) => void
   unlockAndAddMusicItem: (item: MusicItem) => void
   dismissMusicLibrarySpotlight: () => void
@@ -77,6 +96,7 @@ const createInitialGamesProgress = (): GameProgress => ({
   fortuneCookie: { isCracked: false, message: '' },
   outfitTrivia: { isCompleted: false, score: 0 },
   whatsappAnalysis: { isCompleted: false },
+  birthdayCake: { isBlown: false },
 })
 
 export const useBirthdayStore = create<BirthdayStore>()(
@@ -86,6 +106,7 @@ export const useBirthdayStore = create<BirthdayStore>()(
       openedBoxes: [],
       couponsUnlocked: false,
       unlockedCoupons: [],
+      passes: [],
       redeemedCoupons: [],
       isMusicLibraryUnlocked: false,
       hasSeenMusicLibrarySpotlight: false,
@@ -210,6 +231,20 @@ export const useBirthdayStore = create<BirthdayStore>()(
             whatsappAnalysis: { isCompleted: true },
           },
         })),
+      completeBirthdayCake: () =>
+        set((state) => ({
+          openedBoxes: state.openedBoxes.includes(23)
+            ? state.openedBoxes
+            : [...state.openedBoxes, 23].sort((a, b) => a - b),
+          unlockedUpTo: Math.min(
+            TOTAL_BOXES,
+            Math.max(state.unlockedUpTo, 24),
+          ),
+          gamesProgress: {
+            ...state.gamesProgress,
+            birthdayCake: { isBlown: true },
+          },
+        })),
       completeSuperheroTest: () =>
         set((state) => ({
           openedBoxes: state.openedBoxes.includes(15)
@@ -246,12 +281,23 @@ export const useBirthdayStore = create<BirthdayStore>()(
             Math.max(state.unlockedUpTo, coupon.boxNumber + 1),
           ),
         })),
-      redeemCoupon: (couponId) =>
+      addPass: (pass) =>
+        set((state) => ({
+          passes: state.passes.some((stored) => stored.id === pass.id)
+            ? state.passes
+            : [...state.passes, pass],
+        })),
+      redeemCoupon: (couponId) => {
+        if (get().passes.some((pass) => pass.id === couponId)) {
+          return
+        }
+
         set((state) => ({
           redeemedCoupons: state.redeemedCoupons.includes(couponId)
             ? state.redeemedCoupons
             : [...state.redeemedCoupons, couponId],
-        })),
+        }))
+      },
       unlockAndAddMusicItem: (item) =>
         set((state) => ({
           isMusicLibraryUnlocked: true,
@@ -343,6 +389,7 @@ export const useBirthdayStore = create<BirthdayStore>()(
           openedBoxes: [],
           couponsUnlocked: false,
           unlockedCoupons: [],
+          passes: [],
           redeemedCoupons: [],
           isMusicLibraryUnlocked: false,
           hasSeenMusicLibrarySpotlight: false,
@@ -353,7 +400,83 @@ export const useBirthdayStore = create<BirthdayStore>()(
     }),
     {
       name: 'anahi-birthday-progress-v1',
-      version: 1,
+      version: 3,
+      migrate: (persistedState, version) => {
+        if (
+          typeof persistedState !== 'object' ||
+          persistedState === null
+        ) {
+          throw new TypeError('El progreso guardado del calendario no es válido.')
+        }
+
+        const state = persistedState as Partial<BirthdayStore>
+        if (version >= 3) {
+          return state as BirthdayStore
+        }
+
+        const legacyMasterPasses =
+          version < 3
+            ? (state.unlockedCoupons ?? []).filter(
+                (coupon) => coupon.id === MASTER_PASS_ID,
+              )
+            : []
+        const hasLegacyMasterPass = legacyMasterPasses.length > 0
+        const shouldSwapGiftProgress =
+          version < 2 &&
+          (hasLegacyMasterPass ||
+            state.openedBoxes?.includes(20) === true ||
+            (state.unlockedUpTo ?? 1) >= 20)
+        const openedBoxes =
+          version < 2 && state.openedBoxes
+            ? shouldSwapGiftProgress
+              ? [
+                  ...new Set(
+                    state.openedBoxes.map((boxNumber) =>
+                      boxNumber === 10
+                        ? 20
+                        : boxNumber === 20
+                          ? 10
+                          : boxNumber,
+                    ),
+                  ),
+                ].sort((a, b) => a - b)
+              : state.openedBoxes.filter((boxNumber) => boxNumber !== 10)
+            : state.openedBoxes
+
+        const passes = [...(state.passes ?? [])]
+        for (const legacyPass of legacyMasterPasses) {
+          if (!passes.some((pass) => pass.id === legacyPass.id)) {
+            passes.push({
+              ...legacyPass,
+              boxNumber: 10,
+              code: 'SIN-10',
+              isPermanent: true,
+              unlimited: true,
+            })
+          }
+        }
+
+        const unlockedCoupons = state.unlockedCoupons?.filter(
+          (coupon) => coupon.id !== MASTER_PASS_ID,
+        )
+        const hasOtherCoupon = unlockedCoupons?.length
+          ? true
+          : state.openedBoxes?.some((boxNumber) =>
+              COUPON_BOXES.includes(boxNumber),
+            ) === true
+        const couponsUnlocked =
+          hasLegacyMasterPass && !hasOtherCoupon
+            ? false
+            : state.couponsUnlocked
+
+        return {
+          ...state,
+          openedBoxes,
+          unlockedCoupons,
+          passes,
+          couponsUnlocked,
+        } as BirthdayStore
+      },
     },
   ),
 )

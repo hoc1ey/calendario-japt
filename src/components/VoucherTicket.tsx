@@ -1,5 +1,6 @@
 import { useState, type Ref } from 'react'
 import {
+  CalendarHeart,
   Film,
   Gift,
   IceCreamBowl,
@@ -18,7 +19,7 @@ type VoucherTicketProps = {
 const TICKET_ICONS: Record<number, LucideIcon> = {
   4: IceCreamCone,
   14: Film,
-  21: Gift,
+  21: CalendarHeart,
 }
 
 function Bow() {
@@ -121,7 +122,9 @@ export function VoucherTicket({
   const [imageLoaded, setImageLoaded] = useState(false)
   const [imageFailed, setImageFailed] = useState(false)
   const isIceCream = coupon.boxNumber === 4
-  const StampIcon = TICKET_ICONS[coupon.boxNumber] ?? IceCreamCone
+  const isNoNegation = coupon.boxNumber === 21
+  const StampIcon = TICKET_ICONS[coupon.boxNumber] ?? Gift
+  const PlaceholderIcon = isNoNegation ? CalendarHeart : IceCreamBowl
   const showPlaceholder =
     !coupon.imageUrl || imageFailed || !imageLoaded
 
@@ -156,7 +159,7 @@ export function VoucherTicket({
                 <div className="absolute inset-0 grid place-items-center rounded-xl border border-dashed border-petal bg-canvas px-4 text-center">
                   <div>
                     <span className="flex items-center justify-center gap-1.5 text-berry">
-                      <IceCreamBowl
+                      <PlaceholderIcon
                         size={26}
                         strokeWidth={1.5}
                         aria-hidden="true"
@@ -170,7 +173,9 @@ export function VoucherTicket({
                     <p className="mt-1.5 text-[11px] font-semibold leading-snug text-plum/60">
                       {isIceCream
                         ? 'Espacio para foto de tus 2 sabores favoritos'
-                        : 'Espacio para la imagen de tu cupón'}
+                        : isNoNegation
+                          ? 'Aquí va la foto del plan que tú elijas'
+                          : 'Espacio para la imagen de tu cupón'}
                     </p>
                   </div>
                 </div>
@@ -197,6 +202,12 @@ export function VoucherTicket({
           <p className="mt-4 text-[13px] leading-relaxed text-plum/85">
             {coupon.description}
           </p>
+
+          {coupon.handwrittenNote && (
+            <p className="mt-2 font-hand text-lg leading-snug text-berry">
+              {coupon.handwrittenNote}
+            </p>
+          )}
 
           {isIceCream && (
             <p className="mt-2 font-hand text-lg leading-snug text-berry">

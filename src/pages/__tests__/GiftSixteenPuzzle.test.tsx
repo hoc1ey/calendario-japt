@@ -58,7 +58,7 @@ describe('Regalo 16 — Rompecabezas', () => {
   it('registra la casilla 16, desbloquea la 17 y renderiza el rompecabezas con gift_sixteen.jpg', () => {
     renderGift()
 
-    expect(screen.getByText(/rompecabezas • regalo 16/i)).toBeInTheDocument()
+    expect(screen.getByText(/regalo #16 • rompecabezas/i)).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { level: 1, name: /arma nuestro recuerdo/i }),
     ).toBeInTheDocument()

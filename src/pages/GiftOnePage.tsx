@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Download } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Download } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import { Link } from 'react-router-dom'
 import { MembershipCard } from '../components/MembershipCard'
@@ -46,7 +46,12 @@ export function GiftOnePage() {
 
   return (
     <div className="px-5 pt-3 pb-12">
-      <p className="font-hand text-2xl text-berry">Regalo 01 desbloqueado</p>
+      <p className="mt-4 font-hand text-2xl text-berry">
+        Regalo #01 • Membresía VIP
+      </p>
+      <h1 className="mt-1 font-serif text-[2.35rem] leading-[1.05] text-plum sm:text-5xl">
+        Tu credencial VIP
+      </h1>
       <p className="mt-1 text-[15px] leading-relaxed text-plum/75">
         Tu primera casilla era la más importante: la credencial que certifica
         tu rango dentro del club más exclusivo del Daily Chat (Chat diario, para mi que no soy tan pro y no estoy cursando el nivel Avanzado de inglés).
@@ -67,11 +72,12 @@ export function GiftOnePage() {
           Guardar mi credencial VIP
         </button>
 
+
         <Link
           to="/calendario"
-          className="flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+          className=" mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
         >
-          Continuar al calendario (Casilla 2 desbloqueada)
+          Continuar al calendario
           <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
         </Link>
 

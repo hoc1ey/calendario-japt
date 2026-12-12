@@ -41,7 +41,7 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'cevichito',
     answer: 'CEVICHITO',
-    clue: 'Antojo que mencionaste tarde en la noche por si se antojaba al día siguiente.',
+    clue: 'Comida favorita de Josselyn (diminutivo).',
     direction: 'across',
     row: 0,
     col: 3,
@@ -49,7 +49,7 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'ingles',
     answer: 'INGLES',
-    clue: 'Idioma sobre el que bromeamos pensando que en un par de meses tendríamos conversaciones.',
+    clue: 'Idioma en el que me debes una conversación.',
     direction: 'down',
     row: 0,
     col: 6,
@@ -57,15 +57,15 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'biscolatas',
     answer: 'BISCOLATAS',
-    clue: 'Galletitas que dijiste que amas comer.',
+    clue: 'Snacks dulces (galletitas) del supermercado amarillo y azul que amas comer.',
     direction: 'down',
     row: 1,
     col: 0,
   },
   {
     id: 'gomita',
-    answer: 'GOMITA',
-    clue: 'Dulce con el que bromeaste diciendo que estabas "comprando mi atención" de madrugada.',
+    answer: 'GOMITAS',
+    clue: 'Si no es con Chocmelos, ¿con qué otro dulce puedo comprar tu perdón? (diminutivo).',
     direction: 'across',
     row: 2,
     col: 6,
@@ -73,7 +73,7 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'mazapanes',
     answer: 'MAZAPANES',
-    clue: 'Dulces que José sacó a colación hablando de lo difícil que es tener autocontrol.',
+    clue: 'Dulces que me encantan y traje de Loja para compartir.',
     direction: 'down',
     row: 3,
     col: 4,
@@ -81,7 +81,7 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'cuarenta',
     answer: 'CUARENTA',
-    clue: 'Juego de cartas en equipos que comentaste que te gusta jugar.',
+    clue: 'Juego de cartas en equipos en el que eres muy buena (ganaste un cupón en un local de pollos).',
     direction: 'across',
     row: 4,
     col: 2,
@@ -89,7 +89,7 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'chupetito',
     answer: 'CHUPETITO',
-    clue: 'Dulce que aceptaste entre risas y mensajes nocturnos.',
+    clue: 'Dulce que prometiste comprarme con tus comisiones y hasta ahora no cumples (diminutivo). Pista: Julio 31.',
     direction: 'down',
     row: 4,
     col: 2,
@@ -97,7 +97,7 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'milon',
     answer: 'MILON',
-    clue: 'Como pronunciaba José "limón" cuando estaba malito y le dio ataque de risa.',
+    clue: '¿Cómo pronuncio la palabra "limón" cuando estoy malito? (bajo los efectos del alcohol). Pista: Julio 31.',
     direction: 'down',
     row: 6,
     col: 8,
@@ -105,7 +105,7 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'emanuel',
     answer: 'EMANUEL',
-    clue: 'El segundo nombre de José que usas cuando te pones seria o dramática.',
+    clue: 'El segundo nombre de tu persona favorita en todo el mundo.',
     direction: 'across',
     row: 8,
     col: 2,
@@ -113,7 +113,7 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
   {
     id: 'spiderman',
     answer: 'SPIDERMAN',
-    clue: 'Personaje sobre cuyas películas —incluidas las de Miles— te preguntó José.',
+    clue: 'Película que fuiste a ver con tus hermanos, traicionándonos a Mabecita y a mi.',
     direction: 'across',
     row: 10,
     col: 0,

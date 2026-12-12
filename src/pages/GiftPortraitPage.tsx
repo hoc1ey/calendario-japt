@@ -1,22 +1,20 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
-  Camera,
   Heart,
-  Sparkles,
   Unlock,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CelebrationTrigger } from '../components/CelebrationTrigger'
 import { CraftCard } from '../components/CraftCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import { PolaroidFrame } from '../components/PolaroidFrame'
 import { useBirthdayStore } from '../store/useBirthdayStore'
 
-// Coloca el retrato vertical definitivo en public/assets/regalo-10.png.
-// Mientras no exista, PolaroidFrame conserva el espacio reservado.
-const GIFT_TEN_IMAGE_URL = '../assets/gift_ten.jpg'
+// PolaroidFrame conserva el espacio reservado si falta la imagen del retrato.
+const GIFT_PORTRAIT_IMAGE_URL = '../assets/gift_ten.jpg'
+const PORTRAIT_GIFT_NUMBER = 20
 
 const PORTRAIT_CELEBRATION_OPTIONS = {
   particleCount: 110,
@@ -25,15 +23,18 @@ const PORTRAIT_CELEBRATION_OPTIONS = {
   origin: { x: 0.5, y: 0.32 },
 }
 
-export function GiftTenPage() {
+export function GiftPortraitPage() {
   const markGiftVisited = useBirthdayStore((state) => state.markGiftVisited)
   const [isFirstVisit] = useState(
-    () => !useBirthdayStore.getState().openedBoxes.includes(10),
+    () =>
+      !useBirthdayStore
+        .getState()
+        .openedBoxes.includes(PORTRAIT_GIFT_NUMBER),
   )
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    markGiftVisited(10)
+    markGiftVisited(PORTRAIT_GIFT_NUMBER)
   }, [markGiftVisited])
 
   return (
@@ -43,49 +44,11 @@ export function GiftTenPage() {
         options={PORTRAIT_CELEBRATION_OPTIONS}
       />
 
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
-
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-7 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <div className="relative flex items-start justify-between gap-3">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <Sparkles size={13} strokeWidth={1.9} aria-hidden="true" />
-            Casilla 10 • Retrato con Cariño
-          </p>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-canvas text-berry shadow-sm">
-            <Camera size={22} strokeWidth={1.6} aria-hidden="true" />
-          </span>
-        </div>
-
-        <h1 className="relative mt-3 font-serif text-[2.35rem] leading-[1.02] text-plum sm:text-5xl">
-          Así Te Veo, Joss
-        </h1>
-
-        <p className="relative mt-3 text-[15px] leading-relaxed text-plum/75">
-          Una ilustración hecha pensando en tu mundo: tus gatos, el calor de
-          casa, las plantas que riegas con fe y esos pequeños detalles que te
-          hacen inconfundible.
-        </p>
-      </motion.header>
+      <GiftPageHeader
+        eyebrow="Regalo #20 • Retrato con Cariño"
+        title="Así Te Veo, Joss"
+        description="Una ilustración hecha pensando en tu mundo: tus gatos, el calor de casa, las plantas que riegas con fe y esos pequeños detalles que te hacen inconfundible."
+      />
 
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -94,10 +57,11 @@ export function GiftTenPage() {
         className="mt-7"
       >
         <p className="mb-3 text-center text-[10px] font-bold tracking-[0.18em] text-plum/45 uppercase">
-          Retrato #10 · Ilustración con cariño
+          Retrato #20 · Ilustración con cariño
         </p>
         <PolaroidFrame
-          imageUrl={GIFT_TEN_IMAGE_URL}
+          imageUrl={GIFT_PORTRAIT_IMAGE_URL}
+          giftNumber={PORTRAIT_GIFT_NUMBER}
           alt="Retrato ilustrado de Joss con sus gatos, sus plantas y Sherlock el hámster detective"
           caption="Así te veo: en casa, con tus gatos y Sherlock de guardia."
         />
@@ -169,7 +133,7 @@ export function GiftTenPage() {
         </div>
       </CraftCard>
 
-      <section aria-label="Estado del Regalo 10" className="mt-6">
+      <section aria-label="Estado del Regalo 20" className="mt-6">
         <div className="relative overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/60 p-5 text-center">
           <span
             aria-hidden="true"
@@ -182,11 +146,11 @@ export function GiftTenPage() {
             El retrato ya es tuyo
           </p>
           <h2 className="mt-1 font-serif text-2xl leading-tight text-plum">
-            Casilla 11 desbloqueada
+            Casilla 21 desbloqueada
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-plum/75">
-            La Casilla 11 sigue en el taller. Mientras tanto, este retrato se
-            queda aquí para que vuelvas a mirarlo cuando quieras.
+            Tu Cupón de No Negación ya está desbloqueado. Mientras tanto, este
+            retrato se queda aquí para que vuelvas a mirarlo cuando quieras.
           </p>
 
           <Link

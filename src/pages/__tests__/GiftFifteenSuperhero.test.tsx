@@ -34,7 +34,7 @@ describe('Regalo 15 — Tu Superhéroe Secreto', () => {
     renderGift()
 
     expect(
-      screen.getByText(/casilla 15 • identidad secreta/i),
+      screen.getByText(/regalo #15 • identidad secreta/i),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { level: 1, name: /tu superhéroe secreto/i }),

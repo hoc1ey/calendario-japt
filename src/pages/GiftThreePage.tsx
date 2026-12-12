@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
-  ArrowLeft,
+  ArrowRight,
   Candy,
   Check,
   Crown,
@@ -18,7 +18,7 @@ import { PlushieTruthModal } from '../components/PlushieTruthModal'
 import { useBirthdayStore } from '../store/useBirthdayStore'
 import { celebrate } from '../utils/confetti'
 
-const PLUSHIE_IMAGE_URL: string | undefined = '/assets/peluche-anahi.jpg'
+const PLUSHIE_IMAGE_URL: string | undefined = '../assets/gift_three.jpg'
 
 type Trait = 'chantaje' | 'drama' | 'ternura' | 'detective'
 
@@ -365,16 +365,10 @@ export function GiftThreePage() {
 
   return (
     <div className="px-5 pt-3 pb-12">
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
 
-      <p className="mt-4 text-[11px] font-bold tracking-[0.2em] text-berry uppercase">
-        Dinámica #03 • Diagnóstico Oficial
+
+      <p className="mt-4 font-hand text-2xl text-berry">
+        Regalo #03 • Diagnóstico Oficial
       </p>
       <h1
         id="gift-three-title"
@@ -382,6 +376,10 @@ export function GiftThreePage() {
       >
         Test Científico de Personalidad
       </h1>
+      <p className="mt-3 text-[15px] leading-relaxed text-plum/75">
+        Responde cinco preguntas y descubre tu diagnóstico oficial: la ciencia
+        es discutible, pero el resultado viene con cariño.
+      </p>
 
       {showResults && result ? (
         <>
@@ -448,7 +446,7 @@ export function GiftThreePage() {
             type="button"
             onClick={() => setIsModalOpen(true)}
             aria-haspopup="dialog"
-            className="mx-auto mt-5 flex max-w-xs items-start justify-center gap-1.5 text-center text-sm font-semibold text-berry underline decoration-petal/60 decoration-dashed underline-offset-4 transition-colors hover:text-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+            className="mx-auto mt-5 flex max-w-xs items-start justify-center gap-1.5 text-center text-sm font-semibold text-berry underline decoration-petal/60 decoration-dashed underline-offset-4 transition-colors hover:text-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry crupoi"
           >
             <HelpCircle
               size={17}
@@ -456,15 +454,16 @@ export function GiftThreePage() {
               aria-hidden="true"
               className="mt-0.5 shrink-0"
             />
-            ¿Crees que este análisis es incorrecto? Presiona aquí para un
-            resultado más certero...
+            ¿Crees que este análisis es incorrecto? Presiona aquí para el obtener verdadero resultado...
           </button>
+
 
           <Link
             to="/calendario"
-            className="mt-5 flex w-full items-center justify-center rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+            className=" mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
           >
-            Volver al calendario
+            Continuar al calendario
+            <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
           </Link>
 
           <PlushieTruthModal
@@ -534,19 +533,17 @@ export function GiftThreePage() {
                         )}: ${option.text}`}
                         aria-pressed={isSelected}
                         onClick={() => setSelectedOption(optionIndex)}
-                        className={`flex w-full items-start gap-2.5 rounded-2xl border-2 border-dashed px-3.5 py-3 text-left text-[13px] leading-relaxed transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${
-                          isSelected
-                            ? 'border-petal bg-blush/80 text-plum shadow-[0_8px_18px_-14px_rgba(200,109,124,0.9)]'
-                            : 'border-petal/60 bg-canvas text-plum/85 hover:border-petal hover:bg-canvas/70'
-                        }`}
+                        className={`flex w-full items-start gap-2.5 rounded-2xl border-2 border-dashed px-3.5 py-3 text-left text-[13px] leading-relaxed transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${isSelected
+                          ? 'border-petal bg-blush/80 text-plum shadow-[0_8px_18px_-14px_rgba(200,109,124,0.9)]'
+                          : 'border-petal/60 bg-canvas text-plum/85 hover:border-petal hover:bg-canvas/70'
+                          }`}
                       >
                         <span
                           aria-hidden="true"
-                          className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors ${
-                            isSelected
-                              ? 'border-berry bg-berry text-canvas'
-                              : 'border-petal/70 bg-canvas text-transparent'
-                          }`}
+                          className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors ${isSelected
+                            ? 'border-berry bg-berry text-canvas'
+                            : 'border-petal/70 bg-canvas text-transparent'
+                            }`}
                         >
                           <Check size={12} strokeWidth={3} />
                         </span>

@@ -49,7 +49,7 @@ describe('Regalo 6 — Una canción que me recuerda a ti', () => {
       }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/casilla 06 • melodía especial/i),
+      screen.getByText(/regalo #06 • melodía especial/i),
     ).toBeInTheDocument()
     expect(
       screen.getByText(/dale play, lee con calma y guárdala/i),

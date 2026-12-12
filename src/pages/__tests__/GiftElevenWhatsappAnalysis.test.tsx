@@ -44,7 +44,7 @@ describe('Regalo 11 — Analizador de Personalidad por WhatsApp', () => {
       screen.getByRole('heading', { level: 1, name: /¿quién ganó el chat\?/i }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/casilla 11 • laboratorio de chats/i),
+      screen.getByText(/regalo #11 • laboratorio de chats/i),
     ).toBeInTheDocument()
     expect(
       screen.getByText(/analizador de personalidad joss vs\. josé/i),

@@ -6,7 +6,7 @@ export const ICE_CREAM_IMAGE_URL: string | undefined =
 export const ICE_CREAM_COUPON_ID = 'helado-crepes'
 
 export const CINEMA_IMAGE_URL: string | undefined =
-  '../assets/gift_fourteen.jpg'
+  '../assets/gift_fourteen.jpeg'
 
 export const CINEMA_COUPON_ID = 'cine-especial'
 

@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   BadgeCheck,
-  FileText,
   FolderOpen,
   Lock,
   ShieldAlert,
@@ -13,6 +11,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CelebrationTrigger } from '../components/CelebrationTrigger'
 import { CraftCard } from '../components/CraftCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import {
   CONFIDENTIAL_EVIDENCE,
   SUSPECT_PROFILE,
@@ -81,43 +80,14 @@ export function GiftSeventeenPage() {
         options={DOSSIER_CELEBRATION_OPTIONS}
       />
 
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
-
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-6 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <div className="relative flex items-center justify-between gap-3">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <FileText size={13} strokeWidth={1.9} aria-hidden="true" />
-            Casilla 17 • Archivo Clasificado
-          </p>
-          <span className="rounded-full bg-canvas/80 px-3 py-1 text-[11px] font-bold text-plum/75">
-            {isFolderOpen ? 'Desclasificado' : 'Sellado'}
-          </span>
-        </div>
-
-        <h1 className="relative mt-3 font-serif text-[2.2rem] leading-[1.06] text-plum sm:text-4xl">
-          Documento Restringido
-        </h1>
-      </motion.header>
+      <GiftPageHeader
+        eyebrow="Regalo #17 • Archivo Clasificado"
+        title="Documento Restringido"
+        description="Abre el expediente y descubre el contenido clasificado que preparé para ti."
+      />
+      <p className="mt-2 text-sm font-semibold text-berry">
+        {isFolderOpen ? 'Desclasificado' : 'Sellado'}
+      </p>
 
       <div className="mt-6 [perspective:1200px]">
         <AnimatePresence mode="wait">

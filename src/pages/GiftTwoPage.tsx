@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CraftCard } from '../components/CraftCard'
@@ -24,16 +24,9 @@ export function GiftTwoPage() {
 
   return (
     <div className="px-5 pt-3 pb-12">
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
 
       <p className="mt-4 font-hand text-2xl text-berry">
-        Recuerdo #02 • Origen de la amistad
+        Regalo #02 • Origen de la amistad
       </p>
       <h1
         id="gift-two-title"
@@ -41,6 +34,10 @@ export function GiftTwoPage() {
       >
         La primera vez que te vi
       </h1>
+      <p className="mt-3 text-[15px] leading-relaxed text-plum/75">
+        Una postal para volver al día en que nos conocimos y al comienzo de
+        esta amistad.
+      </p>
 
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
@@ -148,11 +145,13 @@ export function GiftTwoPage() {
         </article>
       </CraftCard>
 
+
       <Link
         to="/calendario"
-        className="mt-6 flex w-full items-center justify-center rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+        className=" mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
       >
-        Volver al calendario
+        Continuar al calendario
+        <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
       </Link>
     </div>
   )

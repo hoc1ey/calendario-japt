@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../App'
+import { createMasterPass } from '../../data/masterPass'
 import { useBirthdayStore } from '../../store/useBirthdayStore'
 
 vi.mock('../../utils/confetti', () => ({
@@ -99,6 +100,30 @@ describe('Navegación con menú lateral', () => {
     })
     expect(couponsLink).toHaveAttribute('href', '/cupones')
     expect(couponsLink).toHaveTextContent('1')
+  })
+
+  it('muestra Mis Pases en el menú solo después de agregar un pase', async () => {
+    const user = userEvent.setup()
+    renderApp('/inicio')
+
+    await user.click(screen.getByRole('button', { name: /abrir menú/i }))
+    const drawer = await screen.findByRole('dialog', {
+      name: /menú de navegación/i,
+    })
+
+    expect(
+      within(drawer).queryByRole('link', { name: /mis pases/i }),
+    ).not.toBeInTheDocument()
+
+    act(() => {
+      useBirthdayStore.getState().addPass(createMasterPass())
+    })
+
+    const passesLink = await within(drawer).findByRole('link', {
+      name: /mis pases/i,
+    })
+    expect(passesLink).toHaveAttribute('href', '/pases')
+    expect(passesLink).toHaveTextContent('1')
   })
 
   it('solo muestra la Credencial VIP cuando la casilla 1 está abierta', async () => {

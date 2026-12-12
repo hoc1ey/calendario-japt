@@ -29,7 +29,7 @@ describe('Regalo 2 — La primera vez que te vi', () => {
     renderGift()
 
     expect(
-      screen.getByText(/recuerdo #02 • origen de la amistad/i),
+      screen.getByText(/regalo #02 • origen de la amistad/i),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', {

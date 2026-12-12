@@ -42,7 +42,7 @@ describe('Regalo 18 — Rincón Musical', () => {
     renderGift()
 
     expect(
-      screen.getByText(/casilla 18 • rincón musical/i),
+      screen.getByText(/regalo #18 • rincón musical/i),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', {

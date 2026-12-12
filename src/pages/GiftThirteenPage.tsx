@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Crown,
+  ImageOff,
   RotateCcw,
   Sparkles,
   XCircle,
@@ -10,6 +11,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CraftCard } from '../components/CraftCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import {
   OUTFIT_TRIVIA_ROUNDS,
   getOutfitTriviaSummaryMessage,
@@ -26,6 +28,10 @@ const TRIVIA_CELEBRATION_OPTIONS = {
   origin: { x: 0.5, y: 0.4 },
 }
 
+const WINNER_OUTFIT_SRC = '../assets/gift-thirteen/winner_outfit.jpg'
+const WINNER_OUTFIT_CAPTION =
+  'El outfit ganador: florecitas, encaje y toda la esencia de la Licenciada.'
+
 export function GiftThirteenPage() {
   const markGiftVisited = useBirthdayStore((state) => state.markGiftVisited)
   const updateOutfitTrivia = useBirthdayStore(
@@ -37,10 +43,42 @@ export function GiftThirteenPage() {
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
   const [score, setScore] = useState(0)
   const [isCompleted, setIsCompleted] = useState(false)
+  const [isWinnerModalOpen, setIsWinnerModalOpen] = useState(false)
+  const [winnerImageFailed, setWinnerImageFailed] = useState(false)
+  const winnerTriggerRef = useRef<HTMLButtonElement | null>(null)
+  const winnerDialogRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     markGiftVisited(13)
   }, [markGiftVisited])
+
+  useEffect(() => {
+    if (!isWinnerModalOpen) {
+      return
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsWinnerModalOpen(false)
+      }
+    }
+
+    const previousOverflow = document.body.style.overflow
+    const trigger = winnerTriggerRef.current
+    const focusTimer = window.setTimeout(() => {
+      winnerDialogRef.current?.focus({ preventScroll: true })
+    }, 60)
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.clearTimeout(focusTimer)
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = previousOverflow
+      trigger?.focus()
+    }
+  }, [isWinnerModalOpen])
 
   const totalRounds = OUTFIT_TRIVIA_ROUNDS.length
   const currentRound = OUTFIT_TRIVIA_ROUNDS[currentRoundIndex]
@@ -76,58 +114,32 @@ export function GiftThirteenPage() {
     setSelectedOption(null)
   }
 
+  const handleOpenWinner = (trigger: HTMLButtonElement) => {
+    winnerTriggerRef.current = trigger
+    setWinnerImageFailed(false)
+    setIsWinnerModalOpen(true)
+  }
+
   const handlePlayAgain = () => {
     setCurrentRoundIndex(0)
     setSelectedOption(null)
     setScore(0)
     setIsCompleted(false)
+    setIsWinnerModalOpen(false)
   }
 
   return (
     <div className="relative px-5 pt-3 pb-12">
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
-
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-6 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <div className="relative flex items-center justify-between gap-3">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <Sparkles size={13} strokeWidth={1.9} aria-hidden="true" />
-            Trivia de Estilo • Regalo 13
-          </p>
-          <span className="rounded-full bg-canvas/80 px-3 py-1 text-[11px] font-bold text-plum/75">
-            {score} / {totalRounds} aciertos
-          </span>
-        </div>
-
-        <h1 className="relative mt-3 font-serif text-[2.15rem] leading-[1.06] text-plum sm:text-4xl">
-          Adivina el Momento del Outfit
-        </h1>
-
-        <p className="relative mt-2 text-[14px] font-semibold text-berry">
-          {isCompleted
-            ? `Resultado final • ${totalRounds} de ${totalRounds} completados`
-            : `Outfit ${currentRoundIndex + 1} de ${totalRounds}`}
-        </p>
-      </motion.header>
+      <GiftPageHeader
+        eyebrow="Regalo #13 • Trivia de Estilo"
+        title="Adivina el Momento del Outfit"
+        description="Observa cada outfit y elige el momento que le corresponde en esta trivia de estilo."
+      />
+      <p className="mt-2 text-[14px] font-semibold text-berry">
+        {isCompleted
+          ? `Resultado final • ${totalRounds} de ${totalRounds} completados`
+          : `Outfit ${currentRoundIndex + 1} de ${totalRounds}`}
+      </p>
 
       <div className="mt-6">
         <AnimatePresence mode="wait">
@@ -304,7 +316,16 @@ export function GiftThirteenPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={(event) => handleOpenWinner(event.currentTarget)}
+                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-berry px-5 py-3.5 text-sm font-bold text-canvas shadow-[0_10px_22px_-12px_rgba(200,109,124,0.9)] transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+                >
+                  <Crown size={17} strokeWidth={1.9} aria-hidden="true" />
+                  Obtener outfit ganador
+                </button>
+
+                <div className="mt-3 flex flex-col gap-3">
                   <button
                     type="button"
                     onClick={handlePlayAgain}
@@ -327,6 +348,76 @@ export function GiftThirteenPage() {
           )}
         </AnimatePresence>
       </div>
+
+      <AnimatePresence>
+        {isWinnerModalOpen && (
+          <motion.div
+            key="gift-13-winner-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Outfit ganador"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            onClick={() => setIsWinnerModalOpen(false)}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-plum/70 p-5 backdrop-blur-sm"
+          >
+            <motion.div
+              ref={winnerDialogRef}
+              tabIndex={-1}
+              initial={
+                reduceMotion ? false : { opacity: 0, y: 16, scale: 0.94 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 240, damping: 24 }}
+              onClick={(event) => event.stopPropagation()}
+              className="relative max-h-[90vh] w-full max-w-sm overflow-x-hidden overflow-y-auto rounded-3xl border-2 border-dashed border-petal bg-canvas p-3 shadow-2xl outline-none"
+            >
+              {winnerImageFailed ? (
+                <div
+                  role="img"
+                  aria-label="Outfit ganador de la trivia. La imagen aún no está disponible."
+                  className="flex min-h-72 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-petal bg-blush/55 px-6 py-10 text-center"
+                >
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-canvas text-berry">
+                    <ImageOff size={24} strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <p className="font-hand text-2xl leading-none text-berry">
+                    El outfit ganador aún se está planchando
+                  </p>
+                  <code className="rounded-full border border-dashed border-berry/40 bg-canvas/80 px-3 py-1 text-[9px] font-bold tracking-[0.08em] text-berry">
+                    {WINNER_OUTFIT_SRC}
+                  </code>
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-2xl bg-blush/40">
+                  <img
+                    src={WINNER_OUTFIT_SRC}
+                    alt="Outfit ganador de la trivia"
+                    onError={() => setWinnerImageFailed(true)}
+                    className="max-h-[58vh] w-full object-contain"
+                  />
+                </div>
+              )}
+
+              <p className="px-2 pt-3 pb-1 text-center font-hand text-xl leading-snug text-plum/75">
+                {WINNER_OUTFIT_CAPTION}
+              </p>
+
+              <Link
+                to="/calendario"
+                onClick={() => setIsWinnerModalOpen(false)}
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-berry px-5 py-3 text-sm font-bold text-canvas shadow-[0_10px_22px_-12px_rgba(200,109,124,0.9)] transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+              >
+                Volver al calendario
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

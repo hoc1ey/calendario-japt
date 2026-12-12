@@ -11,7 +11,9 @@ import {
 import { toPng } from 'html-to-image'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link, Navigate } from 'react-router-dom'
+import { NoNegationCouponPanel } from '../components/NoNegationCouponPanel'
 import { VoucherTicket } from '../components/VoucherTicket'
+import { NO_NEGATION_COUPON_ID } from '../data/noNegation'
 import { useBirthdayStore, type CouponItem } from '../store/useBirthdayStore'
 import {
   downloadDataUrl,
@@ -26,6 +28,7 @@ function CouponPreviewCard({
   onShare,
   isBusy,
   wasDownloaded,
+  isRedeemed,
   onRegisterRef,
 }: {
   coupon: CouponItem
@@ -34,6 +37,7 @@ function CouponPreviewCard({
   onShare: (coupon: CouponItem) => void
   isBusy: boolean
   wasDownloaded: boolean
+  isRedeemed: boolean
   onRegisterRef: (couponId: string, node: HTMLDivElement | null) => void
 }) {
   return (
@@ -51,9 +55,20 @@ function CouponPreviewCard({
           <Ticket size={20} strokeWidth={1.75} aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[9px] font-bold tracking-[0.16em] text-berry uppercase">
-            {coupon.place} <span aria-hidden="true">•</span> Cupón oficial
-          </p>
+          <div className="flex items-start justify-between gap-2">
+            <p className="min-w-0 text-[9px] font-bold tracking-[0.16em] text-berry uppercase">
+              {coupon.place} <span aria-hidden="true">•</span> Cupón oficial
+            </p>
+            <span
+              className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase ${
+                isRedeemed
+                  ? 'bg-berry text-canvas'
+                  : 'border border-berry/40 bg-canvas text-berry'
+              }`}
+            >
+              {isRedeemed ? 'Canjeado' : 'Disponible'}
+            </span>
+          </div>
           <h2
             id={`coupon-${coupon.id}-title`}
             className="mt-1 font-serif text-2xl leading-tight text-plum"
@@ -69,6 +84,12 @@ function CouponPreviewCard({
       <p className="mt-3 text-[12px] leading-relaxed text-plum/75">
         {coupon.description}
       </p>
+
+      {coupon.handwrittenNote && (
+        <p className="mt-2 font-hand text-lg leading-snug text-berry">
+          {coupon.handwrittenNote}
+        </p>
+      )}
 
       <div className="relative mt-4 border-t-2 border-dashed border-berry/40 pt-3">
         <span
@@ -153,6 +174,7 @@ function CouponPreviewCard({
 export function CuponesPage() {
   const couponsUnlocked = useBirthdayStore((state) => state.couponsUnlocked)
   const unlockedCoupons = useBirthdayStore((state) => state.unlockedCoupons)
+  const redeemedCoupons = useBirthdayStore((state) => state.redeemedCoupons)
   const [activeCouponId, setActiveCouponId] = useState<string | null>(null)
   const [downloadedId, setDownloadedId] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
@@ -162,6 +184,10 @@ export function CuponesPage() {
 
   const activeCoupon =
     unlockedCoupons.find((coupon) => coupon.id === activeCouponId) ?? null
+  const activeCouponIsRedeemed = activeCoupon
+    ? redeemedCoupons.includes(activeCoupon.id)
+    : false
+  const regularCoupons = unlockedCoupons
 
   useEffect(() => {
     if (!downloadedId) {
@@ -284,21 +310,26 @@ export function CuponesPage() {
           </Link>
         </div>
       ) : (
-        <ul aria-label="Cupones guardados" className="mt-6 space-y-5">
-          {unlockedCoupons.map((coupon) => (
-            <li key={coupon.id}>
-              <CouponPreviewCard
-                coupon={coupon}
-                onOpen={(value) => setActiveCouponId(value.id)}
-                onDownload={handleDownload}
-                onShare={handleShare}
-                isBusy={busyId === coupon.id}
-                wasDownloaded={downloadedId === coupon.id}
-                onRegisterRef={registerTicketRef}
-              />
-            </li>
-          ))}
-        </ul>
+        <>
+          {regularCoupons.length > 0 ? (
+            <ul aria-label="Cupones guardados" className="mt-6 space-y-5">
+              {regularCoupons.map((coupon) => (
+                <li key={coupon.id}>
+                  <CouponPreviewCard
+                    coupon={coupon}
+                    onOpen={(value) => setActiveCouponId(value.id)}
+                    onDownload={handleDownload}
+                    onShare={handleShare}
+                    isBusy={busyId === coupon.id}
+                    wasDownloaded={downloadedId === coupon.id}
+                    isRedeemed={redeemedCoupons.includes(coupon.id)}
+                    onRegisterRef={registerTicketRef}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </>
       )}
 
       {error && (
@@ -378,9 +409,33 @@ export function CuponesPage() {
                 Tu cupón, listo para presumir
               </h2>
 
+              <div className="mt-2 flex items-center gap-2">
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase ${
+                    activeCouponIsRedeemed
+                      ? 'bg-berry text-canvas'
+                      : 'border border-berry/40 bg-canvas text-berry'
+                  }`}
+                >
+                  {activeCouponIsRedeemed ? 'Canjeado' : 'Disponible'}
+                </span>
+                <span className="text-[11px] leading-relaxed text-plum/60">
+                  {activeCouponIsRedeemed
+                    ? 'Ya lo usaste; queda guardado como recuerdo.'
+                    : 'Todavía puedes activarlo cuando quieras.'}
+                </span>
+              </div>
+
               <div className="mt-4">
                 <VoucherTicket coupon={activeCoupon} />
               </div>
+
+              {activeCoupon.id === NO_NEGATION_COUPON_ID && (
+                <NoNegationCouponPanel
+                  coupon={activeCoupon}
+                  isRedeemed={activeCouponIsRedeemed}
+                />
+              )}
 
               <button
                 type="button"

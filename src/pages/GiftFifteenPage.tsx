@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   RotateCcw,
-  Shield,
   Sparkles,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CelebrationTrigger } from '../components/CelebrationTrigger'
 import { CraftCard } from '../components/CraftCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import { PolaroidFrame } from '../components/PolaroidFrame'
 import {
   SUPERHERO_QUESTIONS,
@@ -74,57 +73,27 @@ export function GiftFifteenPage() {
         options={HERO_CELEBRATION_OPTIONS}
       />
 
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+      <GiftPageHeader
+        eyebrow="Regalo #15 • Identidad Secreta"
+        title="Tu Superhéroe Secreto"
+        description="Responde las preguntas y descubre qué superhéroe secreto coincide con tu identidad."
+      />
+      <p className="mt-2 text-sm font-semibold text-berry">
+        {result
+          ? 'Identidad revelada'
+          : `Pregunta ${currentIndex + 1} de ${totalQuestions}`}
+      </p>
+      <div
+        aria-hidden="true"
+        className="mt-2 h-2 overflow-hidden rounded-full bg-canvas/80"
       >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
-
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-6 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
+        <motion.div
+          className="h-full rounded-full bg-berry"
+          initial={false}
+          animate={{ width: `${progressPercent}%` }}
+          transition={{ duration: reduceMotion ? 0 : 0.25 }}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <div className="relative flex items-center justify-between gap-3">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <Shield size={13} strokeWidth={1.9} aria-hidden="true" />
-            Casilla 15 • Identidad Secreta
-          </p>
-          <span className="rounded-full bg-canvas/80 px-3 py-1 text-[11px] font-bold text-plum/75">
-            {result
-              ? 'Identidad revelada'
-              : `Pregunta ${currentIndex + 1} de ${totalQuestions}`}
-          </span>
-        </div>
-
-        <h1 className="relative mt-3 font-serif text-[2.2rem] leading-[1.06] text-plum sm:text-4xl">
-          Tu Superhéroe Secreto
-        </h1>
-
-        <div
-          aria-hidden="true"
-          className="relative mt-4 h-2 overflow-hidden rounded-full bg-canvas/80"
-        >
-          <motion.div
-            className="h-full rounded-full bg-berry"
-            initial={false}
-            animate={{ width: `${progressPercent}%` }}
-            transition={{ duration: reduceMotion ? 0 : 0.25 }}
-          />
-        </div>
-      </motion.header>
+      </div>
 
       <div className="mt-6">
         <AnimatePresence mode="wait">
@@ -227,19 +196,21 @@ export function GiftFifteenPage() {
                     Reiniciar test
                   </button>
 
-                  <Link
-                    to="/calendario"
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-petal px-5 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-                  >
-                    Continuar al calendario (Casilla 16 desbloqueada)
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
                 </div>
               </CraftCard>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
+
+      <Link
+        to="/calendario"
+        className=" mt-8 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+      >
+        Continuar al calendario
+        <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+      </Link>
+
     </div>
   )
 }

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   Check,
   Disc3,
@@ -16,6 +15,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CelebrationTrigger } from '../components/CelebrationTrigger'
 import { CraftCard } from '../components/CraftCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import {
   DECISION_QUESTION_EXAMPLES,
   DECISION_SLOT_COUNT,
@@ -154,8 +154,8 @@ export function GiftEightPage() {
   const activeVerdict = activeData?.verdict ?? null
   const activeSupport = activeVerdict
     ? VERDICT_COPY[activeVerdict].support[
-        activeSlot % VERDICT_COPY[activeVerdict].support.length
-      ]
+    activeSlot % VERDICT_COPY[activeVerdict].support.length
+    ]
     : ''
   const nextUnansweredSlot = slots.findIndex(
     (slot) => slot.question.trim() && !slot.verdict,
@@ -245,7 +245,7 @@ export function GiftEightPage() {
 
     const example =
       DECISION_QUESTION_EXAMPLES[
-        exampleIndex % DECISION_QUESTION_EXAMPLES.length
+      exampleIndex % DECISION_QUESTION_EXAMPLES.length
       ]
     const nextSlots = slots.map((slot, slotIndex) =>
       slotIndex === activeSlot
@@ -305,64 +305,24 @@ export function GiftEightPage() {
         options={WHEEL_CELEBRATION_OPTIONS}
       />
 
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
+      <GiftPageHeader
+        eyebrow="Regalo #08 • Oráculo Personal"
+        title="La Ruleta de la Sabiduría"
+        description="Escribe 3 cosas de las que estés dudando y deja que la ruleta decida por ti."
+      />
 
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-7 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <div className="relative flex items-start justify-between gap-3">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <Sparkles size={13} strokeWidth={1.9} aria-hidden="true" />
-            Oráculo Personal • Regalo 8
-          </p>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-canvas text-berry shadow-sm">
-            <Disc3 size={22} strokeWidth={1.6} aria-hidden="true" />
-          </span>
-        </div>
-
-        <h1 className="relative mt-3 font-serif text-[2.35rem] leading-[1.02] text-plum sm:text-5xl">
-          La Ruleta de la Sabiduría
-        </h1>
-
-        <p className="relative mt-3 text-[15px] leading-relaxed text-plum/75">
-          Escribe 3 cosas de las que estés dudando y deja que la ruleta decida
-          por ti.
+      <div className="mt-4 rounded-2xl border border-dashed border-petal/70 bg-canvas/75 p-3.5">
+        <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
+          Cómo funciona
         </p>
-
-        <div className="relative mt-4 rounded-2xl border border-dashed border-petal/70 bg-canvas/75 p-3.5">
-          <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            Cómo funciona
-          </p>
-          <p className="mt-1 text-[12px] leading-relaxed text-plum/75">
-            Tres dudas, tres giros y un veredicto con cariño. La ruleta no se
-            equivoca; solo dice en voz alta lo que ya estabas pensando.
-          </p>
-        </div>
-      </motion.header>
+        <p className="mt-1 text-[12px] leading-relaxed text-plum/75">
+          Tres dudas, tres giros y un veredicto con cariño. La ruleta no se
+          equivoca; solo dice en voz alta lo que ya estabas pensando.
+        </p>
+      </div>
 
       <CraftCard className="mt-5" ornament="rose">
         <div className="flex items-start gap-3 pr-8">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-canvas text-berry">
-            <Sparkles size={20} strokeWidth={1.8} aria-hidden="true" />
-          </span>
           <div>
             <p className="font-hand text-xl leading-none text-berry">
               Tus tres dudas
@@ -387,11 +347,10 @@ export function GiftEightPage() {
             return (
               <div
                 key={index}
-                className={`rounded-2xl border p-3 transition-colors ${
-                  isActive
-                    ? 'border-berry bg-canvas/95 shadow-sm'
-                    : 'border-petal/60 bg-canvas/65'
-                }`}
+                className={`rounded-2xl border p-3 transition-colors ${isActive
+                  ? 'border-berry bg-canvas/95 shadow-sm'
+                  : 'border-petal/60 bg-canvas/65'
+                  }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <button
@@ -404,11 +363,10 @@ export function GiftEightPage() {
                   >
                     <span
                       aria-hidden="true"
-                      className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-bold ${
-                        isActive
-                          ? 'bg-berry text-canvas'
-                          : 'bg-petal/25 text-berry'
-                      }`}
+                      className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-bold ${isActive
+                        ? 'bg-berry text-canvas'
+                        : 'bg-petal/25 text-berry'
+                        }`}
                     >
                       {index + 1}
                     </span>
@@ -425,11 +383,10 @@ export function GiftEightPage() {
                   <div className="flex shrink-0 items-center gap-1.5">
                     {slot.verdict ? (
                       <span
-                        className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
-                          slot.verdict === 'SÍ'
-                            ? 'bg-berry text-canvas'
-                            : 'bg-plum text-canvas'
-                        }`}
+                        className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${slot.verdict === 'SÍ'
+                          ? 'bg-berry text-canvas'
+                          : 'bg-plum text-canvas'
+                          }`}
                       >
                         {slot.verdict}
                       </span>
@@ -472,7 +429,7 @@ export function GiftEightPage() {
                   autoComplete="off"
                   placeholder={
                     DECISION_QUESTION_EXAMPLES[
-                      index % DECISION_QUESTION_EXAMPLES.length
+                    index % DECISION_QUESTION_EXAMPLES.length
                     ]
                   }
                   className="mt-2 w-full rounded-xl border border-petal/60 bg-white/70 px-3 py-2.5 text-sm text-plum placeholder:text-plum/35 focus:border-berry focus:ring-2 focus:ring-berry/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-70"
@@ -534,9 +491,8 @@ export function GiftEightPage() {
                 : SPIN_DURATION_MS / 1000,
               ease: [0.12, 0.72, 0.16, 1],
             }}
-            className={`absolute inset-0 overflow-hidden rounded-full border-[7px] border-canvas bg-canvas shadow-[0_18px_40px_-24px_rgba(74,37,44,0.6)] ${
-              isSpinning ? 'shadow-[0_0_44px_-8px_rgba(200,109,124,0.65)]' : ''
-            }`}
+            className={`absolute inset-0 overflow-hidden rounded-full border-[7px] border-canvas bg-canvas shadow-[0_18px_40px_-24px_rgba(74,37,44,0.6)] ${isSpinning ? 'shadow-[0_0_44px_-8px_rgba(200,109,124,0.65)]' : ''
+              }`}
           >
             <svg
               viewBox="0 0 200 200"
@@ -698,11 +654,10 @@ export function GiftEightPage() {
           ) : activeVerdict ? (
             <div className="flex items-start gap-3">
               <span
-                className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl font-serif text-lg font-semibold ${
-                  activeVerdict === 'SÍ'
-                    ? 'bg-berry text-canvas'
-                    : 'bg-plum text-canvas'
-                }`}
+                className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl font-serif text-lg font-semibold ${activeVerdict === 'SÍ'
+                  ? 'bg-berry text-canvas'
+                  : 'bg-plum text-canvas'
+                  }`}
               >
                 {activeVerdict}
               </span>
@@ -774,11 +729,10 @@ export function GiftEightPage() {
             >
               <span
                 aria-hidden="true"
-                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-bold ${
-                  slot.verdict
-                    ? 'bg-berry/15 text-berry'
-                    : 'bg-petal/20 text-plum/55'
-                }`}
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-bold ${slot.verdict
+                  ? 'bg-berry/15 text-berry'
+                  : 'bg-petal/20 text-plum/55'
+                  }`}
               >
                 {slot.verdict ? (
                   <Check size={14} strokeWidth={2.5} />
@@ -796,11 +750,10 @@ export function GiftEightPage() {
               </div>
               {slot.verdict ? (
                 <span
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${
-                    slot.verdict === 'SÍ'
-                      ? 'bg-berry text-canvas'
-                      : 'bg-plum text-canvas'
-                  }`}
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${slot.verdict === 'SÍ'
+                    ? 'bg-berry text-canvas'
+                    : 'bg-plum text-canvas'
+                    }`}
                 >
                   {slot.verdict}
                 </span>
@@ -824,136 +777,17 @@ export function GiftEightPage() {
         </button>
       </CraftCard>
 
-      <section aria-label="Estado del Regalo 9" className="mt-6">
-        {isComplete ? (
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="relative overflow-hidden rounded-3xl border-2 border-berry/30 bg-[#FCE7EB] p-5 text-center shadow-craft"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute -top-1.5 left-7 h-4 w-14 -rotate-6 rounded-[2px] border border-berry/20 bg-canvas/85"
-            />
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-canvas text-berry">
-              <PartyPopper
-                size={26}
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </span>
-            <p className="mt-3 font-hand text-2xl leading-none text-berry">
-              El oráculo ya habló
-            </p>
-            <h2 className="mt-1 font-serif text-3xl leading-tight text-plum">
-              ¡3 de 3 dudas resueltas!
-            </h2>
-            <p className="mt-1 text-[11px] font-bold tracking-[0.14em] text-berry uppercase">
-              {resolvedCount} / {DECISION_SLOT_COUNT} preguntas resueltas
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-plum/70">
-              Las tres preguntas tienen su veredicto y el Regalo 9 ya está
-              desbloqueado. Puedes continuar al calendario cuando quieras.
-            </p>
-
-            <Link
-              to="/calendario"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-berry px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-            >
-              <Sparkles size={17} strokeWidth={2} aria-hidden="true" />
-              Continuar al Regalo 9
-              <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </motion.div>
-        ) : (
-          <div className="relative overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/60 p-5 text-center">
-            <div className="flex items-start justify-between gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-canvas text-berry">
-                {unlockedUpTo >= 9 ? (
-                  <Unlock size={20} strokeWidth={1.8} aria-hidden="true" />
-                ) : (
-                  <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
-                )}
-              </span>
-              <p
-                aria-live="polite"
-                className="font-hand text-2xl leading-none text-berry"
-              >
-                {resolvedCount} / {DECISION_SLOT_COUNT} preguntas resueltas
-              </p>
-            </div>
-
-            <div
-              role="progressbar"
-              aria-label="Progreso de la ruleta"
-              aria-valuemin={0}
-              aria-valuemax={DECISION_SLOT_COUNT}
-              aria-valuenow={resolvedCount}
-              className="mt-3 h-2.5 overflow-hidden rounded-full bg-canvas/80"
-            >
-              <motion.div
-                initial={false}
-                animate={{
-                  width: `${(resolvedCount / DECISION_SLOT_COUNT) * 100}%`,
-                }}
-                transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-                className="h-full rounded-full bg-berry"
-              />
-            </div>
-
-            {unlockedUpTo >= 9 ? (
-              <>
-                <p className="mt-3 text-sm leading-relaxed font-semibold text-plum/80">
-                  El Regalo 9 ya está desbloqueado. Esta ronda extra es solo por
-                  el gusto de preguntarle al oráculo otra vez.
-                </p>
-                <Link
-                  to="/calendario"
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-berry px-5 py-3.5 text-sm font-bold text-canvas transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-                >
-                  Volver al calendario
-                  <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
-                </Link>
-              </>
-            ) : (
-              <>
-                <p className="mt-3 text-sm leading-relaxed font-semibold text-plum/80">
-                  Te faltan {remaining}{' '}
-                  {remaining === 1 ? 'tirada' : 'tiradas'} para desbloquear el
-                  Regalo 9.
-                </p>
-                <button
-                  type="button"
-                  disabled
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-petal/70 bg-canvas/70 px-5 py-3.5 text-sm font-bold text-plum/60"
-                >
-                  <Lock size={16} strokeWidth={2} aria-hidden="true" />
-                  Completa las 3 dudas para desbloquear el Regalo 9
-                </button>
-              </>
-            )}
-
-            <p className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-plum/50">
-              <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" />
-              {resolvedCount === 0
-                ? 'El Regalo 9 sigue guardado en el taller.'
-                : 'Cada veredicto se guarda en tu resumen.'}
-            </p>
-          </div>
-        )}
-      </section>
+      <Link
+        to="/calendario"
+        className=" mt-8 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+      >
+        Continuar al calendario
+        <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+      </Link>
 
       <p className="mt-6 text-center font-hand text-xl leading-snug text-plum/55">
         La sabiduría no decide por ti; solo te acompaña a decidirte.
       </p>
-
-      <Link
-        to="/calendario"
-        className="mt-6 flex w-full items-center justify-center rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        Volver al calendario
-      </Link>
     </div>
   )
 }

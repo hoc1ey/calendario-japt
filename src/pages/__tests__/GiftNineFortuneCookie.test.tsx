@@ -59,7 +59,7 @@ describe('Regalo 9 — Galleta de la Fortuna', () => {
       }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/sorpresa interactiva • regalo 9/i),
+      screen.getByText(/regalo #09 • sorpresa interactiva/i),
     ).toBeInTheDocument()
     expect(
       screen.getByText(/tócala 7 veces súper rápido/i),

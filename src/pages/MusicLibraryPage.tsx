@@ -106,13 +106,6 @@ export function MusicLibraryPage() {
 
   return (
     <div className="px-5 pt-3 pb-12">
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
 
       <motion.header
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}

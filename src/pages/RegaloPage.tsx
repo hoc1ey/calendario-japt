@@ -8,15 +8,21 @@ import { GiftFivePage } from './GiftFivePage'
 import { GiftFourPage } from './GiftFourPage'
 import { GiftFourteenPage } from './GiftFourteenPage'
 import { GiftNinePage } from './GiftNinePage'
+import { GiftNineteenPage } from './GiftNineteenPage'
 import { GiftOnePage } from './GiftOnePage'
 import { GiftSevenPage } from './GiftSevenPage'
 import { GiftSeventeenPage } from './GiftSeventeenPage'
 import { GiftSixPage } from './GiftSixPage'
 import { GiftSixteenPage } from './GiftSixteenPage'
-import { GiftTenPage } from './GiftTenPage'
 import { GiftThirteenPage } from './GiftThirteenPage'
 import { GiftThreePage } from './GiftThreePage'
 import { GiftTwelvePage } from './GiftTwelvePage'
+import { GiftMasterPassPage } from './GiftMasterPassPage'
+import { GiftTwentyOnePage } from './GiftTwentyOnePage'
+import { GiftTwentyThreePage } from './GiftTwentyThreePage'
+import { GiftTwentyFourPage } from './GiftTwentyFourPage'
+import { GiftTwentyPage } from './GiftTwentyPage'
+import { GiftTwentyTwoPage } from './GiftTwentyTwoPage'
 import { GiftTwoPage } from './GiftTwoPage'
 
 export function RegaloPage() {
@@ -59,7 +65,7 @@ export function RegaloPage() {
   }
 
   if (id === '10') {
-    return <GiftTenPage />
+    return <GiftMasterPassPage />
   }
 
   if (id === '11') {
@@ -92,6 +98,30 @@ export function RegaloPage() {
 
   if (id === '18') {
     return <GiftEighteenPage />
+  }
+
+  if (id === '19') {
+    return <GiftNineteenPage />
+  }
+
+  if (id === '20') {
+    return <GiftTwentyPage />
+  }
+
+  if (id === '21') {
+    return <GiftTwentyOnePage />
+  }
+
+  if (id === '22') {
+    return <GiftTwentyTwoPage />
+  }
+
+  if (id === '23') {
+    return <GiftTwentyThreePage />
+  }
+
+  if (id === '24') {
+    return <GiftTwentyFourPage />
   }
 
   return (

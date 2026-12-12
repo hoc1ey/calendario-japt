@@ -116,7 +116,7 @@ describe('Calendario — casillas jugables', () => {
     expect(screen.getByText(/tres casillas abiertas/i)).toBeInTheDocument()
   })
 
-  it('abre el retrato de la casilla 10 y desbloquea la 11', async () => {
+  it('abre el Pase Maestro de la casilla 10 y desbloquea la 11', async () => {
     const user = userEvent.setup()
     renderCalendar()
 
@@ -135,13 +135,43 @@ describe('Calendario — casillas jugables', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /así te veo, joss/i,
+        name: /pase vitalicio de sinceridad y cero malentendidos/i,
       }),
     ).toBeInTheDocument()
 
     const state = useBirthdayStore.getState()
     expect(state.openedBoxes).toContain(10)
     expect(state.unlockedUpTo).toBe(11)
+  })
+
+  it('abre las ideas de tatuajes de la casilla 20 y desbloquea la 21', async () => {
+    const user = userEvent.setup()
+    renderCalendar()
+
+    act(() =>
+      useBirthdayStore.setState({
+        openedBoxes: Array.from({ length: 19 }, (_, index) => index + 1),
+        unlockedUpTo: 20,
+      }),
+    )
+
+    const boxTwenty = screen.getByRole('link', {
+      name: /^abrir casilla 20$/i,
+    })
+    expect(boxTwenty).toHaveAttribute('href', '/regalo/20')
+
+    await user.click(boxTwenty)
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /ideas de tatuajes basadas en tus gatitos/i,
+      }),
+    ).toBeInTheDocument()
+
+    const state = useBirthdayStore.getState()
+    expect(state.openedBoxes).toContain(20)
+    expect(state.unlockedUpTo).toBe(21)
   })
 
   it('expone la casilla 11 al desbloquearse y abre el análisis sin adelantar la 12', async () => {

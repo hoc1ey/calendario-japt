@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -41,6 +41,9 @@ describe('Regalo 13 — Trivia de Outfits', () => {
       }),
     ).toBeInTheDocument()
     expect(screen.getByText(/outfit 1 de 3/i)).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /obtener outfit ganador/i }),
+    ).not.toBeInTheDocument()
 
     const firstImg = screen.getByRole('img', { name: 'Outfit #1' })
     expect(firstImg).toBeInTheDocument()
@@ -142,6 +145,40 @@ describe('Regalo 13 — Trivia de Outfits', () => {
     expect(
       await screen.findByRole('heading', { level: 2, name: /2 \/ 3 aciertos/i }),
     ).toBeInTheDocument()
+
+    await user.click(
+      screen.getByRole('button', { name: /obtener outfit ganador/i }),
+    )
+
+    const winnerModal = await screen.findByRole('dialog', {
+      name: /outfit ganador/i,
+    })
+
+    expect(
+      within(winnerModal).getByRole('img', {
+        name: /outfit ganador de la trivia/i,
+      }),
+    ).toHaveAttribute('src', '../assets/gift-thirteen/winner_outfit.jpg')
+    expect(
+      within(winnerModal).getByText(/florecitas, encaje y toda la esencia/i),
+    ).toBeInTheDocument()
+    expect(
+      within(winnerModal).getByRole('link', {
+        name: /volver al calendario/i,
+      }),
+    ).toHaveAttribute('href', '/calendario')
+    expect(
+      within(winnerModal).queryByRole('button', {
+        name: /cerrar outfit ganador/i,
+      }),
+    ).not.toBeInTheDocument()
+
+    await user.keyboard('{Escape}')
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
+
     expect(
       screen.getByRole('link', { name: /continuar al regalo 14/i }),
     ).toHaveAttribute('href', '/calendario')
@@ -179,7 +216,7 @@ describe('Regalo 13 — Trivia de Outfits', () => {
       await screen.findByRole('img', { name: 'Outfit #1' }),
     ).toBeInTheDocument()
     expect(screen.getByText(/outfit 1 de 3/i)).toBeInTheDocument()
-    expect(screen.getByText(/0 \/ 3 aciertos/i)).toBeInTheDocument()
+    expect(screen.queryByText(/0 \/ 3 aciertos/i)).not.toBeInTheDocument()
   })
 })
 

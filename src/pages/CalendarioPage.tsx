@@ -2,20 +2,27 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { CalendarDays, Check, Lock, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CraftCard } from '../components/CraftCard'
+import { MASTER_PASS_ID } from '../data/masterPass'
+import { formatGift24UnlockDate } from '../data/giftTwentyFour'
+import { useGift24Unlock } from '../hooks/useGift24Unlock'
 import { useBirthdayStore } from '../store/useBirthdayStore'
 
 const boxes = Array.from({ length: 24 }, (_, index) => index + 1)
-const playableBoxes = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18])
-const selfManagedBoxes = new Set([3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18])
+const playableBoxes = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24])
+const selfManagedBoxes = new Set([3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24])
 
 export function CalendarioPage() {
   const openedBoxes = useBirthdayStore((state) => state.openedBoxes)
   const unlockedUpTo = useBirthdayStore((state) => state.unlockedUpTo)
+  const hasMasterPass = useBirthdayStore((state) =>
+    state.passes.some((pass) => pass.id === MASTER_PASS_ID),
+  )
   const isCrosswordSolved = useBirthdayStore(
     (state) => state.gamesProgress.crossword.isSolved,
   )
   const openBox = useBirthdayStore((state) => state.openBox)
   const reduceMotion = useReducedMotion()
+  const { isDateReached: isGift24DateReached } = useGift24Unlock()
 
   const isFirstOpened = openedBoxes.includes(1)
   const isSecondOpened = openedBoxes.includes(2)
@@ -35,6 +42,12 @@ export function CalendarioPage() {
   const isSixteenthOpened = openedBoxes.includes(16)
   const isSeventeenthOpened = openedBoxes.includes(17)
   const isEighteenthOpened = openedBoxes.includes(18)
+  const isNineteenthOpened = openedBoxes.includes(19)
+  const isTwentiethOpened = openedBoxes.includes(20)
+  const isTwentyFirstOpened = openedBoxes.includes(21)
+  const isTwentySecondOpened = openedBoxes.includes(22)
+  const isTwentyThirdOpened = openedBoxes.includes(23)
+  const isTwentyFourthOpened = openedBoxes.includes(24)
   const isNinthUnlocked = unlockedUpTo >= 9
   const isTenthUnlocked = unlockedUpTo >= 10
   const isEleventhUnlocked = unlockedUpTo >= 11
@@ -45,6 +58,14 @@ export function CalendarioPage() {
   const isSixteenthUnlocked = unlockedUpTo >= 16
   const isSeventeenthUnlocked = unlockedUpTo >= 17
   const isEighteenthUnlocked = unlockedUpTo >= 18
+  const isNineteenthUnlocked = unlockedUpTo >= 19
+  const isTwentiethUnlocked = unlockedUpTo >= 20
+  const isTwentyFirstUnlocked = unlockedUpTo >= 21
+  const isTwentySecondUnlocked = unlockedUpTo >= 22
+  const isTwentyThirdUnlocked = unlockedUpTo >= 23
+  const hasUnlockedTwentyFourthByProgress = unlockedUpTo >= 24
+  const isTwentyFourthUnlocked =
+    hasUnlockedTwentyFourthByProgress && isGift24DateReached
   const nextBox = !isFirstOpened
     ? 1
     : !isSecondOpened
@@ -81,7 +102,17 @@ export function CalendarioPage() {
                                     ? 17
                                     : isEighteenthUnlocked && !isEighteenthOpened
                                       ? 18
-                                      : null
+                                      : isNineteenthUnlocked && !isNineteenthOpened
+                                        ? 19
+                                        : isTwentiethUnlocked && !isTwentiethOpened
+                                          ? 20
+                                          : isTwentyFirstUnlocked && !isTwentyFirstOpened
+                                            ? 21
+                                            : isTwentySecondUnlocked && !isTwentySecondOpened
+                                              ? 22
+                                              : isTwentyThirdUnlocked && !isTwentyThirdOpened
+                                                ? 23
+                                                : null
 
   return (
     <div className="px-5 pt-2 pb-12">
@@ -113,10 +144,19 @@ export function CalendarioPage() {
           {boxes.map((box) => {
             const isUnlocked = box <= unlockedUpTo
             const isOpened = openedBoxes.includes(box)
-            const isPlayable = isUnlocked && playableBoxes.has(box)
+            const isPlayable =
+              isUnlocked && playableBoxes.has(box)
             const isReady = isPlayable && !isOpened
-            const Icon = isOpened ? Check : isPlayable ? Sparkles : Lock
-            const iconKey = isOpened ? 'opened' : isPlayable ? 'ready' : 'locked'
+            const Icon = isOpened
+              ? Check
+              : isPlayable
+                ? Sparkles
+                : Lock
+            const iconKey = isOpened
+              ? 'opened'
+              : isPlayable
+                ? 'ready'
+                : 'locked'
 
             const content = (
               <>
@@ -193,8 +233,12 @@ export function CalendarioPage() {
                     )}
                   </Link>
                 ) : (
-                  <div className="flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border border-petal/30 bg-canvas/55 text-plum">
-                    <span className="sr-only">Casilla {box} bloqueada</span>
+                  <div
+                    className="flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border border-petal/30 bg-canvas/55 text-plum"
+                  >
+                    <span className="sr-only">
+                      {`Casilla ${box} bloqueada`}
+                    </span>
                     {content}
                   </div>
                 )}
@@ -204,8 +248,28 @@ export function CalendarioPage() {
         </div>
 
         <p className="mt-5 rounded-2xl bg-canvas/60 p-3.5 text-[13px] leading-relaxed text-plum/70">
-          {isEighteenthOpened
-            ? 'Dieciocho casillas abiertas y otro sonido guardado en tu colección. La Casilla 19 ya está desbloqueada; tu Biblioteca Musical sigue creciendo.'
+          {isTwentyFourthOpened
+            ? 'Las 24 casillas abiertas y la carta cápsula del tiempo ya guardada. Puedes volver a leerla o descargarla cuando quieras.'
+            : isTwentyFourthUnlocked
+            ? 'Las 24 velitas están sopladas y llegó la fecha especial. La Carta Cápsula del Tiempo ya está lista para abrirse.'
+            : isTwentyThirdOpened && hasUnlockedTwentyFourthByProgress
+            ? `Las 24 velitas están sopladas. La Carta Cápsula del Tiempo se abrirá el ${formatGift24UnlockDate()} a las 00:00.`
+            : isTwentyThirdOpened
+            ? 'La torta ya está sobre la mesa, pero las velitas siguen encendidas. Vuelve a la Casilla 23 para colocar las 24 y soplar el último deseo; así se desbloquea la Casilla 24.'
+            : isTwentySecondOpened
+            ? isTwentyThirdUnlocked
+              ? 'Veintidós casillas abiertas y la carta sin bromitas ya quedó guardada. La Casilla 23 está desbloqueada: una torta con 24 velitas y 24 deseos te está esperando.'
+              : 'Veintidós casillas abiertas y la carta sin bromitas ya quedó guardada. Vuelve a abrir la Casilla 22 para terminar de desbloquear la torta.'
+            : isTwentyFirstOpened
+            ? isTwentySecondUnlocked
+              ? 'Veintiuna casillas abiertas y tu Cupón de No Negación ya vive en la Cuponera Virtual. La Casilla 22 está desbloqueada: una carta con alerta de cursilería te está esperando.'
+              : 'Veintiuna casillas abiertas y el Cupón de No Negación sobre la mesa. Guárdalo en tu Cuponera para que el sí quede oficial y desbloquear la Casilla 22.'
+            : isTwentiethOpened
+            ? 'Veinte casillas abiertas y las tres ideas de tatuajes ya encontraron su lugar. La Casilla 21 está desbloqueada; puedes volver a elegir tu trazo favorito cuando quieras.'
+            : isNineteenthOpened
+            ? 'Diecinueve casillas abiertas y un poema guardado entre pétalos. La Casilla 20 ya está desbloqueada: tres ideas de tatuajes inspiradas en tus gatitos te están esperando.'
+            : isEighteenthOpened
+            ? 'Dieciocho casillas abiertas y otro sonido guardado en tu colección. La Casilla 19 ya está desbloqueada; un poema en voz y letra te está esperando.'
             : isSeventeenthOpened
             ? isEighteenthUnlocked
               ? 'Diecisiete casillas abiertas y el expediente desclasificado. La Casilla 18 ya está desbloqueada; puedes volver a revisar las evidencias cuando quieras.'
@@ -228,11 +292,13 @@ export function CalendarioPage() {
               : 'Once casillas abiertas y el laboratorio de chats en marcha. Completa el análisis para desbloquear la Casilla 12.'
             : isTenthOpened
               ? isEleventhUnlocked
-                ? 'Diez casillas abiertas y el retrato ya encontró su marco. La Casilla 11 está desbloqueada: el laboratorio de chats te está esperando.'
-                : 'Diez casillas abiertas y el retrato en su lugar. La Casilla 11 se está preparando; el Regalo 10 ya quedó guardado.'
+                ? hasMasterPass
+                  ? 'Diez casillas abiertas y tu Pase Maestro ya está guardado en la Lista de Pases. La Casilla 11 está desbloqueada: el laboratorio de chats te está esperando.'
+                  : 'Diez casillas abiertas. Agrega tu Pase Maestro a la Lista de Pases; la Casilla 11 ya está desbloqueada y el laboratorio de chats te espera.'
+                : 'Diez casillas abiertas y el Regalo 10 ya quedó visitado. El Pase Maestro sigue disponible para agregarlo a tu Lista de Pases.'
               : isNinthOpened
                 ? isTenthUnlocked
-                  ? 'Nueve casillas abiertas y la galleta ya se rompió. El Regalo 10 está desbloqueado; puedes volver a la fortuna cuando quieras.'
+                  ? 'Nueve casillas abiertas y la galleta ya se rompió. El Regalo 10 está desbloqueado: el Pase Maestro te está esperando.'
                   : 'Nueve casillas abiertas y la galleta esperando. Toca 7 veces seguidas, sin dejar pasar un segundo, para desbloquear el Regalo 10.'
                 : isEighthOpened
                   ? isNinthUnlocked
@@ -259,156 +325,6 @@ export function CalendarioPage() {
       </CraftCard>
 
       <div className="mt-6 flex flex-col items-center gap-3">
-        {nextBox ? (
-          <Link
-            to={`/regalo/${nextBox}`}
-            onClick={
-              selfManagedBoxes.has(nextBox)
-                ? undefined
-                : () => openBox(nextBox)
-            }
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Abrir la Casilla {nextBox}
-          </Link>
-        ) : isEighteenthOpened ? (
-          <Link
-            to="/regalo/18"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Volver al rincón musical 18
-          </Link>
-        ) : isSeventeenthOpened ? (
-          <Link
-            to="/regalo/17"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            {isEighteenthUnlocked
-              ? 'Revisar el expediente confidencial'
-              : 'Abrir el expediente confidencial'}
-          </Link>
-        ) : isSixteenthOpened ? (
-          <Link
-            to="/regalo/16"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Revisar el rompecabezas
-          </Link>
-        ) : isFifteenthOpened ? (
-          <Link
-            to="/regalo/15"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            {isSixteenthUnlocked
-              ? 'Revisar tu superhéroe secreto'
-              : 'Terminar el test de superhéroe'}
-          </Link>
-        ) : isFourteenthOpened ? (
-          <Link
-            to="/regalo/14"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Revisar el cupón de cine
-          </Link>
-        ) : isThirteenthOpened ? (
-          <Link
-            to="/regalo/13"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Volver a jugar la trivia de outfits
-          </Link>
-        ) : isTwelfthOpened ? (
-          <Link
-            to="/regalo/12"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Volver al buzón de voz
-          </Link>
-        ) : isEleventhOpened ? (
-          <Link
-            to="/regalo/11"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Revisar el análisis del chat
-          </Link>
-        ) : isTenthOpened ? (
-          <Link
-            to="/regalo/10"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Revisar el retrato de cómo te veo
-          </Link>
-        ) : isNinthOpened ? (
-          <Link
-            to="/regalo/9"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            {isTenthUnlocked
-              ? 'Revisar la galleta de la fortuna'
-              : 'Romper la galleta de la fortuna'}
-          </Link>
-        ) : isEighthOpened ? (
-          <Link
-            to="/regalo/8"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            {isNinthUnlocked
-              ? 'Revisar la ruleta de la sabiduría'
-              : 'Terminar la ruleta de la sabiduría'}
-          </Link>
-        ) : isSeventhOpened ? (
-          <Link
-            to="/regalo/7"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            {isCrosswordSolved
-              ? 'Revisar el crucigrama completado'
-              : 'Terminar el crucigrama'}
-          </Link>
-        ) : (
-          <Link
-            to="/regalo/6"
-            className="flex w-full items-center justify-center rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Volver a escuchar mi canción
-          </Link>
-        )}
-
-        {isThirdOpened && (
-          <Link
-            to="/regalo/3"
-            className="inline-flex items-center justify-center rounded-full border border-dashed border-petal bg-blush/50 px-5 py-2.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Repetir el test científico
-          </Link>
-        )}
-
-        {isTenthOpened && (
-          <Link
-            to="/regalo/9"
-            className="inline-flex items-center justify-center rounded-full border border-dashed border-petal bg-blush/50 px-5 py-2.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Revisar la galleta de la fortuna
-          </Link>
-        )}
-
-        {isEleventhOpened && (
-          <Link
-            to="/regalo/10"
-            className="inline-flex items-center justify-center rounded-full border border-dashed border-petal bg-blush/50 px-5 py-2.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Revisar el retrato de cómo te veo
-          </Link>
-        )}
-
-        {isTwelfthOpened && (
-          <Link
-            to="/regalo/11"
-            className="inline-flex items-center justify-center rounded-full border border-dashed border-petal bg-blush/50 px-5 py-2.5 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Revisar el análisis del chat
-          </Link>
-        )}
 
         <Link
           to="/inicio"

@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   BookMarked,
-  BookOpen,
   Heart,
   Search,
   SearchX,
@@ -15,6 +13,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { CraftCard } from '../components/CraftCard'
 import { DictionaryEntryCard } from '../components/DictionaryEntryCard'
+import { GiftPageHeader } from '../components/GiftPageHeader'
 import {
   DICTIONARY_CATEGORIES,
   josselynDictionary,
@@ -187,56 +186,23 @@ export function GiftFivePage() {
 
   return (
     <div className="px-5 pt-3 pb-12">
-      <Link
-        to="/calendario"
-        className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-plum/60 transition-colors hover:text-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-      >
-        <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
-        Volver al calendario
-      </Link>
+      <GiftPageHeader
+        eyebrow="Regalo #05 • Guía de Traducción"
+        title="Diccionario Oficial de Josselyn"
+        description="Manual de supervivencia y traducción simultánea para entender lo que realmente dice cuando habla con Joselito."
+      />
 
-      <motion.header
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="relative mt-4 overflow-hidden rounded-3xl border border-dashed border-petal bg-blush/75 p-5 pt-7 shadow-craft"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-1.5 left-7 h-4 w-16 -rotate-6 rounded-[2px] border border-petal/25 bg-canvas/85"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-[1.25rem] border border-dashed border-petal/50"
-        />
-
-        <div className="relative flex items-start justify-between gap-3">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <BookOpen size={13} strokeWidth={1.9} aria-hidden="true" />
-            Edición Especial • Guía de Traducción
-          </p>
-          <ReadingCat />
-        </div>
-        <h1 className="relative mt-3 font-serif text-[2.35rem] leading-[1.02] text-plum sm:text-5xl">
-          Diccionario Oficial de Josselyn
-        </h1>
-
-        <p className="relative mt-3 text-[15px] leading-relaxed text-plum/75 italic">
-          Manual de supervivencia y traducción simultánea para entender lo que
-          realmente dice cuando habla con Joselito.
-        </p>
-
-        <div className="relative mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-dashed border-petal/70 pt-3 text-[11px] font-semibold text-plum/60">
-          <span className="inline-flex items-center gap-1.5">
-            <BookMarked size={14} strokeWidth={1.8} aria-hidden="true" />
-            15 entradas oficiales
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Sparkles size={14} strokeWidth={1.8} aria-hidden="true" />
-            Archivo confidencial
-          </span>
-        </div>
-      </motion.header>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-dashed border-petal/70 pt-3 text-[11px] font-semibold text-plum/60">
+        <ReadingCat />
+        <span className="inline-flex items-center gap-1.5">
+          <BookMarked size={14} strokeWidth={1.8} aria-hidden="true" />
+          15 entradas oficiales
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Sparkles size={14} strokeWidth={1.8} aria-hidden="true" />
+          Archivo confidencial
+        </span>
+      </div>
 
       <section aria-label="Buscar y filtrar expresiones" className="mt-5">
         <div className="relative">
@@ -280,11 +246,10 @@ export function GiftFivePage() {
                 type="button"
                 onClick={() => setActiveCategory(category)}
                 aria-pressed={isActive}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${
-                  isActive
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${isActive
                     ? 'bg-berry text-canvas shadow-[0_8px_18px_-12px_rgba(200,109,124,0.9)]'
                     : 'border border-petal/70 bg-canvas/75 text-plum/75 hover:bg-blush'
-                }`}
+                  }`}
               >
                 {category}
               </button>
@@ -404,12 +369,13 @@ export function GiftFivePage() {
         </button>
       </CraftCard>
 
+
       <Link
         to="/calendario"
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+        className=" mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
       >
-        Continuar al Regalo 6
-        <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+        Continuar al calendario
+        <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
       </Link>
     </div>
   )

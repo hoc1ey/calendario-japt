@@ -174,7 +174,7 @@ export const SUPERHERO_RESULTS: Record<SuperheroProfile, SuperheroResult> = {
     power: 'Superpoder de supervivencia y cálculo práctico',
     description:
       'Siempre encuentra la mejor ruta y el recurso exacto para salir adelante. Donde otros ven un problema, tú ya calculaste el plan A, el B y hasta qué conviene llevar en la mochila.',
-    imageUrl: '/assets/gift-fifteen/superpoder-1.png',
+    imageUrl: '../assets/gift-fifteen/superhero_1.jpg',
     imageAlt: 'Ilustración de Coco-Radar, La Estratega Imparable',
     caption: 'Identidad secreta: Coco-Radar en modo misión.',
     handwrittenNote:
@@ -187,7 +187,7 @@ export const SUPERHERO_RESULTS: Record<SuperheroProfile, SuperheroResult> = {
     power: 'Superpoder de lucidez e ironía afilada',
     description:
       'Nadie le vende humo sin que lo note con una risa. Escuchas una excusa a tres kilómetros y la desarmas con una frase certera que deja a todos riendo y sin coartada.',
-    imageUrl: '/assets/gift-fifteen/superpoder-2.png',
+    imageUrl: '../assets/gift-fifteen/superhero_2.jpg',
     imageAlt: 'Ilustración de Verdad-Jaja, La Cazadora de Excusas',
     caption: 'Identidad secreta: Verdad-Jaja con el archivo de recibos.',
     handwrittenNote:
@@ -200,7 +200,7 @@ export const SUPERHERO_RESULTS: Record<SuperheroProfile, SuperheroResult> = {
     power: 'Superpoder de presencia magnética y actitud única',
     description:
       'Convierte cualquier aparición en un momento icónico. Ya sea con accesorios inesperados o con tu calma impecable, llegas y automáticamente subes el nivel de la escena.',
-    imageUrl: '/assets/gift-fifteen/superpoder-3.png',
+    imageUrl: '../assets/gift-fifteen/superhero_3.jpg',
     imageAlt: 'Ilustración de Araña-Glam, La Heroína del Estilo',
     caption: 'Identidad secreta: Araña-Glam lista para la escena.',
     handwrittenNote:

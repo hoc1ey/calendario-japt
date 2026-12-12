@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { ArrowLeft, Library, Menu, Ticket } from 'lucide-react'
+import { ArrowLeft, Library, Menu, ShieldCheck, Ticket } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link, useLocation } from 'react-router-dom'
 import { useBirthdayStore } from '../store/useBirthdayStore'
@@ -11,11 +11,14 @@ const MUSIC_SPOTLIGHT_MESSAGE =
   'Desbloqueaste un nuevo menú: "Biblioteca musical"'
 const COUPON_SPOTLIGHT_MESSAGE =
   'Tu cuponera virtual se encuentra en el menú, aquí se guardarán todos los cupones que desbloquees.'
+const PASS_SPOTLIGHT_MESSAGE =
+  'Tu lista de pases se encuentra en el menú. Aquí puedes guardar tus pases permanentes para tenerlos siempre a mano.'
 
 const titles: Record<string, string> = {
   '/inicio': 'Para Anahí',
   '/calendario': 'Calendario',
   '/cupones': 'Cuponera',
+  '/pases': 'Pases',
   '/biblioteca-musical': 'Biblioteca Musical',
 }
 
@@ -30,8 +33,9 @@ function getTitle(pathname: string) {
 
 export function AppHeader() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-  const isCouponSpotlightOpen = useMenuSpotlight((state) => state.isOpen)
-  const closeCouponSpotlight = useMenuSpotlight((state) => state.closeSpotlight)
+  const isMenuSpotlightOpen = useMenuSpotlight((state) => state.isOpen)
+  const menuSpotlightTarget = useMenuSpotlight((state) => state.target)
+  const closeMenuSpotlight = useMenuSpotlight((state) => state.closeSpotlight)
   const isMusicLibraryUnlocked = useBirthdayStore(
     (state) => state.isMusicLibraryUnlocked,
   )
@@ -49,8 +53,8 @@ export function AppHeader() {
     isMusicLibraryUnlocked && !hasSeenMusicLibrarySpotlight
   const activeSpotlight = isMusicSpotlightOpen
     ? 'music'
-    : isCouponSpotlightOpen
-      ? 'coupons'
+    : isMenuSpotlightOpen
+      ? menuSpotlightTarget ?? 'coupons'
       : null
   const isSpotlightOpen = activeSpotlight !== null
 
@@ -59,20 +63,20 @@ export function AppHeader() {
       dismissMusicLibrarySpotlight()
     }
 
-    if (isCouponSpotlightOpen) {
-      closeCouponSpotlight()
+    if (isMenuSpotlightOpen) {
+      closeMenuSpotlight()
     }
   }, [
-    closeCouponSpotlight,
+    closeMenuSpotlight,
     dismissMusicLibrarySpotlight,
-    isCouponSpotlightOpen,
+    isMenuSpotlightOpen,
     isMusicSpotlightOpen,
   ])
 
   const handleSpotlightMenuActivate = useCallback(() => {
-    closeCouponSpotlight()
+    closeMenuSpotlight()
     setIsDrawerOpen(true)
-  }, [closeCouponSpotlight])
+  }, [closeMenuSpotlight])
 
   return (
     <>
@@ -138,6 +142,14 @@ export function AppHeader() {
         Icon={Ticket}
         message={COUPON_SPOTLIGHT_MESSAGE}
         menuActionLabel="Abrir menú y ver mi cuponera virtual"
+        onDismiss={handleDismissSpotlight}
+        onMenuActivate={handleSpotlightMenuActivate}
+      />
+      <MenuUnlockSpotlight
+        open={activeSpotlight === 'passes'}
+        Icon={ShieldCheck}
+        message={PASS_SPOTLIGHT_MESSAGE}
+        menuActionLabel="Abrir menú y ver mis pases"
         onDismiss={handleDismissSpotlight}
         onMenuActivate={handleSpotlightMenuActivate}
       />

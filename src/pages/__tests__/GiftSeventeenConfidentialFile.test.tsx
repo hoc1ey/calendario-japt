@@ -34,7 +34,7 @@ describe('Regalo 17 — Expediente Confidencial', () => {
     renderGift()
 
     expect(
-      screen.getByText(/casilla 17 • archivo clasificado/i),
+      screen.getByText(/regalo #17 • archivo clasificado/i),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { level: 1, name: /documento restringido/i }),

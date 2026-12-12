@@ -59,7 +59,7 @@ describe('Regalo 12 — Mensajes en tu Buzón', () => {
       }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/casilla 12 • buzón especial/i),
+      screen.getByText(/regalo #12 • buzón especial/i),
     ).toBeInTheDocument()
     expect(
       screen.getByText(/cinco llamadas, cinco voces, cero prisa/i),
