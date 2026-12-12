@@ -9,6 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import type { CouponItem } from '../store/useBirthdayStore'
+import { resolveCouponImageUrl } from '../utils/coupons'
 
 type VoucherTicketProps = {
   coupon: CouponItem
@@ -119,14 +120,18 @@ export function VoucherTicket({
   containerRef,
   className = '',
 }: VoucherTicketProps) {
-  const [imageLoaded, setImageLoaded] = useState(false)
-  const [imageFailed, setImageFailed] = useState(false)
+  const imageUrl = resolveCouponImageUrl(coupon)
+  // Guardamos la URL que cargó/falló (no un booleano) para que el estado siga
+  // siendo válido si el mismo ticket cambia de cupón sin desmontarse.
+  const [loadedImageUrl, setLoadedImageUrl] = useState<string | null>(null)
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
   const isIceCream = coupon.boxNumber === 4
   const isNoNegation = coupon.boxNumber === 21
   const StampIcon = TICKET_ICONS[coupon.boxNumber] ?? Gift
   const PlaceholderIcon = isNoNegation ? CalendarHeart : IceCreamBowl
-  const showPlaceholder =
-    !coupon.imageUrl || imageFailed || !imageLoaded
+  const imageLoaded = loadedImageUrl === imageUrl
+  const imageFailed = failedImageUrl === imageUrl
+  const showPlaceholder = !imageUrl || imageFailed || !imageLoaded
 
   return (
     <div
@@ -181,16 +186,16 @@ export function VoucherTicket({
                 </div>
               )}
 
-              {coupon.imageUrl && !imageFailed && (
+              {imageUrl && !imageFailed && (
                 <img
-                  src={coupon.imageUrl}
+                  src={imageUrl}
                   alt={
                     isIceCream
                       ? 'Helado Crepes & Waffles'
                       : `${coupon.title} de ${coupon.place}`
                   }
-                  onLoad={() => setImageLoaded(true)}
-                  onError={() => setImageFailed(true)}
+                  onLoad={() => setLoadedImageUrl(imageUrl)}
+                  onError={() => setFailedImageUrl(imageUrl)}
                   className={`h-full w-full rounded-xl object-cover transition-opacity duration-300 ${
                     imageLoaded ? 'opacity-100' : 'opacity-0'
                   }`}

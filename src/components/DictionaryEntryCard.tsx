@@ -73,30 +73,6 @@ export function DictionaryEntryCard({
         className="absolute -top-1.5 left-6 h-4 w-12 -rotate-3 rounded-[2px] border border-petal/25 bg-canvas/85"
       />
 
-      <div className="flex items-start justify-between gap-3">
-        <span className="inline-flex items-center rounded-full bg-petal/30 px-3 py-1 text-xs font-semibold text-berry">
-          {entry.category}
-        </span>
-        <button
-          type="button"
-          onClick={() => onToggleFavorite(entry.id)}
-          aria-label={
-            isFavorite
-              ? `Quitar ${entry.expression} de favoritos`
-              : `Guardar ${entry.expression} en favoritos`
-          }
-          aria-pressed={isFavorite}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-petal/50 bg-canvas/80 text-berry transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-        >
-          <Heart
-            size={17}
-            strokeWidth={1.9}
-            fill={isFavorite ? 'currentColor' : 'none'}
-            aria-hidden="true"
-          />
-        </button>
-      </div>
-
       <h2
         id={headingId}
         className="mt-3 font-serif text-[1.7rem] leading-[1.1] text-plum"
@@ -115,7 +91,6 @@ export function DictionaryEntryCard({
       <div className="mt-3.5 rounded-2xl border-l-4 border-berry bg-canvas p-3.5">
         <div className="flex items-center justify-between gap-3">
           <p className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
             Significado real
           </p>
           <button
@@ -163,9 +138,24 @@ export function DictionaryEntryCard({
 
       <div className="mt-4 flex items-center justify-between gap-3 border-t border-dashed border-petal/70 pt-3">
         <DangerMeter level={entry.danger} />
-        <span className="text-[10px] font-bold tracking-[0.12em] text-plum/40 uppercase">
-          Archivo confidencial
-        </span>
+        <button
+          type="button"
+          onClick={() => onToggleFavorite(entry.id)}
+          aria-label={
+            isFavorite
+              ? `Quitar ${entry.expression} de favoritos`
+              : `Guardar ${entry.expression} en favoritos`
+          }
+          aria-pressed={isFavorite}
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-petal/50 bg-canvas/80 text-berry transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
+        >
+          <Heart
+            size={17}
+            strokeWidth={1.9}
+            fill={isFavorite ? 'currentColor' : 'none'}
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </motion.article>
   )

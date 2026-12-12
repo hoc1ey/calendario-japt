@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { MASTER_PASS_ID } from '../data/masterPass'
+import { resolveCouponImageUrl } from '../utils/coupons'
 
 export const TOTAL_BOXES = 24
 export const COUPON_BOXES: readonly number[] = [4, 14, 21]
@@ -400,7 +401,7 @@ export const useBirthdayStore = create<BirthdayStore>()(
     }),
     {
       name: 'anahi-birthday-progress-v1',
-      version: 3,
+      version: 4,
       migrate: (persistedState, version) => {
         if (
           typeof persistedState !== 'object' ||
@@ -410,16 +411,14 @@ export const useBirthdayStore = create<BirthdayStore>()(
         }
 
         const state = persistedState as Partial<BirthdayStore>
-        if (version >= 3) {
+        if (version >= 4) {
           return state as BirthdayStore
         }
 
-        const legacyMasterPasses =
-          version < 3
-            ? (state.unlockedCoupons ?? []).filter(
-                (coupon) => coupon.id === MASTER_PASS_ID,
-              )
-            : []
+        const storedCoupons = state.unlockedCoupons ?? []
+        const legacyMasterPasses = storedCoupons.filter(
+          (coupon) => coupon.id === MASTER_PASS_ID,
+        )
         const hasLegacyMasterPass = legacyMasterPasses.length > 0
         const shouldSwapGiftProgress =
           version < 2 &&
@@ -456,10 +455,13 @@ export const useBirthdayStore = create<BirthdayStore>()(
           }
         }
 
-        const unlockedCoupons = state.unlockedCoupons?.filter(
-          (coupon) => coupon.id !== MASTER_PASS_ID,
-        )
-        const hasOtherCoupon = unlockedCoupons?.length
+        const unlockedCoupons = storedCoupons
+          .filter((coupon) => coupon.id !== MASTER_PASS_ID)
+          .map((coupon) => ({
+            ...coupon,
+            imageUrl: resolveCouponImageUrl(coupon),
+          }))
+        const hasOtherCoupon = unlockedCoupons.length
           ? true
           : state.openedBoxes?.some((boxNumber) =>
               COUPON_BOXES.includes(boxNumber),

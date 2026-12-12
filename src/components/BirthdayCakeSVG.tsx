@@ -153,19 +153,6 @@ export function BirthdayCakeSVG({ className = '' }: BirthdayCakeSVGProps) {
         opacity=".7"
       />
 
-      {/* Número y decoración central */}
-      <text
-        x="180"
-        y="303"
-        textAnchor="middle"
-        fontFamily="'Playfair Display', Georgia, serif"
-        fontSize="30"
-        fontWeight="600"
-        fill="#C86D7C"
-        opacity=".82"
-      >
-        24
-      </text>
       <path
         d="M134 269c-4-4-10-2-10 3 0 5 10 10 10 10s10-5 10-10c0-5-6-7-10-3Z"
         fill="#D49A9E"

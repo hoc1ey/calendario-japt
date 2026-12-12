@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   CheckCircle2,
@@ -15,6 +15,7 @@ import {
   NO_NEGATION_COUPON_TITLE,
 } from '../data/noNegation'
 import { useBirthdayStore } from '../store/useBirthdayStore'
+import { celebrate } from '../utils/confetti'
 
 const GIFT_21_CELEBRATION_OPTIONS = {
   particleCount: 100,
@@ -26,6 +27,7 @@ const GIFT_21_CELEBRATION_OPTIONS = {
 export function GiftTwentyOnePage() {
   const [coupon] = useState(createNoNegationCoupon)
   const [isCelebrating, setIsCelebrating] = useState(false)
+  const hasCelebratedEntry = useRef(false)
   const markGiftOpened = useBirthdayStore((state) => state.markGiftOpened)
   const addCoupon = useBirthdayStore((state) => state.addCoupon)
   const unlockedCoupons = useBirthdayStore((state) => state.unlockedCoupons)
@@ -37,6 +39,11 @@ export function GiftTwentyOnePage() {
   )
   useEffect(() => {
     markGiftOpened(21)
+
+    if (!hasCelebratedEntry.current) {
+      hasCelebratedEntry.current = true
+      celebrate(GIFT_21_CELEBRATION_OPTIONS)
+    }
   }, [markGiftOpened])
 
   const saveCoupon = () => {

@@ -22,7 +22,7 @@ const DEDICATED_SONG_CONFIG = {
   id: 'casilla-06-nuestra-cancion',
   title: 'Nuestra canción',
   artist: 'La melodía que me recuerda a ti',
-  spotifyUrl: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT9',
+  spotifyUrl: 'https://open.spotify.com/track/5zQR0qoA4S1Iwj2bAwW03a?si=e4be3f435e5d4974',
   dedication:
     'Hay canciones que suenan distinto cuando piensas en alguien. Esta es una de ellas: cada vez que la escucho, apareces tú.',
   note: 'La melodía que me recuerda a ti, guardada con cariño.',
@@ -132,8 +132,8 @@ export function GiftSixPage() {
           whileTap={isSaved || reduceMotion ? undefined : { scale: 0.97 }}
           aria-pressed={isSaved}
           className={`mt-5 flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${isSaved
-              ? 'cursor-default bg-petal/40 text-plum/70'
-              : 'bg-berry text-canvas hover:bg-plum'
+            ? 'cursor-default bg-petal/40 text-plum/70'
+            : 'bg-berry text-canvas hover:bg-plum'
             }`}
         >
           {isSaved ? (

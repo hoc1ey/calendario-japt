@@ -7,7 +7,6 @@ import {
   Heart,
   HelpCircle,
   Search,
-  Sparkles,
   Theater,
   type LucideIcon,
 } from 'lucide-react'
@@ -417,28 +416,6 @@ export function GiftThreePage() {
               <p className="mt-5 text-sm leading-relaxed text-plum/80">
                 {result.paragraph}
               </p>
-
-              <div className="mt-4 rounded-2xl bg-canvas/80 p-4">
-                <p className="text-[10px] font-bold tracking-[0.18em] text-berry uppercase">
-                  Características personalizadas
-                </p>
-                <ul className="mt-2.5 space-y-2">
-                  {result.characteristics.map((characteristic) => (
-                    <li
-                      key={characteristic}
-                      className="flex gap-2 text-[13px] leading-relaxed text-plum/85"
-                    >
-                      <Sparkles
-                        size={15}
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                        className="mt-0.5 shrink-0 text-berry"
-                      />
-                      <span>{characteristic}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </CraftCard>
           </motion.div>
 

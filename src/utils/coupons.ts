@@ -1,14 +1,69 @@
 import type { CouponItem } from '../store/useBirthdayStore'
 
-export const ICE_CREAM_IMAGE_URL: string | undefined =
-  '../assets/gift_four.jpg'
+// BASE_URL mantiene la ruta correcta aunque la app se despliegue en un
+// subdirectorio (por ejemplo, GitHub Pages). Las rutas relativas "../assets"
+// fallaban en /cupones porque se resolvían contra la raíz del dominio.
+const ASSETS_BASE_URL = `${import.meta.env.BASE_URL}assets/`
+
+export const ICE_CREAM_IMAGE_URL: string | undefined = `${ASSETS_BASE_URL}gift_four.jpg`
 
 export const ICE_CREAM_COUPON_ID = 'helado-crepes'
 
-export const CINEMA_IMAGE_URL: string | undefined =
-  '../assets/gift_fourteen.jpeg'
+export const CINEMA_IMAGE_URL: string | undefined = `${ASSETS_BASE_URL}gift_fourteen.jpeg`
 
 export const CINEMA_COUPON_ID = 'cine-especial'
+
+const CANONICAL_COUPON_IMAGES: Record<string, string> = {
+  [ICE_CREAM_COUPON_ID]: ICE_CREAM_IMAGE_URL,
+  [CINEMA_COUPON_ID]: CINEMA_IMAGE_URL,
+}
+
+const CANONICAL_COUPON_IMAGES_BY_BOX: Record<number, string> = {
+  4: ICE_CREAM_IMAGE_URL,
+  14: CINEMA_IMAGE_URL,
+}
+
+type CouponImageSource = {
+  id?: string
+  boxNumber?: number
+  imageUrl?: string
+}
+
+function normalizeLegacyAssetUrl(imageUrl: string) {
+  const normalized = imageUrl.trim().replace(/^\.\.?\//, '')
+
+  if (normalized.startsWith('assets/')) {
+    return `${import.meta.env.BASE_URL}${normalized}`
+  }
+
+  return imageUrl.trim()
+}
+
+/**
+ * Devuelve la imagen vigente del cupón. Los cupones guardados en versiones
+ * anteriores conservaban rutas ya renombradas (por ejemplo, gift_fourteen.jpg),
+ * así que el id y la casilla mandan sobre la URL persistida.
+ */
+export function resolveCouponImageUrl(coupon: CouponImageSource) {
+  const canonicalFromId = coupon.id
+    ? CANONICAL_COUPON_IMAGES[coupon.id]
+    : undefined
+
+  if (canonicalFromId) {
+    return canonicalFromId
+  }
+
+  const canonicalFromBox =
+    typeof coupon.boxNumber === 'number'
+      ? CANONICAL_COUPON_IMAGES_BY_BOX[coupon.boxNumber]
+      : undefined
+
+  if (canonicalFromBox) {
+    return canonicalFromBox
+  }
+
+  return coupon.imageUrl ? normalizeLegacyAssetUrl(coupon.imageUrl) : ''
+}
 
 export function createIceCreamCoupon(): CouponItem {
   return {

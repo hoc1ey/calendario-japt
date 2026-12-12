@@ -30,7 +30,7 @@ export const VOICEMAIL_CONTACTS: readonly VoicemailContact[] = [
     initials: 'G',
     avatarUrl: '/assets/gift-twelve/avatars/geovis.jpg',
     audioUrl: '/assets/gift-twelve/audios/geovis.mp3',
-    duration: 24,
+    duration: 175,
   },
   {
     id: 'matheito',
@@ -38,7 +38,7 @@ export const VOICEMAIL_CONTACTS: readonly VoicemailContact[] = [
     initials: 'M',
     avatarUrl: '/assets/gift-twelve/avatars/matheito.jpg',
     audioUrl: '/assets/gift-twelve/audios/matheito.mp3',
-    duration: 15,
+    duration: 297,
   },
   {
     id: 'melita',

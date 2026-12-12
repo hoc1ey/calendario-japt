@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
-  BookMarked,
   Heart,
   Search,
   SearchX,
   Shuffle,
-  Sparkles,
   X,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -15,7 +13,6 @@ import { CraftCard } from '../components/CraftCard'
 import { DictionaryEntryCard } from '../components/DictionaryEntryCard'
 import { GiftPageHeader } from '../components/GiftPageHeader'
 import {
-  DICTIONARY_CATEGORIES,
   josselynDictionary,
   normalizeDictionaryText,
   type DictionaryEntry,
@@ -41,70 +38,6 @@ function readFavorites(): string[] {
   } catch {
     return []
   }
-}
-
-function ReadingCat() {
-  return (
-    <svg
-      viewBox="0 0 96 96"
-      aria-hidden="true"
-      className="h-16 w-16 shrink-0 drop-shadow-sm"
-    >
-      <circle cx="48" cy="54" r="34" fill="#FAF5F6" opacity="0.55" />
-      <path
-        d="M28 36 24 18l15 9a27 27 0 0 1 18 0l15-9-4 18a22 22 0 0 1 3 9c0 13-10 22-23 22S25 58 25 45a22 22 0 0 1 3-9Z"
-        fill="#EED6D8"
-        stroke="#4A252C"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="m30 24 2 10 8-5M66 24l-2 10-8-5"
-        fill="#FAF5F6"
-        stroke="#4A252C"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M38 43c1.5-1.5 4-1.5 5.5 0M52.5 43c1.5-1.5 4-1.5 5.5 0"
-        stroke="#4A252C"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M48 47v3M45 52c1.5 1.2 4.5 1.2 6 0"
-        stroke="#C86D7C"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M20 53c-2 2-6 2-8 1M21 58c-2 2-5 3-7 3M76 53c2 2 6 2 8 1M75 58c2 2 5 3 7 3"
-        stroke="#4A252C"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M20 66c9-4 19-3 28 2v14c-9-5-19-6-28-2V66ZM76 66c-9-4-19-3-28 2v14c9-5 19-6 28-2V66Z"
-        fill="#FAF5F6"
-        stroke="#4A252C"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M48 68v14M58 70l8-2M38 70l-8-2"
-        stroke="#C86D7C"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="m76 18 2.2 5.2L84 25.5l-5.8 2.3L76 33l-2.2-5.2L68 25.5l5.8-2.3L76 18Z"
-        fill="#D49A9E"
-        stroke="#4A252C"
-        strokeWidth="1.1"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
 }
 
 export function GiftFivePage() {
@@ -192,19 +125,8 @@ export function GiftFivePage() {
         description="Manual de supervivencia y traducción simultánea para entender lo que realmente dice cuando habla con Joselito."
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-dashed border-petal/70 pt-3 text-[11px] font-semibold text-plum/60">
-        <ReadingCat />
-        <span className="inline-flex items-center gap-1.5">
-          <BookMarked size={14} strokeWidth={1.8} aria-hidden="true" />
-          15 entradas oficiales
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Sparkles size={14} strokeWidth={1.8} aria-hidden="true" />
-          Archivo confidencial
-        </span>
-      </div>
-
       <section aria-label="Buscar y filtrar expresiones" className="mt-5">
+
         <div className="relative">
           <Search
             size={18}
@@ -232,30 +154,6 @@ export function GiftFivePage() {
           )}
         </div>
 
-        <div
-          role="group"
-          aria-label="Filtrar por categoría"
-          className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {DICTIONARY_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category
-
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                aria-pressed={isActive}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry ${isActive
-                    ? 'bg-berry text-canvas shadow-[0_8px_18px_-12px_rgba(200,109,124,0.9)]'
-                    : 'border border-petal/70 bg-canvas/75 text-plum/75 hover:bg-blush'
-                  }`}
-              >
-                {category}
-              </button>
-            )
-          })}
-        </div>
 
         <div className="mt-3 flex items-center justify-between gap-3 text-[11px] font-semibold text-plum/55">
           <p aria-live="polite">

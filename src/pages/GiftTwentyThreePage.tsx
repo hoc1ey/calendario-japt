@@ -213,19 +213,6 @@ export function GiftTwentyThreePage() {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <p
-                aria-live="polite"
-                className="rounded-full border border-berry/25 bg-canvas/85 px-3 py-1.5 text-xs font-bold text-berry"
-              >
-                {`${placedCount} / ${TOTAL_CANDLES} velitas colocadas`}
-              </p>
-              <p className="rounded-full bg-canvas/55 px-3 py-1.5 text-[11px] font-semibold text-plum/60">
-                {isBlown
-                  ? '24 deseos soplados'
-                  : `${litCount} encendida${litCount === 1 ? '' : 's'}`}
-              </p>
-            </div>
 
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-canvas/70">
               <motion.div
@@ -238,7 +225,7 @@ export function GiftTwentyThreePage() {
               />
             </div>
 
-            <div className="relative mx-auto mt-4 w-full max-w-[360px]">
+            <div className="relative mx-auto w-full max-w-[360px]">
               <div
                 ref={cakeRef}
                 data-cake-dropzone
@@ -379,24 +366,7 @@ export function GiftTwentyThreePage() {
             className="mt-6"
           >
             <CraftCard ornament="rose">
-              <div className="flex items-start gap-3 pr-8">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-canvas text-berry">
-                  <Flame size={20} strokeWidth={1.8} aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-hand text-xl leading-none text-berry">
-                    {GIFT_23_COPY.trayEyebrow}
-                  </p>
-                  <h2
-                    id="gift-23-tray-heading"
-                    className="mt-1 font-serif text-2xl leading-tight text-plum"
-                  >
-                    {GIFT_23_COPY.trayTitle}
-                  </h2>
-                </div>
-              </div>
-
-              <div className="mt-4 rounded-2xl border border-dashed border-petal/70 bg-canvas/70 p-3">
+              <div className="rounded-2xl border border-dashed border-petal/70 bg-canvas/70 p-3">
                 <div className="grid grid-cols-6 gap-x-1.5 gap-y-2">
                   {GIFT_23_WISHES.filter(
                     (wish) => !placedCandles.includes(wish.id),
@@ -501,14 +471,11 @@ export function GiftTwentyThreePage() {
                   />
                 </span>
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-                    {GIFT_23_COPY.wishEyebrow} {activeWishData.id}
-                  </p>
                   <h2
                     id="gift-23-wish-title"
                     className="mt-0.5 font-serif text-2xl leading-tight text-plum"
                   >
-                    Un deseo para esta velita
+                    {GIFT_23_COPY.wishEyebrow} {activeWishData.id}
                   </h2>
                 </div>
               </div>
@@ -529,10 +496,6 @@ export function GiftTwentyThreePage() {
                 <Flame size={17} strokeWidth={2} aria-hidden="true" />
                 {GIFT_23_COPY.wishAction}
               </button>
-
-              <p className="mt-2.5 text-center text-[11px] leading-relaxed text-plum/50">
-                {GIFT_23_COPY.wishOutsideHint}
-              </p>
             </motion.div>
           </motion.div>
         )}

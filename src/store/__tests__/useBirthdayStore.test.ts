@@ -3,6 +3,7 @@ import {
   createMasterPass,
   MASTER_PASS_ID,
 } from '../../data/masterPass'
+import { CINEMA_IMAGE_URL, createCinemaCoupon } from '../../utils/coupons'
 import { useBirthdayStore } from '../useBirthdayStore'
 
 const STORAGE_KEY = 'anahi-birthday-progress-v1'
@@ -363,6 +364,32 @@ describe('useBirthdayStore', () => {
         expect.objectContaining({ id: MASTER_PASS_ID }),
       ]),
     )
+  })
+
+  it('repara la imagen de los cupones guardados con rutas antiguas', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        state: {
+          unlockedUpTo: 15,
+          openedBoxes: [4, 14],
+          couponsUnlocked: true,
+          unlockedCoupons: [
+            {
+              ...createCinemaCoupon(),
+              imageUrl: '../assets/gift_fourteen.jpg',
+            },
+          ],
+        },
+        version: 3,
+      }),
+    )
+
+    await useBirthdayStore.persist.rehydrate()
+
+    const state = useBirthdayStore.getState()
+    expect(state.unlockedCoupons).toHaveLength(1)
+    expect(state.unlockedCoupons[0].imageUrl).toBe(CINEMA_IMAGE_URL)
   })
 
   it('sopla la torta, marca la casilla 23 y desbloquea la 24', () => {
