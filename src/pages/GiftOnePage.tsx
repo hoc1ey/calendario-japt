@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Download } from 'lucide-react'
-import { toPng } from 'html-to-image'
+import { useEffect, useRef } from 'react'
+import { ArrowRight, CheckCircle2, Crown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { MembershipCard } from '../components/MembershipCard'
 import { useBirthdayStore } from '../store/useBirthdayStore'
+import { useMenuSpotlight } from '../store/useMenuSpotlight'
 import { celebrate } from '../utils/confetti'
 
 export function GiftOnePage() {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const [isSaving, setIsSaving] = useState(false)
-  const [error, setError] = useState('')
   const openBox = useBirthdayStore((state) => state.openBox)
+  const hasSavedVipCard = useBirthdayStore((state) => state.hasSavedVipCard)
+  const saveVipCard = useBirthdayStore((state) => state.saveVipCard)
+  const openVipSpotlight = useMenuSpotlight((state) => state.openVipSpotlight)
   const hasCelebrated = useRef(false)
 
   useEffect(() => {
@@ -23,25 +23,13 @@ export function GiftOnePage() {
     }
   }, [openBox])
 
-  const handleDownload = async () => {
-    if (!cardRef.current || isSaving) {
+  const handleSaveVipCard = () => {
+    if (hasSavedVipCard) {
       return
     }
 
-    setIsSaving(true)
-    setError('')
-
-    try {
-      const dataUrl = await toPng(cardRef.current, { pixelRatio: 2 })
-      const link = document.createElement('a')
-      link.href = dataUrl
-      link.download = 'membresia-vip-daily-chat.png'
-      link.click()
-    } catch {
-      setError('No pudimos generar la imagen. Intenta de nuevo en un momento.')
-    } finally {
-      setIsSaving(false)
-    }
+    saveVipCard()
+    openVipSpotlight()
   }
 
   return (
@@ -58,20 +46,26 @@ export function GiftOnePage() {
       </p>
 
       <div className="mt-5">
-        <MembershipCard containerRef={cardRef} />
+        <MembershipCard />
       </div>
 
       <div className="mt-6 space-y-3">
         <button
           type="button"
-          onClick={handleDownload}
-          disabled={isSaving}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-petal px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry disabled:opacity-70"
+          onClick={handleSaveVipCard}
+          disabled={hasSavedVipCard}
+          aria-pressed={hasSavedVipCard}
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-berry px-6 py-3.5 text-sm font-bold text-canvas shadow-[0_14px_30px_-16px_rgba(200,109,124,0.9)] transition-colors hover:bg-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry disabled:cursor-default disabled:bg-berry/80"
         >
-          <Download size={18} strokeWidth={1.75} aria-hidden="true" />
-          Guardar mi credencial VIP
+          {hasSavedVipCard ? (
+            <CheckCircle2 size={18} strokeWidth={1.9} aria-hidden="true" />
+          ) : (
+            <Crown size={18} strokeWidth={1.75} aria-hidden="true" />
+          )}
+          {hasSavedVipCard
+            ? 'Credencial VIP guardada'
+            : 'Guardar mi credencial VIP'}
         </button>
-
 
         <Link
           to="/calendario"
@@ -80,12 +74,6 @@ export function GiftOnePage() {
           Continuar al calendario
           <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
         </Link>
-
-        {error && (
-          <p role="alert" className="text-center text-xs font-semibold text-berry">
-            {error}
-          </p>
-        )}
       </div>
     </div>
   )

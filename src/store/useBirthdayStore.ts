@@ -54,6 +54,7 @@ export type MusicItem = {
 type BirthdayStore = {
   unlockedUpTo: number
   openedBoxes: number[]
+  hasSavedVipCard: boolean
   couponsUnlocked: boolean
   unlockedCoupons: CouponItem[]
   passes: PassItem[]
@@ -66,6 +67,7 @@ type BirthdayStore = {
   openBox: (boxNumber: number) => boolean
   markGiftVisited: (boxNumber: number) => void
   markGiftOpened: (boxNumber: number) => void
+  saveVipCard: () => void
   completeCrossword: (userGrid: Record<string, string>) => void
   completeDecisionWheel: () => void
   completeFortuneCookie: (message: string) => void
@@ -105,6 +107,7 @@ export const useBirthdayStore = create<BirthdayStore>()(
     (set, get) => ({
       unlockedUpTo: 1,
       openedBoxes: [],
+      hasSavedVipCard: false,
       couponsUnlocked: false,
       unlockedCoupons: [],
       passes: [],
@@ -180,6 +183,7 @@ export const useBirthdayStore = create<BirthdayStore>()(
           ),
         }))
       },
+      saveVipCard: () => set({ hasSavedVipCard: true }),
       completeCrossword: (userGrid) =>
         set((state) => ({
           openedBoxes: state.openedBoxes.includes(7)
@@ -388,6 +392,7 @@ export const useBirthdayStore = create<BirthdayStore>()(
         set({
           unlockedUpTo: 1,
           openedBoxes: [],
+          hasSavedVipCard: false,
           couponsUnlocked: false,
           unlockedCoupons: [],
           passes: [],

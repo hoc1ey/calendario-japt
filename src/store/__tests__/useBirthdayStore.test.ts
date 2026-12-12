@@ -498,6 +498,22 @@ describe('useBirthdayStore', () => {
     expect(persisted.state?.savedMusicItems).toHaveLength(1)
   })
 
+  it('guarda la credencial VIP y la conserva al recargar', () => {
+    expect(useBirthdayStore.getState().hasSavedVipCard).toBe(false)
+
+    useBirthdayStore.getState().saveVipCard()
+
+    expect(useBirthdayStore.getState().hasSavedVipCard).toBe(true)
+
+    const persisted = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) ?? '{}',
+    ) as {
+      state?: { hasSavedVipCard?: boolean }
+    }
+
+    expect(persisted.state?.hasSavedVipCard).toBe(true)
+  })
+
   it('reinicia también los estados de la biblioteca musical', () => {
     useBirthdayStore.getState().unlockAndAddMusicItem({
       id: 'cancion-6',

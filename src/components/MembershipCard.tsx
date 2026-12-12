@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 
 type MembershipCardProps = {
-  containerRef: Ref<HTMLDivElement>
+  containerRef?: Ref<HTMLDivElement>
 }
 
 type Benefit = {

@@ -113,19 +113,6 @@ export function GiftTwentyOnePage() {
         </div>
       </motion.section>
 
-      <div className="mt-6 space-y-3">
-
-        {isSaved && (
-          <Link
-            to="/cupones"
-            className="flex items-center justify-center gap-2 rounded-full border border-dashed border-petal bg-blush/60 px-6 py-3 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            Ir a mi cuponera virtual
-          </Link>
-        )}
-      </div>
-
-
       <Link
         to="/calendario"
         className=" mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"

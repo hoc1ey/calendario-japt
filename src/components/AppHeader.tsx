@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { ArrowLeft, Library, Menu, ShieldCheck, Ticket } from 'lucide-react'
+import { ArrowLeft, Crown, Library, Menu, ShieldCheck, Ticket } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link, useLocation } from 'react-router-dom'
 import { useBirthdayStore } from '../store/useBirthdayStore'
@@ -9,6 +9,8 @@ import { SideDrawer } from './SideDrawer'
 
 const MUSIC_SPOTLIGHT_MESSAGE =
   'Desbloqueaste un nuevo menú: "Biblioteca musical"'
+const VIP_SPOTLIGHT_MESSAGE =
+  'Tu credencial VIP se guardó en el menú: desde ahí vas a poder abrirla cuando quieras.'
 const COUPON_SPOTLIGHT_MESSAGE =
   'Tu cuponera virtual se encuentra en el menú, aquí se guardarán todos los cupones que desbloquees.'
 const PASS_SPOTLIGHT_MESSAGE =
@@ -133,6 +135,15 @@ export function AppHeader() {
         Icon={Library}
         message={MUSIC_SPOTLIGHT_MESSAGE}
         menuActionLabel="Abrir menú y ver mi Biblioteca Musical"
+        onDismiss={handleDismissSpotlight}
+        onMenuActivate={handleSpotlightMenuActivate}
+      />
+
+      <MenuUnlockSpotlight
+        open={activeSpotlight === 'vip'}
+        Icon={Crown}
+        message={VIP_SPOTLIGHT_MESSAGE}
+        menuActionLabel="Abrir menú y ver mi credencial VIP"
         onDismiss={handleDismissSpotlight}
         onMenuActivate={handleSpotlightMenuActivate}
       />
