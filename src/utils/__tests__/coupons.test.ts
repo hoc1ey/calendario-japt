@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  NO_NEGATION_COUPON_ID,
+  NO_NEGATION_IMAGE_URL,
+} from '../../data/noNegation'
+import {
   CINEMA_IMAGE_URL,
   ICE_CREAM_IMAGE_URL,
   resolveCouponImageUrl,
@@ -36,11 +40,31 @@ describe('resolveCouponImageUrl', () => {
     ).toBe(`${import.meta.env.BASE_URL}assets/otro-cupon.jpg`)
   })
 
+  it('usa la imagen vigente del cupón de No Negación aunque se guardara sin imagen', () => {
+    expect(
+      resolveCouponImageUrl({
+        id: NO_NEGATION_COUPON_ID,
+        boxNumber: 21,
+        imageUrl: '',
+      }),
+    ).toBe(NO_NEGATION_IMAGE_URL)
+  })
+
+  it('corrige la ruta antigua de la imagen del cupón de No Negación', () => {
+    expect(
+      resolveCouponImageUrl({
+        id: NO_NEGATION_COUPON_ID,
+        boxNumber: 21,
+        imageUrl: '../assets/gift_twentyone.jpg',
+      }),
+    ).toBe(NO_NEGATION_IMAGE_URL)
+  })
+
   it('mantiene vacío un cupón sin imagen', () => {
     expect(
       resolveCouponImageUrl({
-        id: 'cupon-no-negacion',
-        boxNumber: 21,
+        id: 'otro-cupon',
+        boxNumber: 99,
         imageUrl: '',
       }),
     ).toBe('')

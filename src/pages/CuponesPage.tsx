@@ -2,28 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import {
   CheckCircle2,
   Download,
-  Eye,
   Info,
   Send,
   Ticket,
-  X,
 } from 'lucide-react'
 import { toPng } from 'html-to-image'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link, Navigate } from 'react-router-dom'
-import { NoNegationCouponPanel } from '../components/NoNegationCouponPanel'
 import { VoucherTicket } from '../components/VoucherTicket'
-import { NO_NEGATION_COUPON_ID } from '../data/noNegation'
 import { useBirthdayStore, type CouponItem } from '../store/useBirthdayStore'
 import {
   downloadDataUrl,
   getCouponFileName,
+  resolveCouponImageUrl,
   shareCouponImage,
 } from '../utils/coupons'
 
 function CouponPreviewCard({
   coupon,
-  onOpen,
   onDownload,
   onShare,
   isBusy,
@@ -32,7 +27,6 @@ function CouponPreviewCard({
   onRegisterRef,
 }: {
   coupon: CouponItem
-  onOpen: (coupon: CouponItem) => void
   onDownload: (coupon: CouponItem) => void
   onShare: (coupon: CouponItem) => void
   isBusy: boolean
@@ -40,6 +34,9 @@ function CouponPreviewCard({
   isRedeemed: boolean
   onRegisterRef: (couponId: string, node: HTMLDivElement | null) => void
 }) {
+  const imageUrl = resolveCouponImageUrl(coupon)
+  const [imageFailed, setImageFailed] = useState(false)
+
   return (
     <article
       aria-labelledby={`coupon-${coupon.id}-title`}
@@ -81,6 +78,18 @@ function CouponPreviewCard({
         </div>
       </div>
 
+      {imageUrl && !imageFailed && (
+        <div className="mt-3 overflow-hidden rounded-2xl border border-petal/40 bg-canvas">
+          <img
+            src={imageUrl}
+            alt={`Imagen del cupón ${coupon.title}`}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+      )}
+
       <p className="mt-3 text-[12px] leading-relaxed text-plum/75">
         {coupon.description}
       </p>
@@ -101,25 +110,11 @@ function CouponPreviewCard({
           className="absolute -top-2.5 -right-[26px] h-5 w-5 rounded-full bg-canvas"
         />
 
-        <div className="flex items-center justify-between gap-2">
-          <p className="min-w-0 text-[9px] leading-tight font-bold tracking-[0.12em] text-plum/70 uppercase">
-            CUPÓN #{coupon.code} <span aria-hidden="true">•</span> 100% PAGADO
-          </p>
-          <span className="shrink-0 rounded-full bg-berry px-2 py-0.5 text-[9px] font-bold text-canvas uppercase">
-            100% pagado
-          </span>
-        </div>
+        <p className="text-[9px] leading-tight font-bold tracking-[0.12em] text-plum/70 uppercase">
+          CUPÓN #{coupon.code}
+        </p>
 
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <button
-            type="button"
-            onClick={() => onOpen(coupon)}
-            aria-label={`Abrir cupón ${coupon.title}`}
-            className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-petal/60 bg-canvas/70 px-2 py-2.5 text-[10px] font-bold text-plum transition-colors hover:border-berry hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-          >
-            <Eye size={16} strokeWidth={1.75} aria-hidden="true" />
-            Abrir
-          </button>
+        <div className="mt-3 grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => onDownload(coupon)}
@@ -175,18 +170,11 @@ export function CuponesPage() {
   const couponsUnlocked = useBirthdayStore((state) => state.couponsUnlocked)
   const unlockedCoupons = useBirthdayStore((state) => state.unlockedCoupons)
   const redeemedCoupons = useBirthdayStore((state) => state.redeemedCoupons)
-  const [activeCouponId, setActiveCouponId] = useState<string | null>(null)
   const [downloadedId, setDownloadedId] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState('')
   const ticketRefs = useRef<Record<string, HTMLDivElement | null>>({})
-  const reduceMotion = useReducedMotion()
 
-  const activeCoupon =
-    unlockedCoupons.find((coupon) => coupon.id === activeCouponId) ?? null
-  const activeCouponIsRedeemed = activeCoupon
-    ? redeemedCoupons.includes(activeCoupon.id)
-    : false
   const regularCoupons = unlockedCoupons
 
   useEffect(() => {
@@ -197,28 +185,6 @@ export function CuponesPage() {
     const timeout = window.setTimeout(() => setDownloadedId(null), 3200)
     return () => window.clearTimeout(timeout)
   }, [downloadedId])
-
-  useEffect(() => {
-    if (!activeCouponId) {
-      return
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setActiveCouponId(null)
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [activeCouponId])
 
   if (!couponsUnlocked && unlockedCoupons.length === 0) {
     return <Navigate to="/calendario" replace />
@@ -317,7 +283,6 @@ export function CuponesPage() {
                 <li key={coupon.id}>
                   <CouponPreviewCard
                     coupon={coupon}
-                    onOpen={(value) => setActiveCouponId(value.id)}
                     onDownload={handleDownload}
                     onShare={handleShare}
                     isBusy={busyId === coupon.id}
@@ -363,74 +328,6 @@ export function CuponesPage() {
       <p className="mt-6 text-center font-hand text-lg text-plum/55">
         Los cupones se cobran con cariño, no con intereses.
       </p>
-
-      <AnimatePresence>
-        {activeCoupon && (
-          <motion.div
-            key="coupon-detail-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setActiveCouponId(null)}
-            className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-plum/45 p-4 backdrop-blur-sm"
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="coupon-detail-title"
-              onClick={(event) => event.stopPropagation()}
-              initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={
-                reduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: 16, scale: 0.97 }
-              }
-              transition={{ duration: 0.26, ease: 'easeOut' }}
-              className="relative my-auto w-full max-w-sm rounded-3xl bg-canvas p-4 shadow-craft"
-            >
-              <button
-                type="button"
-                onClick={() => setActiveCouponId(null)}
-                aria-label="Cerrar detalle del cupón"
-                className="absolute top-4 right-4 z-20 grid h-9 w-9 place-items-center rounded-full border border-petal/40 bg-canvas text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-              >
-                <X size={18} strokeWidth={1.75} aria-hidden="true" />
-              </button>
-
-              <p className="pr-10 text-[10px] font-bold tracking-[0.18em] text-berry uppercase">
-                Cupón guardado
-              </p>
-              <h2
-                id="coupon-detail-title"
-                className="mt-1 pr-8 font-serif text-2xl leading-tight text-plum"
-              >
-                Tu cupón, listo para presumir
-              </h2>
-
-              <div className="mt-4">
-                <VoucherTicket coupon={activeCoupon} />
-              </div>
-
-              {activeCoupon.id === NO_NEGATION_COUPON_ID && (
-                <NoNegationCouponPanel
-                  coupon={activeCoupon}
-                  isRedeemed={activeCouponIsRedeemed}
-                />
-              )}
-
-              <button
-                type="button"
-                onClick={() => setActiveCouponId(null)}
-                className="mt-4 flex w-full items-center justify-center rounded-full border border-petal bg-canvas/70 px-6 py-3 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-              >
-                Cerrar detalle
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   )
 }

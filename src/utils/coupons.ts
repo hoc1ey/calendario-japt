@@ -1,4 +1,8 @@
 import type { CouponItem } from '../store/useBirthdayStore'
+import {
+  NO_NEGATION_COUPON_ID,
+  NO_NEGATION_IMAGE_URL,
+} from '../data/noNegation'
 
 // BASE_URL mantiene la ruta correcta aunque la app se despliegue en un
 // subdirectorio (por ejemplo, GitHub Pages). Las rutas relativas "../assets"
@@ -16,11 +20,13 @@ export const CINEMA_COUPON_ID = 'cine-especial'
 const CANONICAL_COUPON_IMAGES: Record<string, string> = {
   [ICE_CREAM_COUPON_ID]: ICE_CREAM_IMAGE_URL,
   [CINEMA_COUPON_ID]: CINEMA_IMAGE_URL,
+  [NO_NEGATION_COUPON_ID]: NO_NEGATION_IMAGE_URL,
 }
 
 const CANONICAL_COUPON_IMAGES_BY_BOX: Record<number, string> = {
   4: ICE_CREAM_IMAGE_URL,
   14: CINEMA_IMAGE_URL,
+  21: NO_NEGATION_IMAGE_URL,
 }
 
 type CouponImageSource = {

@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { createMasterPass, MASTER_PASS_ID } from '../../data/masterPass'
 import {
-  createMasterPass,
-  MASTER_PASS_ID,
-} from '../../data/masterPass'
+  createNoNegationCoupon,
+  NO_NEGATION_IMAGE_URL,
+} from '../../data/noNegation'
 import { CINEMA_IMAGE_URL, createCinemaCoupon } from '../../utils/coupons'
 import { useBirthdayStore } from '../useBirthdayStore'
 
@@ -390,6 +391,33 @@ describe('useBirthdayStore', () => {
     const state = useBirthdayStore.getState()
     expect(state.unlockedCoupons).toHaveLength(1)
     expect(state.unlockedCoupons[0].imageUrl).toBe(CINEMA_IMAGE_URL)
+  })
+
+  it('agrega la imagen al cupón de No Negación guardado antes de tener foto', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        state: {
+          unlockedUpTo: 22,
+          openedBoxes: [21],
+          couponsUnlocked: true,
+          unlockedCoupons: [
+            {
+              ...createNoNegationCoupon(),
+              imageUrl: '',
+            },
+          ],
+        },
+        version: 4,
+      }),
+    )
+
+    await useBirthdayStore.persist.rehydrate()
+
+    const state = useBirthdayStore.getState()
+    expect(state.unlockedCoupons).toHaveLength(1)
+    expect(state.unlockedCoupons[0].imageUrl).toBe(NO_NEGATION_IMAGE_URL)
+    expect(state.unlockedUpTo).toBe(22)
   })
 
   it('sopla la torta, marca la casilla 23 y desbloquea la 24', () => {

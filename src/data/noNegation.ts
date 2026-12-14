@@ -1,6 +1,7 @@
 import type { CouponItem } from '../store/useBirthdayStore'
 
 export const NO_NEGATION_COUPON_ID = 'cupon-no-negacion'
+export const NO_NEGATION_IMAGE_URL = `${import.meta.env.BASE_URL}assets/gift_twentyone.jpg`
 export const NO_NEGATION_COUPON_CODE = 'NN-21'
 export const NO_NEGATION_COUPON_TITLE = 'Cupón de No Negación'
 export const NO_NEGATION_VOUCHER_TITLE = 'Vale Oficial de "Sí, Vamos"'
@@ -64,7 +65,7 @@ export function createNoNegationCoupon(): CouponItem {
     place: 'Cuponera Virtual',
     description:
       'Vale por un "Sí, vamos" inmediato para el plan que Joss elija. José se compromete a decir que sí sin negaciones automáticas, sin excusas rebuscadas y con buena actitud.',
-    imageUrl: '../assets/gift_twentyone.jpg',
+    imageUrl: NO_NEGATION_IMAGE_URL,
     unlockedAt: new Date().toISOString(),
     code: NO_NEGATION_COUPON_CODE,
     conditions: NO_NEGATION_CONDITIONS.map((condition) => ({

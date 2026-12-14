@@ -406,7 +406,7 @@ export const useBirthdayStore = create<BirthdayStore>()(
     }),
     {
       name: 'anahi-birthday-progress-v1',
-      version: 4,
+      version: 5,
       migrate: (persistedState, version) => {
         if (
           typeof persistedState !== 'object' ||
@@ -416,7 +416,7 @@ export const useBirthdayStore = create<BirthdayStore>()(
         }
 
         const state = persistedState as Partial<BirthdayStore>
-        if (version >= 4) {
+        if (version >= 5) {
           return state as BirthdayStore
         }
 
