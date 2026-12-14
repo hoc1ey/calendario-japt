@@ -132,7 +132,6 @@ export function GiftEightPage() {
   )
   const [isSpinning, setIsSpinning] = useState(false)
   const [feedback, setFeedback] = useState('')
-  const [exampleIndex, setExampleIndex] = useState(0)
   const spinTimerRef = useRef<number | null>(null)
   const isSpinningRef = useRef(false)
   const markGiftOpened = useBirthdayStore((state) => state.markGiftOpened)
@@ -230,28 +229,6 @@ export function GiftEightPage() {
     setActiveSlot(0)
     setFeedback('')
     saveDecisionWheelProgress(nextProgress)
-  }
-
-  const handleUseExample = () => {
-    if (isSpinning || isComplete) {
-      return
-    }
-
-    const example =
-      DECISION_QUESTION_EXAMPLES[
-      exampleIndex % DECISION_QUESTION_EXAMPLES.length
-      ]
-    const nextSlots = slots.map((slot, slotIndex) =>
-      slotIndex === activeSlot
-        ? { question: example, verdict: null }
-        : slot,
-    )
-
-    commitSlots(nextSlots)
-    setExampleIndex(
-      (current) => (current + 1) % DECISION_QUESTION_EXAMPLES.length,
-    )
-    setFeedback('')
   }
 
   const handleSpin = () => {

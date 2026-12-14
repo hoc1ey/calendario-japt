@@ -34,7 +34,7 @@ const GIFT_18_MUSIC_CONFIG: {
   id: 'gift-18-music',
   title: 'Un sonido más para tu colección',
   type: 'track',
-  spotifyUrl: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT9',
+  spotifyUrl: 'https://open.spotify.com/playlist/59H1eJvaV2CAiiPdDIW9FV?si=KxHRzSawQXSfnma1WD_EcA',
   note: 'Para que cada vez que abras tu biblioteca musical recuerdes este cumpleaños.',
   addedFromBox: 18,
 }
