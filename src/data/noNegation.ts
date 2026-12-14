@@ -64,7 +64,7 @@ export function createNoNegationCoupon(): CouponItem {
     place: 'Cuponera Virtual',
     description:
       'Vale por un "Sí, vamos" inmediato para el plan que Joss elija. José se compromete a decir que sí sin negaciones automáticas, sin excusas rebuscadas y con buena actitud.',
-    imageUrl: '',
+    imageUrl: '../assets/gift_twentyone.jpg',
     unlockedAt: new Date().toISOString(),
     code: NO_NEGATION_COUPON_CODE,
     conditions: NO_NEGATION_CONDITIONS.map((condition) => ({

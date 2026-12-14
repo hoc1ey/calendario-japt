@@ -344,13 +344,7 @@ export function GiftTwentyThreePage() {
                   <p className="mt-3 font-hand text-xl leading-snug text-berry">
                     {GIFT_23_COPY.finalNote}
                   </p>
-                  <Link
-                    to="/calendario"
-                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-petal px-6 py-3 text-sm font-bold text-canvas transition-colors hover:bg-berry focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-                  >
-                    {GIFT_23_COPY.continueAction}
-                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-                  </Link>
+
                 </motion.div>
               )}
             </AnimatePresence>

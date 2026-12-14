@@ -305,16 +305,6 @@ export function GiftEightPage() {
         description="Escribe 3 cosas de las que estés dudando y deja que la ruleta decida por ti."
       />
 
-      <div className="mt-4 rounded-2xl border border-dashed border-petal/70 bg-canvas/75 p-3.5">
-        <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-          Cómo funciona
-        </p>
-        <p className="mt-1 text-[12px] leading-relaxed text-plum/75">
-          Tres dudas, tres giros y un veredicto con cariño. La ruleta no se
-          equivoca; solo dice en voz alta lo que ya estabas pensando.
-        </p>
-      </div>
-
       <CraftCard className="mt-5" ornament="rose">
         <div className="flex items-start gap-3 pr-8">
           <div>
@@ -596,7 +586,7 @@ export function GiftEightPage() {
             <Sparkles size={18} strokeWidth={1.9} aria-hidden="true" />
           )}
           {isSpinning
-            ? 'La ruleta está girando...'
+            ? 'La ruleta está girando'
             : isComplete
               ? 'Las 3 dudas ya tienen veredicto'
               : 'Girar la ruleta de la sabiduría'}
@@ -609,18 +599,6 @@ export function GiftEightPage() {
             </p>
           ) : null}
         </div>
-
-        {!activeQuestion && !isComplete && (
-          <button
-            type="button"
-            onClick={handleUseExample}
-            disabled={isSpinning}
-            className="mx-auto mt-1 inline-flex items-center justify-center gap-1.5 rounded-full border border-dashed border-berry/50 bg-blush/60 px-3.5 py-2 text-[11px] font-bold text-berry transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry disabled:opacity-40"
-          >
-            <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
-            Usar una duda de ejemplo
-          </button>
-        )}
 
         <div
           aria-live="polite"

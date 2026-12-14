@@ -78,16 +78,6 @@ export function GiftMasterPassPage() {
         {isSaved ? 'Pase guardado en la lista de pases' : 'Agregar a lista de pases'}
       </motion.button>
 
-      {isSaved && (
-        <Link
-          to="/pases"
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-dashed border-petal bg-blush/60 px-6 py-3 text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
-        >
-          Ver mi lista de pases
-          <ArrowRight size={17} strokeWidth={1.75} aria-hidden="true" />
-        </Link>
-      )}
-
       <Link
         to="/calendario"
         className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-petal bg-canvas/70 px-6 py-3.5 text-center text-sm font-semibold text-plum transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"

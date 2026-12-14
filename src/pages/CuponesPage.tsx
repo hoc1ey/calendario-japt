@@ -409,23 +409,6 @@ export function CuponesPage() {
                 Tu cupón, listo para presumir
               </h2>
 
-              <div className="mt-2 flex items-center gap-2">
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase ${
-                    activeCouponIsRedeemed
-                      ? 'bg-berry text-canvas'
-                      : 'border border-berry/40 bg-canvas text-berry'
-                  }`}
-                >
-                  {activeCouponIsRedeemed ? 'Canjeado' : 'Disponible'}
-                </span>
-                <span className="text-[11px] leading-relaxed text-plum/60">
-                  {activeCouponIsRedeemed
-                    ? 'Ya lo usaste; queda guardado como recuerdo.'
-                    : 'Todavía puedes activarlo cuando quieras.'}
-                </span>
-              </div>
-
               <div className="mt-4">
                 <VoucherTicket coupon={activeCoupon} />
               </div>

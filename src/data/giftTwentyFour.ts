@@ -1,4 +1,4 @@
-export const GIFT_24_UNLOCK_DATE = '2026-12-09'
+export const GIFT_24_UNLOCK_DATE = '2027-12-23'
 
 function parseLocalDate(date: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
