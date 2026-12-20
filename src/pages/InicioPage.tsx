@@ -75,7 +75,7 @@ export function InicioPage() {
         <p className="mt-4 text-[15px] leading-relaxed text-plum/75">
           Veinticuatro casillas, cero regalos aburridos. Prepárate para un
           poquito de ternura, otro poquito de caos y varias sorpresas que llevan
-          tu nombre.
+          tu nombre. Espero que te guste :D.
         </p>
       </section>
 
@@ -95,13 +95,13 @@ export function InicioPage() {
           </p>
           <p>
             Celebro que sigas siendo esa mezcla peligrosa de creatividad,
-            ternura y carácter. Hoy, que eres toda una Licenciada, oficialmente puedes opinar con autoridad... aunque conserves el
+            ternura y carácter. Te conocí siendo la dulce y tranquila Joss, pero ahora que eres "LA LICEN" Joss, oficialmente puedes opinar con autoridad... aunque conserves el
             mismo corazón de siempre. Y sí, puedes seguir tejiendo, consintiendo
             gatitos y mandando audios de cinco minutos: ningún título quita eso.
           </p>
           <p>
             Te quiero mucho, pero eso no es algo que acostumbramos a decir en esta amistad (excepto cuando alguno de los dos se va de vacaciones por una semanita), así que ahora deja de leer y empieza a abrir casillas, pero
-            en orden, no seas groserota.
+            en orden.
           </p>
         </div>
         <p className="mt-4 font-hand text-xl text-berry">
