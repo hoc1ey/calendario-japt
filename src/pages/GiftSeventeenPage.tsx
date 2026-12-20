@@ -186,7 +186,7 @@ export function GiftSeventeenPage() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-canvas px-3 py-1 text-[10px] font-bold tracking-[0.15em] text-berry uppercase">
                     <FolderOpen size={13} aria-hidden="true" />
-                    Informe Pericial de Chat
+                    Informe Pericial
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-md border border-berry/50 bg-canvas/80 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-berry uppercase">
                     <BadgeCheck size={12} aria-hidden="true" />
@@ -238,14 +238,6 @@ export function GiftSeventeenPage() {
                       </dt>
                       <dd className="mt-0.5 font-semibold text-plum">
                         {SUSPECT_PROFILE.dangerLevel}
-                      </dd>
-                    </div>
-                    <div className="rounded-2xl bg-canvas/75 p-3">
-                      <dt className="text-[10px] font-bold tracking-[0.14em] text-berry uppercase">
-                        Estado del caso
-                      </dt>
-                      <dd className="mt-0.5 font-semibold text-plum">
-                        {SUSPECT_PROFILE.caseStatus}
                       </dd>
                     </div>
                   </dl>
@@ -324,35 +316,6 @@ export function GiftSeventeenPage() {
                   <p className="mt-3 text-[13px] leading-relaxed text-plum/80">
                     {activeEvidence.evidenceText}
                   </p>
-                </div>
-
-                {/* Índice resumido de las 5 estadísticas absurdas */}
-                <div className="mt-5 space-y-2">
-                  <p className="text-[11px] font-bold tracking-[0.14em] text-berry uppercase">
-                    Resumen de las 5 estadísticas del expediente
-                  </p>
-                  <ul className="space-y-1.5">
-                    {CONFIDENTIAL_EVIDENCE.map((item, index) => (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          onClick={() => setActiveTabIndex(index)}
-                          className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs transition-colors ${
-                            index === activeTabIndex
-                              ? 'bg-canvas font-bold text-berry shadow-sm'
-                              : 'bg-canvas/55 text-plum/80 hover:bg-canvas/85'
-                          }`}
-                        >
-                          <span className="min-w-0 flex-1 truncate">
-                            {item.title}
-                          </span>
-                          <span className="shrink-0 font-mono font-bold text-berry">
-                            {item.absurdMetric}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
                 <p className="mt-5 text-center font-hand text-2xl leading-snug text-berry">

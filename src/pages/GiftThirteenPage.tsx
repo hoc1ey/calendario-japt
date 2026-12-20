@@ -30,7 +30,7 @@ const TRIVIA_CELEBRATION_OPTIONS = {
 
 const WINNER_OUTFIT_SRC = '../assets/gift-thirteen/winner_outfit.jpg'
 const WINNER_OUTFIT_CAPTION =
-  'El outfit ganador: florecitas, encaje y toda la esencia de la Licenciada.'
+  'Florecitas y encajes: sin duda tienen tu nombre. Ojalá llegue pronto el verano.'
 
 export function GiftThirteenPage() {
   const markGiftVisited = useBirthdayStore((state) => state.markGiftVisited)

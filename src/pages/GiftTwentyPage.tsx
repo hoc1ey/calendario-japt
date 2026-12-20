@@ -276,7 +276,7 @@ function TattooCard({
       <div className="flex items-start justify-between gap-3 pr-8">
         <div>
           <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-            Opción {idea.number} · Tatuaje con historia
+            Opción {idea.number}
           </p>
           <h2
             id={`tattoo-title-${idea.id}`}
@@ -363,27 +363,13 @@ export function GiftTwentyPage() {
         Casilla 20 • Tatuajes con Historia
       </p>
       <h1 className="mt-1 font-serif text-[2.35rem] leading-[1.05] text-plum sm:text-5xl">
-        Ideas de Tatuajes Basadas en Tus Gatitos
+        Ideas de Tatuajes Felinos
       </h1>
       <p className="mt-3 text-[15px] leading-relaxed text-plum/75">
-        Tres ideas de tatuajes no tribales, de línea ultra fina y trazo abierto.
+        Por si en algún momento planeas hacerte un tatuaje y no sabes sobre qué, te dejo algunas ideas...
         Nacen de un pequeño detalle de la silueta de tus gatitos y se prolongan
         de forma sutil y orgánica hacia otros elementos, sin cerrar el dibujo.
-        Cada opción tiene dos fotos: desliza hacia la izquierda para ver la
-        segunda y hacia la derecha para regresar a la primera.
       </p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[10px] font-bold tracking-[0.1em] text-berry uppercase">
-        <span className="rounded-full border border-dashed border-berry/40 bg-canvas/80 px-2.5 py-1">
-          3 opciones
-        </span>
-        <span className="rounded-full border border-dashed border-berry/40 bg-canvas/80 px-2.5 py-1">
-          2 fotos por opción
-        </span>
-        <span className="rounded-full border border-dashed border-berry/40 bg-canvas/80 px-2.5 py-1">
-          Desliza la primera
-        </span>
-      </div>
 
       <section aria-label="Las tres ideas de tatuajes" className="mt-6">
         <div className="space-y-5">

@@ -97,9 +97,9 @@ const QUESTIONS: PersonalityQuestion[] = [
     ],
   },
   {
-    title: 'El secuestro de Rocky (tu capibara)',
+    title: 'El secuestro de Rocky',
     scenario:
-      'Llegas a tu escritorio en RIDETEL, notas que tu capibara desapareció y José finge no saber nada. ¿Cuál es tu movimiento?',
+      'Llegas a tu escritorio, notas que tu capibara desapareció y José finge no saber nada. ¿Cuál es tu movimiento?',
     options: [
       {
         text: 'Interrogo a Matheo, Geova y Melanie descartando probabilidades hasta descubrir al cómplice.',
@@ -166,7 +166,7 @@ const QUESTIONS: PersonalityQuestion[] = [
   {
     title: 'La ley del antojo y los regalos',
     scenario:
-      'Ves algo lindo (un cascanueces, un dulce o un yogurt con confleis) y estás en confianza. ¿Cuál es tu filosofía?',
+      'Ves algo lindo y estás en confianza. ¿Cuál es tu filosofía?',
     options: [
       {
         text: 'No me lo compro porque me lo tienen que regalar solo por existir y alegrar vidas. De nada.',
@@ -376,7 +376,7 @@ export function GiftThreePage() {
         Test Científico de Personalidad
       </h1>
       <p className="mt-3 text-[15px] leading-relaxed text-plum/75">
-        Responde cinco preguntas y descubre tu diagnóstico oficial: la ciencia
+        Responde cinco preguntas y descubre qué personalidad tienes: la ciencia
         es discutible, pero el resultado viene con cariño.
       </p>
 

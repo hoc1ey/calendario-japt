@@ -122,8 +122,7 @@ export function GiftFivePage() {
       <GiftPageHeader
         eyebrow="Regalo #05 • Guía de Traducción"
         title="Diccionario Oficial de Josselyn"
-        description="Manual de supervivencia y traducción simultánea para entender lo que realmente dice cuando habla con Joselito."
-      />
+        description="He pasado meses realizando un análisis de tus expresiones más frecuentes cuando hablas con Joselito. Resultado de ello, te presento tu diccionario:"      />
 
       <section aria-label="Buscar y filtrar expresiones" className="mt-5">
 

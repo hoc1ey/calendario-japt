@@ -81,7 +81,7 @@ export function InicioPage() {
 
       <CraftCard className="mt-8">
         <p className="pr-14 font-hand text-lg text-berry">
-          Para la Licenciada más querida
+          Para la niña más querida
         </p>
         <h2 className="mt-1 font-serif text-2xl text-plum">
           Una carta pequeñita (pero con mucho cariño)

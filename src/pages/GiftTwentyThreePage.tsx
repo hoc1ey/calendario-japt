@@ -340,9 +340,6 @@ export function GiftTwentyThreePage() {
                   <p className="mt-3 text-[15px] leading-relaxed text-plum/85">
                     {GIFT_23_FINAL_MESSAGE}
                   </p>
-                  <p className="mt-3 font-hand text-xl leading-snug text-berry">
-                    {GIFT_23_COPY.finalNote}
-                  </p>
 
                 </motion.div>
               )}

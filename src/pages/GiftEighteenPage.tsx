@@ -83,7 +83,7 @@ export function GiftEighteenPage() {
         <GiftPageHeader
           eyebrow="Regalo #18 • Rincón Musical"
           title="Un sonido más para tu colección"
-          description="Escúchalo con calma y súmalo a tu Biblioteca Musical para tenerlo siempre a mano."
+          description="Coloqué algunas canciones que creo que te van a gustar, aún así, eres libre de solicitar ser colaboradora de la playlist para modificarla a tu gusto."
         />
 
         <CraftCard className="mt-5" ornament="rose">

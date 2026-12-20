@@ -4,7 +4,6 @@ import {
   Cookie,
   Heart,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
@@ -21,9 +20,6 @@ import {
 } from '../data/fortuneCookie'
 import { useBirthdayStore } from '../store/useBirthdayStore'
 
-const SLOW_MESSAGE =
-  '¡Muy lento! La galleta se endureció de nuevo, dale más rápido.'
-
 const COOKIE_CELEBRATION_OPTIONS = {
   particleCount: 150,
   spread: 95,
@@ -31,32 +27,11 @@ const COOKIE_CELEBRATION_OPTIONS = {
   origin: { x: 0.5, y: 0.6 },
 }
 
-function getHelperCopy(clicks: number, isBroken: boolean) {
-  if (isBroken) {
-    return 'La fortuna ya está en tus manos.'
-  }
-
-  if (clicks === 0) {
-    return 'Siete toques seguidos. Menos de un segundo entre cada uno.'
-  }
-
-  if (clicks <= 2) {
-    return 'Eso es... ahora un poquito más rápido.'
-  }
-
-  if (clicks <= 4) {
-    return 'Se está agrietando. ¡No pares!'
-  }
-
-  return '¡Ya casi! No aflojes ahora.'
-}
-
 export function GiftNinePage() {
   const [initialProgress] = useState(readFortuneCookieProgress)
   const [clicks, setClicks] = useState(0)
   const [isBroken, setIsBroken] = useState(initialProgress.isCracked)
   const [message, setMessage] = useState(initialProgress.message)
-  const [feedback, setFeedback] = useState('')
   const [showCelebration, setShowCelebration] = useState(false)
   const markGiftOpened = useBirthdayStore((state) => state.markGiftOpened)
   const completeFortuneCookie = useBirthdayStore(
@@ -81,7 +56,6 @@ export function GiftNinePage() {
 
     const timer = window.setTimeout(() => {
       setClicks(0)
-      setFeedback(SLOW_MESSAGE)
     }, FORTUNE_COOKIE_RESET_MS)
 
     return () => window.clearTimeout(timer)
@@ -157,7 +131,6 @@ export function GiftNinePage() {
 
     const nextClicks = Math.min(FORTUNE_COOKIE_CLICKS, clicks + 1)
 
-    setFeedback('')
     setClicks(nextClicks)
 
     if (nextClicks < FORTUNE_COOKIE_CLICKS) {
@@ -180,7 +153,6 @@ export function GiftNinePage() {
   const handleBreakAnother = () => {
     setIsBroken(false)
     setClicks(0)
-    setFeedback('')
     setShowCelebration(false)
   }
 
@@ -194,7 +166,7 @@ export function GiftNinePage() {
       <GiftPageHeader
         eyebrow="Regalo #09 • Sorpresa Interactiva"
         title="Galleta de la Fortuna"
-        description="Esta galleta está un poco dura... ¡Tócala 7 veces súper rápido antes de que pase 1 segundo!"
+        description="Esta galleta está un poco dura... ¡Tócala súper rápido para romperla!"
       />
 
       <CraftCard className="mt-5" ornament="rose">
@@ -321,14 +293,6 @@ export function GiftNinePage() {
             </div>
           </div>
 
-          <div aria-live="polite" className="mt-3 min-h-10">
-            <p
-              className={`text-center text-xs leading-relaxed font-semibold ${feedback ? 'text-berry' : 'text-plum/55'
-                }`}
-            >
-              {feedback || getHelperCopy(clicks, isBroken)}
-            </p>
-          </div>
         </div>
 
         <AnimatePresence initial={false}>
@@ -353,7 +317,6 @@ export function GiftNinePage() {
 
                 <div className="flex justify-center">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-berry/50 bg-[#FCE7EB] px-3 py-1 text-[9px] font-bold tracking-[0.14em] text-berry uppercase">
-                    <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
                     Fortuna desbloqueada ✨
                   </span>
                 </div>
@@ -374,7 +337,7 @@ export function GiftNinePage() {
                     aria-hidden="true"
                   />
                   <span className="font-hand text-lg leading-none text-berry">
-                    Para Joss, con todo mi cariño
+                    Para Joss
                   </span>
                 </div>
 

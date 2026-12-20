@@ -3,7 +3,6 @@ import {
   BellRing,
   Candy,
   Crown,
-  Footprints,
   MessageCircleHeart,
   Mic,
   Sparkles,
@@ -23,12 +22,12 @@ type Benefit = {
 const dataSheet = [
   {
     label: 'Integrante',
-    value: 'Anahí',
-    detail: 'a.k.a. Joss / La de la firma bonita',
+    value: 'Josselyn Anahí',
+    detail: 'a.k.a. Pallito',
   },
   {
     label: 'Rango dentro del club',
-    value: 'Nivel Color Miel Intimidante',
+    value: 'Nivel "Miel Intimidante"',
     detail: 'El escalafón más alto existente; reservado únicamente para ti.',
   },
   {
@@ -53,43 +52,37 @@ const benefits: Benefit[] = [
     Icon: Mic,
     title: 'Audios interminables',
     description:
-      'Derecho absoluto a enviar y recibir notas de voz eternas contando cualquier historia, anécdota o pensamiento aleatorio, sin restricción de minutos.',
+      'Derecho a enviar y recibir notas de voz eternas contando cualquier historia o pensamiento.',
   },
   {
     Icon: Sparkles,
     title: '100% Tú Misma',
     description:
-      'Espacio libre de filtros y cero timidez; aquí puedes ser tan tierna, dramática, ocurrente o groserota como quieras.',
+      'Aquí puedes ser tan tierna, dramática, ocurrente o groserota como quieras.',
   },
   {
     Icon: BellRing,
     title: 'Licencia para molestar',
     description:
-      'Autorización ilimitada para molestarme a cualquier hora del día (bajo la cláusula de que yo también conservaré este derecho contigo).',
+      'Autorización ilimitada para molestarme a cualquier hora del día.',
   },
   {
     Icon: Candy,
     title: 'Suministro de emergencia dulce',
     description:
-      'Derecho a exigir un dulce, gomitas o chocolate siempre que te sientas mal, estés estresada o simplemente porque tu cuerpo lo necesite.',
+      'Derecho a exigir un dulce siempre que te sientas mal, estés estresada o simplemente porque tu cuerpo lo necesite.',
   },
   {
     Icon: MessageCircleHeart,
     title: 'Línea directa 24/7',
     description:
-      'Siempre podrás hablar de lo que sea y cuando sea, especialmente en esos días en los que tu mente empieza a darle demasiadas vueltas a todo.',
-  },
-  {
-    Icon: Footprints,
-    title: 'Plan de escape y charla',
-    description:
-      'Pase libre para pedir que nos veamos en cualquier momento, ya sea para conversar horas o simplemente salir a caminar y despejar la mente.',
+      'Hablar de lo que sea y cuando sea, especialmente en esos días en los que tu mente empieza a darle demasiadas vueltas a todo.',
   },
   {
     Icon: Crown,
-    title: 'Consultoría de estilo oficial',
+    title: 'Consultoría de estilo',
     description:
-      'Opiniones sinceras (y con mucho gusto) sobre outfits, diseños de uñas, cambios de look en el cabello o cualquier decisión importante del día.',
+      'Opiniones sinceras sobre outfits, diseños de uñas, cabello o cualquier decisión importante.',
   },
 ]
 
@@ -272,7 +265,7 @@ export function MembershipCard({ containerRef }: MembershipCardProps) {
           <p className="mt-6 border-t border-dashed border-petal pr-14 pt-3 text-center font-hand text-lg leading-snug text-plum/90">
             Cláusula final: Este nivel es personal e intransferible. Nadie más
             en el grupo puede ascender a este rango, y renunciar a él no es una
-            opción (ni aunque amenaces con desaparecer por un mes).
+            opción (ni aunque amenaces con desaparecer 10 años hasta que me pagues mi viaje a Groenlandia).
           </p>
         </div>
 

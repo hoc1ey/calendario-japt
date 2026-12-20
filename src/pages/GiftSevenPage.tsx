@@ -455,19 +455,8 @@ export function GiftSevenPage() {
       <GiftPageHeader
         eyebrow="Regalo #07 • Reto de Memoria"
         title="Crucigrama de Nuestros Chats"
-        description="Un recorrido por nuestras conversaciones. Completa las 10 palabras para desbloquear el Regalo 8."
+        description="Un recorrido por nuestras conversaciones. Completa las 10 palabras para desbloquear el Regalo 8. Recuerda usar mayúsculas y sin tildes."
       />
-
-      <div className="mt-4 rounded-2xl border border-dashed border-petal/70 bg-canvas/75 p-3.5">
-        <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-          Antes de escribir
-        </p>
-        <p className="mt-1 text-[12px] leading-relaxed text-plum/75">
-          Usa MAYÚSCULAS, sin tildes y sin espacios: cada casilla guarda una
-          sola letra. Toca una casilla para activar su palabra; en un cruce,
-          tócala otra vez para cambiar entre horizontal y vertical.
-        </p>
-      </div>
 
       <CraftCard className="mt-5" ornament="rose">
         <div className="flex items-start justify-between gap-3 pr-8">

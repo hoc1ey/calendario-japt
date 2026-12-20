@@ -53,7 +53,7 @@ export function GiftMasterPassPage() {
 
       <GiftPageHeader
         eyebrow="Regalo #10 • Pase Permanente"
-        title="Pase Vitalicio de Sinceridad y Cero Malentendidos"
+        title="Pase de Sinceridad"
         description="Este pase está pensado para el teléfono y para esos momentos reales donde, más allá del juego o las bromas, importa hablar claro, cuidar el vínculo y estar bien de verdad."
       />
 

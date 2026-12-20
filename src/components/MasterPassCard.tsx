@@ -1,12 +1,9 @@
 import {
   Infinity as InfinityIcon,
-  Sparkles,
 } from 'lucide-react'
 import {
   MASTER_PASS_CLAUSES,
-  MASTER_PASS_SMALL_PRINT,
   MASTER_PASS_STATUS,
-  MASTER_PASS_SUBTITLE,
   MASTER_PASS_TITLE,
 } from '../data/masterPass'
 
@@ -47,12 +44,6 @@ export function MasterPassCard({ className = '' }: MasterPassCardProps) {
       />
 
       <div className="relative z-10 px-5 pt-7 pb-5">
-        <div className="flex items-start justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-berry/30 bg-canvas/90 px-3 py-1 text-[9px] font-bold tracking-[0.15em] text-berry uppercase">
-            <InfinityIcon size={13} strokeWidth={2} aria-hidden="true" />
-            Pase permanente
-          </span>
-        </div>
 
         <h2
           id="master-pass-title"
@@ -60,10 +51,6 @@ export function MasterPassCard({ className = '' }: MasterPassCardProps) {
         >
           {MASTER_PASS_TITLE}
         </h2>
-
-        <p className="mt-2.5 rounded-2xl border border-dashed border-berry/30 bg-canvas/60 px-3 py-2 text-[12px] leading-relaxed font-semibold text-berry">
-          {MASTER_PASS_SUBTITLE}
-        </p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-berry px-2.5 py-1 text-[10px] font-bold tracking-wide text-canvas uppercase">
@@ -82,8 +69,7 @@ export function MasterPassCard({ className = '' }: MasterPassCardProps) {
             className="absolute -top-3 -right-[26px] h-5 w-5 rounded-full bg-canvas"
           />
 
-          <h3 className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-berry uppercase">
-            <Sparkles size={13} strokeWidth={1.9} aria-hidden="true" />
+          <h3 className="flex items-center gap-1.5 text-[10px] px-2 font-bold tracking-[0.18em] text-berry uppercase">
             Cláusulas oficiales
           </h3>
 
@@ -110,21 +96,6 @@ export function MasterPassCard({ className = '' }: MasterPassCardProps) {
               </li>
             ))}
           </ol>
-        </div>
-
-        <div className="relative mt-4 rounded-2xl border border-dashed border-petal/70 bg-canvas/75 px-4 py-3.5">
-          <span
-            aria-hidden="true"
-            className="absolute -top-3.5 left-3 font-serif text-4xl leading-none text-petal"
-          >
-            &ldquo;
-          </span>
-          <p className="font-hand text-[1.35rem] leading-snug text-berry">
-            {MASTER_PASS_SMALL_PRINT}
-          </p>
-          <p className="mt-2 text-right font-hand text-lg leading-none text-plum/60">
-            Firmado: José y Anahí, en partes iguales.
-          </p>
         </div>
       </div>
 

@@ -95,14 +95,6 @@ const RAW_CROSSWORD_WORDS: RawCrosswordWord[] = [
     col: 2,
   },
   {
-    id: 'milon',
-    answer: 'MILON',
-    clue: '¿Cómo pronuncio la palabra "limón" cuando estoy malito? (bajo los efectos del alcohol). Pista: Julio 31.',
-    direction: 'down',
-    row: 6,
-    col: 8,
-  },
-  {
     id: 'emanuel',
     answer: 'EMANUEL',
     clue: 'El segundo nombre de tu persona favorita en todo el mundo.',

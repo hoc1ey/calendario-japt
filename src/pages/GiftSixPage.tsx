@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Check,
   Heart,
-  Music,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
@@ -20,11 +19,11 @@ import { toSpotifyEmbedUrl } from '../utils/music'
  */
 const DEDICATED_SONG_CONFIG = {
   id: 'casilla-06-nuestra-cancion',
-  title: 'Nuestra canción',
-  artist: 'La melodía que me recuerda a ti',
+  title: '',
+  artist: 'Una pequeña carta expresada por alguien que si sabe escribir, y sí sabe cantar (no mejor que yo)',
   spotifyUrl: 'https://open.spotify.com/track/5zQR0qoA4S1Iwj2bAwW03a?si=e4be3f435e5d4974',
   dedication:
-    'Hay canciones que suenan distinto cuando piensas en alguien. Esta es una de ellas: cada vez que la escucho, apareces tú.',
+    '¿No eres muy buena haciendo amigos..? Eso me parece excelente, así jamás tendré que compartir a mi mejor amiga con nadie.',
   note: 'La melodía que me recuerda a ti, guardada con cariño.',
   addedFromBox: 6,
 }
@@ -71,23 +70,17 @@ export function GiftSixPage() {
 
         <GiftPageHeader
           eyebrow="Regalo #06 • Melodía Especial"
-          title="Una canción que me recuerda a ti"
+          title="Una canción especial"
           description="Dale play, lee con calma y guárdala en tu rincón musical para escucharla cuando quieras."
         />
 
         <CraftCard className="mt-5" ornament="rose">
           <div className="flex items-start gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-canvas text-berry">
-              <Music size={20} strokeWidth={1.8} aria-hidden="true" />
-            </span>
-            <div>
-              <p className="font-hand text-xl leading-none text-berry">
-                Dale play, Joss
-              </p>
+            <div className='px-2'>
               <h2 className="mt-1 font-serif text-2xl leading-tight text-plum">
                 {DEDICATED_SONG_CONFIG.title}
               </h2>
-              <p className="mt-1 text-xs font-semibold text-plum/60">
+              <p className="mt-1 text-xs font-semibold text-plum/60 text-center">
                 {DEDICATED_SONG_CONFIG.artist}
               </p>
             </div>
@@ -119,7 +112,7 @@ export function GiftSixPage() {
               aria-hidden="true"
               className="absolute -top-1.5 left-8 h-3.5 w-12 -rotate-3 rounded-[2px] bg-petal/25"
             />
-            <p className="font-hand text-xl leading-snug text-plum">
+            <p className="font-hand text-xl leading-snug text-plum text-center">
               “{DEDICATED_SONG_CONFIG.dedication}”
             </p>
           </div>

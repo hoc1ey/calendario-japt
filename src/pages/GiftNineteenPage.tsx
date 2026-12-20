@@ -6,7 +6,6 @@ import {
   ImageOff,
   Pause,
   Play,
-  Sparkles,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
@@ -27,19 +26,20 @@ const GIFT_19_POEM_CONFIG: {
 } = {
   title: 'Poema para cuando el día pesa',
   stanzas: [
-    'Hay días que se cuelan por la ventana\ncon las manos vacías y el paso lento;\npor eso te guardé, entre estas letras,\nun poquito de sol y de silencio.',
-    'Si preguntas por nosotros, te respondo:\nsomos dos tazas tibias en la misma mesa,\nla risa que se escapa de un mensaje\ny un plan absurdo que al final nos queda.',
-    'Que no te asuste el ruido de la prisa,\nni esa costumbre tuya de cargar el mundo:\naquí tienes un hombro y una pausa,\ny un gato que te mira muy profundo.',
-    'Cuando la duda se siente a tu lado,\nrespira: el cariño no lleva prisa.\nYo me quedo, con café y con manías,\npor si la vida nos presta otra sonrisa.',
+    'Ojalá el mundo fuera amable contigo, y la vida te abrazara en vez de provocarte heridas.',
+    'Ojalá tu pasado hubiera sido más fácil, que no tuvieras que aprender a ser fuerte a través del dolor, ni esconder tu sentir.',
+    'Merecías ternura cuando todo pesara, y un lugar seguro para descansar.',
+    'No puedo cambiar lo que viviste, ni borrar tus lágrimas; pero deseo que el futuro te devuelva la paz que te faltó.',
+    'Que cada esfuerzo florezca, y que un día mires atrás, y sientas que todo aquel dolor valió la pena.',
   ],
   signOff:
-    'Para Anahí, mi persona favorita en cualquier universo y en cualquier canción. — José',
+    '— Luth Lebiram',
 }
 
 const GIFT_19_PAGE_COPY = {
   eyebrow: 'Regalo #19 • Poema en Voz y Letra',
   title: 'Un poema para escuchar y guardar',
-  subtitle: 'Tómate un respiro, dale play a la voz y léelo despacio.',
+  subtitle: 'Me encontraba navegando por TikTok, cuando encontré este pequeño poema, lo primero que pensé fue: "me encantaría que Joss escuche estas palabras".',
 }
 
 const POEM_CELEBRATION_OPTIONS = {
@@ -171,22 +171,6 @@ export function GiftNineteenPage() {
           className="mt-7"
         >
           <CraftCard className="mx-auto max-w-xs" ornament="rose">
-            <div className="flex items-center gap-2 pr-8">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-canvas text-berry">
-                <Sparkles size={17} strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.16em] text-berry uppercase">
-                  Un instante en movimiento
-                </p>
-                <h2
-                  id="gift-19-gif-heading"
-                  className="font-serif text-lg leading-tight text-plum"
-                >
-                  La Casilla 19, en imagen
-                </h2>
-              </div>
-            </div>
 
             <div className="relative mx-auto mt-4 max-w-[260px]">
               <div className="relative aspect-[9/16] overflow-hidden rounded-2xl border-2 border-white bg-canvas shadow-sm">

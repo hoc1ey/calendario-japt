@@ -34,21 +34,21 @@ export const SUPERHERO_QUESTIONS: readonly SuperheroQuestion[] = [
         letter: 'A',
         title: 'Super-eficiencia práctica',
         description:
-          'Resolver rutas, imprevistos y supervivencia al instante (como elegir coco porque tiene agüita y se come).',
+          'Resolver rutas, imprevistos y supervivencia al instante.',
         profile: 'estratega',
       },
       {
         letter: 'B',
         title: 'Detector de excusas y promesas',
         description:
-          'Escuchar cualquier "desde hoy voy a ser amable" y saber al instante si es verdad o puro cuento.',
+          'Escuchar cualquier promesa y saber al instante si es verdad o puro cuento.',
         profile: 'detectora',
       },
       {
         letter: 'C',
         title: 'Cambio de look relámpago',
         description:
-          'Aparecer lista, impecable y con el accesorio perfecto (como unos aretes de araña) en un segundo.',
+          'Aparecer lista, impecable y con el accesorio perfecto en un segundo.',
         profile: 'estilo',
       },
     ],
@@ -69,7 +69,7 @@ export const SUPERHERO_QUESTIONS: readonly SuperheroQuestion[] = [
         letter: 'B',
         title: 'Lo desarmas con humor',
         description:
-          'Sueltas un comentario certero y divertido que deja al otro pensando ("estoy laborando").',
+          'Sueltas un comentario certero y divertido que deja al otro pensando.',
         profile: 'detectora',
       },
       {
@@ -96,7 +96,7 @@ export const SUPERHERO_QUESTIONS: readonly SuperheroQuestion[] = [
         letter: 'B',
         title: 'El archivo de recibos mentales',
         description:
-          'Recuerda exactamente qué dijiste hace dos meses y cuándo te toca cobrar.',
+          'Recuerda exactamente qué dijiste hace dos meses.',
         profile: 'detectora',
       },
       {

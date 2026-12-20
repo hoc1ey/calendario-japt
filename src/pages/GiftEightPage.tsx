@@ -131,7 +131,6 @@ export function GiftEightPage() {
     ),
   )
   const [isSpinning, setIsSpinning] = useState(false)
-  const [feedback, setFeedback] = useState('')
   const spinTimerRef = useRef<number | null>(null)
   const isSpinningRef = useRef(false)
   const markGiftOpened = useBirthdayStore((state) => state.markGiftOpened)
@@ -188,7 +187,6 @@ export function GiftEightPage() {
     }
 
     setActiveSlot(index)
-    setFeedback('')
   }
 
   const handleQuestionChange = (index: number, question: string) => {
@@ -201,7 +199,6 @@ export function GiftEightPage() {
     )
 
     commitSlots(nextSlots)
-    setFeedback('')
   }
 
   const handleClearSlot = (index: number) => {
@@ -215,7 +212,6 @@ export function GiftEightPage() {
 
     commitSlots(nextSlots)
     setActiveSlot(index)
-    setFeedback('')
   }
 
   const handleClearAll = () => {
@@ -227,7 +223,6 @@ export function GiftEightPage() {
 
     setSlots(nextProgress.slots)
     setActiveSlot(0)
-    setFeedback('')
     saveDecisionWheelProgress(nextProgress)
   }
 
@@ -237,9 +232,6 @@ export function GiftEightPage() {
     }
 
     if (!activeQuestion) {
-      setFeedback(
-        'Primero escribe tu duda (o usa un ejemplo) para que el oráculo sepa qué responder.',
-      )
       return
     }
 
@@ -253,7 +245,6 @@ export function GiftEightPage() {
       getWheelRotation(verdict, current, extraTurns),
     )
     setIsSpinning(true)
-    setFeedback('')
     isSpinningRef.current = true
 
     spinTimerRef.current = window.setTimeout(() => {
@@ -279,7 +270,7 @@ export function GiftEightPage() {
       <GiftPageHeader
         eyebrow="Regalo #08 • Oráculo Personal"
         title="La Ruleta de la Sabiduría"
-        description="Escribe 3 cosas de las que estés dudando y deja que la ruleta decida por ti."
+        description="Sé que a veces es complicado tomar decisiones, así que te obsequio este oráculo de la sabiduría:"
       />
 
       <CraftCard className="mt-5" ornament="rose">
@@ -295,9 +286,7 @@ export function GiftEightPage() {
         </div>
 
         <p className="mt-3 text-[12px] leading-relaxed text-plum/70">
-          Escribe una duda por casilla. Puedes editarla o limpiarla antes de
-          girar; si cambias una duda ya resuelta, su veredicto se borra para que
-          el oráculo vuelva a opinar.
+          Escribe 3 dudas que se respondan con "sí" o "no", estas dudas se quedarán contigo, nadie más podría leerlas (ni si quiera yo).
         </p>
 
         <div className="mt-4 space-y-3">
@@ -568,14 +557,6 @@ export function GiftEightPage() {
               ? 'Las 3 dudas ya tienen veredicto'
               : 'Girar la ruleta de la sabiduría'}
         </motion.button>
-
-        <div aria-live="polite" className="mt-2 min-h-5">
-          {feedback ? (
-            <p className="text-center text-xs leading-relaxed font-semibold text-berry">
-              {feedback}
-            </p>
-          ) : null}
-        </div>
 
         <div
           aria-live="polite"

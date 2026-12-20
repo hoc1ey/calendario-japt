@@ -73,12 +73,9 @@ export function GiftSixteenPage() {
 
       <GiftPageHeader
         eyebrow="Regalo #16 • Rompecabezas"
-        title="Arma Nuestro Recuerdo"
+        title="Arma El Recuerdo"
         description="Arrastra y encaja cada pieza hasta revelar la foto completa. Si necesitas una pista, puedes asomarte a la referencia cuando quieras."
       />
-      <p className="mt-2 text-sm font-semibold text-berry">
-        {gridSize}×{gridSize} piezas
-      </p>
 
       <CraftCard className="mt-6" ornament="cat">
         <div className="flex flex-wrap items-center justify-between gap-2">

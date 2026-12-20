@@ -22,7 +22,7 @@ export const VOICEMAIL_CONTACTS: readonly VoicemailContact[] = [
     initials: 'M',
     avatarUrl: '/assets/gift-twelve/avatars/mabecita.jpg',
     audioUrl: '/assets/gift-twelve/audios/mabecita.mp3',
-    duration: 18,
+    duration: 88,
   },
   {
     id: 'geovis',
@@ -50,7 +50,7 @@ export const VOICEMAIL_CONTACTS: readonly VoicemailContact[] = [
   },
   {
     id: 'josesito',
-    name: 'Josesito',
+    name: 'Joselito',
     initials: 'J',
     avatarUrl: '/assets/gift-twelve/avatars/josesito.jpg',
     audioUrl: '/assets/gift-twelve/audios/josesito.mp3',

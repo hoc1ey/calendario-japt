@@ -7,7 +7,6 @@ import {
   Image as ImageIcon,
   Laugh,
   Loader2,
-  MessageCircle,
   ScanLine,
   Swords,
   Trophy,
@@ -185,7 +184,7 @@ export function GiftElevenPage() {
       <GiftPageHeader
         eyebrow="Regalo #11 • Laboratorio de Chats"
         title="¿Quién Ganó el Chat?"
-        description="Cinco estadísticas, dos versiones de la historia y un chat lleno de evidencia. La ciencia por fin se dignó a revisar sus conversaciones."
+        description='Envíe todos nuestros chats a un laboratorio especializado ubicado en "El País de las Maravillas", este fue el veredicto que me enviaron:'
       />
 
       {stage === 'intro' && (
@@ -198,13 +197,7 @@ export function GiftElevenPage() {
         >
           <CraftCard ornament="rose">
             <div className="flex items-start gap-3 pr-8">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-canvas text-berry">
-                <MessageCircle size={20} strokeWidth={1.8} aria-hidden="true" />
-              </span>
               <div>
-                <p className="font-hand text-xl leading-none text-berry">
-                  Confesión científica
-                </p>
                 <h2
                   id="analysis-intro-title"
                   className="mt-1 font-serif text-2xl leading-tight text-plum"

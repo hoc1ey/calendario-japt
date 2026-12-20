@@ -157,19 +157,6 @@ export const josselynDictionary: DictionaryEntry[] = [
     danger: 1,
   },
   {
-    id: 'juego-del-impostor',
-    expression: 'El juego del impostor',
-    category: 'Leyes y Antojos',
-    phonetic: '/im-pos-tór/',
-    literal:
-      'Título oficial e irremplazable de cualquier juego de deducción, sin importar caja, reglamento ni plataforma.',
-    realMeaning:
-      'En su diccionario personal, cualquier juego donde haya que adivinar o descubrir a alguien se llama “el impostor”, sin importar su nombre real.',
-    example:
-      'Es como el impostor pero de asesinos... esque yo le digo el juego del impostor.',
-    danger: 2,
-  },
-  {
     id: 'ayyy-no',
     expression: 'Ayyy no, qué vergüenza',
     category: 'Drama y Sarcasmo',

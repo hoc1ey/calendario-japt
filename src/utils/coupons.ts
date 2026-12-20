@@ -79,7 +79,7 @@ export function createIceCreamCoupon(): CouponItem {
     subtitle: 'En Crepes & Waffles',
     place: 'Crepes & Waffles',
     description:
-      'Válido por un delicioso helado artesanal de 2 sabores a tu elección (en cono o vasito), acompañado de buena compañía y charla sin prisa.',
+      'Válido por un delicioso helado de 2 sabores a tu elección (en cono o vasito), acompañado de buena compañía y charla sin prisa.',
     imageUrl: ICE_CREAM_IMAGE_URL ?? '',
     unlockedAt: new Date().toISOString(),
     code: 'CW-04',
@@ -91,7 +91,7 @@ export function createCinemaCoupon(): CouponItem {
     id: CINEMA_COUPON_ID,
     boxNumber: 14,
     title: 'Noche de Cine y Combo',
-    subtitle: 'Película a tu elección + palomitas',
+    subtitle: 'Película a tu elección + combo de snacks',
     place: 'Tu cine favorito',
     description:
       'Válido por dos entradas al cine para la película que tú elijas, con combo de palomitas y snacks incluidos para disfrutar sin prisa.',

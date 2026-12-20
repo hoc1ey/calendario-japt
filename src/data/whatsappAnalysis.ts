@@ -42,9 +42,9 @@ export const WHATSAPP_COMPARISON_STATS: WhatsappComparisonStat[] = [
   },
   {
     id: 'multimedia',
-    title: 'Envío de Multimedia, Stickers y Media omitted',
+    title: 'Envío de Multimedia y Stickers',
     description:
-      'Ráfagas de fotos, stickers, audios y ese clásico <Media omitted> que lo dice todo.',
+      'Ráfagas de fotos, stickers y audios que lo dice todo.',
     josePercent: 61,
     jossPercent: 39,
     joseDetail: '152 archivos enviados',

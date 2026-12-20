@@ -10,99 +10,99 @@ export type Gift23Wish = {
 export const GIFT_23_WISHES: Gift23Wish[] = [
   {
     id: 1,
-    wish: 'Que este año te encuentre siempre con un café tibio y una razón nueva para reír.',
+    wish: 'Con esta velita, te deseo amor, felicidad y salud.',
   },
   {
     id: 2,
-    wish: 'Que nunca te falten abrazos que duren lo suficiente para arreglar un día entero.',
+    wish: 'Con esta velita, deseo que nunca te falten abrazos que duren lo suficiente para arreglar un día entero.',
   },
   {
     id: 3,
-    wish: 'Que tus días grises encuentren siempre una canción que les cambie el ánimo.',
+    wish: 'Con esta velita, deseo que tus días grises encuentren siempre una canción que les cambie el ánimo.',
   },
   {
     id: 4,
-    wish: 'Que todo lo que sueñas despierta tenga un pedacito de realidad este año.',
+    wish: 'Con esta velita, deseo que todo lo que sueñas despierta tenga un pedacito de realidad este año.',
   },
   {
     id: 5,
-    wish: 'Que el universo te devuelva toda la ternura que regalas sin darte cuenta.',
+    wish: 'Con esta velita, deseo que el universo te devuelva toda la ternura que regalas sin darte cuenta.',
   },
   {
     id: 6,
-    wish: 'Que la salud, la calma y el buen sueño te acompañen casi todos los días.',
+    wish: 'Con esta velita, deseo que este año sea de muchas bendiciones, amor y trabajo.',
   },
   {
     id: 7,
-    wish: 'Que tus metas crezcan sin quitarle espacio a tu descanso ni a tus planes bonitos.',
+    wish: 'Con esta velita, deseo que siempre tengas paz mental.',
   },
   {
     id: 8,
-    wish: 'Que nunca te sientas sola, ni siquiera en esos silencios que a veces pesan.',
+    wish: 'Con esta velita, deseo que nunca te sientas sola, ni siquiera en esos silencios que a veces pesan.',
   },
   {
     id: 9,
-    wish: 'Que las personas que quieres te quieran con la misma locura con la que tú las quieres.',
+    wish: 'Con esta velita, deseo que las personas que quieres te quieran con la misma locura con la que tú las quieres.',
   },
   {
     id: 10,
-    wish: 'Que haya viajes, planes improvisados y risas hasta que te duela la cara.',
+    wish: 'Con esta velita, deseo que encuentres el amor.',
   },
   {
     id: 11,
-    wish: 'Que tu esfuerzo sea visto, valorado y celebrado como se merece.',
+    wish: 'Con esta velita, deseo que este año esté lleno de momentos inolvidables.',
   },
   {
     id: 12,
-    wish: 'Que los errores te enseñen sin hacerte dudar de lo capaz que eres.',
+    wish: 'Con esta velita, deseo que los errores te enseñen sin hacerte dudar de lo capaz que eres.',
   },
   {
     id: 13,
-    wish: 'Que tengas el valor de elegirte primero cada vez que haga falta.',
+    wish: 'Con esta velita, deseo que tengas el valor de elegirte primero cada vez que haga falta.',
   },
   {
     id: 14,
-    wish: 'Que la vida te sorprenda con esas cosas bonitas que caben en un instante.',
+    wish: 'Con esta velita, deseo que tengas éxito en todo lo que te propongas.',
   },
   {
     id: 15,
-    wish: 'Que nunca te falte una mano amiga en los días raros ni una excusa para celebrar.',
+    wish: 'Con esta velita, deseo que nunca te falte una mano amiga en los días raros.',
   },
   {
     id: 16,
-    wish: 'Que tus proyectos encuentren puertas abiertas y personas que crean en ellos.',
+    wish: 'Con esta velita, deseo que encuentres el trabajo de tus sueños.',
   },
   {
     id: 17,
-    wish: 'Que el amor te llegue sin ruido, sin prisa y sin tener que dejar de ser tú.',
+    wish: 'Con esta velita, deseo que el amor te llegue sin ruido, sin prisa y sin tener que dejar de ser tú.',
   },
   {
     id: 18,
-    wish: 'Que puedas decir que no sin culpa y que sí sin miedo.',
+    wish: 'Con esta velita, deseo que puedas decir que no sin culpa y que sí sin miedo.',
   },
   {
     id: 19,
-    wish: 'Que cada día tenga al menos un motivo pequeño y real para sonreír.',
+    wish: 'Con esta velita, deseo que cada día tengas un motivo pequeño y real para sonreír.',
   },
   {
     id: 20,
-    wish: 'Que tus seres queridos estén cerca, sanos y con tiempo para los abrazos largos.',
+    wish: 'Con esta velita, deseo que tus seres queridos estén cerca, sanos y con tiempo para los abrazos largos.',
   },
   {
     id: 21,
-    wish: 'Que la paz te encuentre en los lugares más inesperados, incluso en ti misma.',
+    wish: 'Con esta velita, deseo que la paz te encuentre en los lugares más inesperados, incluso en ti misma.',
   },
   {
     id: 22,
-    wish: 'Que este nuevo año te traiga más motivos para presumir de lo fuerte que eres.',
+    wish: 'Con esta velita, deseo que encuentres alguien que te ame, te respete y te valore.',
   },
   {
     id: 23,
-    wish: 'Que jamás te falten ganas de cantar, bailar y hacer planes absurdos conmigo.',
+    wish: 'Con esta velita, deseo que jamás te falten ganas de cantar, bailar y hacer planes absurdos conmigo.',
   },
   {
     id: 24,
-    wish: 'Que todos estos deseos se cumplan, y que yo pueda verte celebrarlos uno por uno.',
+    wish: 'Con esta velita, deseo que todos estos deseos se cumplan, y que yo pueda verte celebrarlos uno por uno.',
   },
 ]
 
@@ -140,7 +140,7 @@ export const GIFT_23_COPY = {
   eyebrow: 'Regalo #23 • Torta y 24 Velitas',
   title: 'Torta y 24 velitas',
   subtitle:
-    'Arrastra cada velita hasta la torta, guarda su deseo y enciéndela. Cuando estén las 24, sopla fuerte.',
+    'Ya casi finalizamos, así que ¡es hora de soplar el pastel! Cada velita contiene un deseo especial para ti.',
   handNote: 'Hecha con harina, cariño y un poquito de azúcar de más.',
   cakeEyebrow: 'El pastel de tus 24',
   cakeTitle: 'La torta de los deseos',

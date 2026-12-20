@@ -18,7 +18,7 @@ export const OUTFIT_TRIVIA_ROUNDS: readonly OutfitTriviaRound[] = [
     options: [
       'Primer día de trabajo en RIDETEL',
       'Salida por cumpleaños de Melita',
-      'Día de compras navideñas y hamburguesas con Mabecita y José',
+      'Día de compras navideñas, maquillaje y hamburguesas con Mabecita y José',
     ],
     correctIndex: 2,
     feedbackMessage:

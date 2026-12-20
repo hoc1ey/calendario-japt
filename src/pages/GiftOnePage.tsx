@@ -41,8 +41,8 @@ export function GiftOnePage() {
         Tu credencial VIP
       </h1>
       <p className="mt-1 text-[15px] leading-relaxed text-plum/75">
-        Tu primera casilla era la más importante: la credencial que certifica
-        tu rango dentro del club más exclusivo del Daily Chat (Chat diario, para mi que no soy tan pro y no estoy cursando el nivel Avanzado de inglés).
+        Quiero empezar esta serie de regalos con algo importante: la credencial que certifica
+        tu rango dentro del club más exclusivo del Daily Chat (Chat diario, para mi, que no soy tan pro y no estoy cursando el nivel Avanzado de inglés).
       </p>
 
       <div className="mt-5">
