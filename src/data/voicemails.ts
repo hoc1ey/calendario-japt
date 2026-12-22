@@ -41,20 +41,12 @@ export const VOICEMAIL_CONTACTS: readonly VoicemailContact[] = [
     duration: 297,
   },
   {
-    id: 'melita',
-    name: 'Melita',
-    initials: 'M',
-    avatarUrl: '/assets/gift-twelve/avatars/melita.jpg',
-    audioUrl: '/assets/gift-twelve/audios/melita.mp3',
-    duration: 21,
-  },
-  {
     id: 'josesito',
     name: 'Joselito',
     initials: 'J',
     avatarUrl: '/assets/gift-twelve/avatars/josesito.jpg',
     audioUrl: '/assets/gift-twelve/audios/josesito.mp3',
-    duration: 19,
+    duration: 213,
   },
 ]
 
