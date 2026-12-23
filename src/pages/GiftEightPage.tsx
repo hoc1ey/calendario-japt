@@ -628,7 +628,7 @@ export function GiftEightPage() {
                 onClick={() => handleSelectSlot(nextUnansweredSlot)}
                 className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-dashed border-berry/50 bg-blush/60 px-3 py-2 text-[11px] font-bold text-berry transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry"
               >
-                Ir a la Duda {nextUnansweredSlot + 1}
+                Cambiar a la Duda {nextUnansweredSlot + 1}
                 <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
               </button>
             )}

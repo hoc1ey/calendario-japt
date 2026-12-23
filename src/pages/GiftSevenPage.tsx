@@ -455,7 +455,7 @@ export function GiftSevenPage() {
       <GiftPageHeader
         eyebrow="Regalo #07 • Reto de Memoria"
         title="Crucigrama de Nuestros Chats"
-        description="Un recorrido por nuestras conversaciones. Completa las 10 palabras para desbloquear el Regalo 8. Recuerda usar mayúsculas y sin tildes."
+        description="Un recorrido por nuestras conversaciones. Completa las 9 palabras para desbloquear el Regalo 8. Recuerda usar mayúsculas y sin tildes."
       />
 
       <CraftCard className="mt-5" ornament="rose">
@@ -465,7 +465,7 @@ export function GiftSevenPage() {
               Tablero de recuerdos
             </p>
             <h2 className="mt-1 font-serif text-2xl leading-tight text-plum">
-              Diez palabras, una historia
+              Nueve palabras, un chat
             </h2>
           </div>
           <span className="mt-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-canvas/80 px-2.5 py-1 text-[10px] font-bold text-plum/60">
@@ -689,7 +689,7 @@ export function GiftSevenPage() {
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-petal/70 bg-canvas/70 px-5 py-3.5 text-sm font-bold text-plum/60"
             >
               <Lock size={16} strokeWidth={2} aria-hidden="true" />
-              Completa las 10 palabras para desbloquear el Regalo 8
+              Completa las 9 palabras para desbloquear el Regalo 8
             </button>
 
           </div>

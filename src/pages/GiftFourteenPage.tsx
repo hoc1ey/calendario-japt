@@ -49,7 +49,7 @@ export function GiftFourteenPage() {
 
       <GiftPageHeader
         eyebrow="Regalo #14 • Plan oficial"
-        title="Una noche de cine y combo"
+        title="Día de cine y combo"
         description="Tú eliges la película y la fecha. Yo me encargo de las entradas, los snacks y de no hacer spoilers."
       />
 

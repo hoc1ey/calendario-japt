@@ -90,7 +90,7 @@ export function createCinemaCoupon(): CouponItem {
   return {
     id: CINEMA_COUPON_ID,
     boxNumber: 14,
-    title: 'Noche de Cine y Combo',
+    title: 'Día de Cine y Combo',
     subtitle: 'Película a tu elección + combo de snacks',
     place: 'Tu cine favorito',
     description:
